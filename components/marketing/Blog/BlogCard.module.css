@@ -25,7 +25,8 @@
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  border-radius: 0;
+  border-radius: 4px;
+  corner-shape: squircle;
   background: var(--color-lagon-900);
   isolation: isolate;
 }
@@ -99,7 +100,8 @@
   gap: 6px;
   height: 22px;
   padding: 0 8px;
-  border-radius: 0;
+  border-radius: 3px;
+  corner-shape: squircle;
   color: var(--color-white);
   white-space: nowrap;
 }

@@ -81,6 +81,7 @@
   width: 36px;
   height: 22px;
   border-radius: 6px;
+  corner-shape: squircle;
   background: var(--color-lagon-500);
   grid-auto-flow: column;
   gap: 3px;
@@ -92,6 +93,7 @@
   width: 3px;
   height: 9px;
   border-radius: 1px;
+  corner-shape: squircle;
   background: var(--color-white);
 }
 

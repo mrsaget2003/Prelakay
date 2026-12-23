@@ -107,6 +107,7 @@
   height: 14px;
   margin-right: 8px;
   border-radius: 3px;
+  corner-shape: squircle;
   background: var(--color-lagon-500);
   transition: border-radius 0.3s var(--ease-soft), scale 0.3s var(--ease-soft);
 }
@@ -175,6 +176,7 @@
   outline: 2px solid var(--color-lagon-500);
   outline-offset: 2px;
   border-radius: 2px;
+  corner-shape: squircle;
 }
 
 @media (max-width: 1023px) {

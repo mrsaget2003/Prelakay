@@ -8,7 +8,8 @@
   min-height: 44px;
   padding: 0 var(--space-4);
   border: 1px solid var(--color-neutral-300);
-  border-radius: 0;
+  border-radius: 12px;
+  corner-shape: squircle;
   background: transparent;
   color: var(--color-black);
   font: inherit;
@@ -58,7 +59,8 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: var(--space-5);
-  border-radius: 0;
+  border-radius: 28px;
+  corner-shape: squircle;
   background: var(--color-white);
   box-shadow:
     0 0 0 1px rgb(11 12 16 / 0.06),
@@ -88,7 +90,8 @@
   width: 44px;
   height: 44px;
   border: 0;
-  border-radius: 0;
+  border-radius: 14px;
+  corner-shape: squircle;
   background: var(--color-neutral-100);
   color: var(--color-black);
   cursor: pointer;
@@ -113,14 +116,16 @@
   align-items: center;
   gap: var(--space-4);
   padding: var(--space-3);
-  border-radius: 0;
+  border-radius: 20px;
+  corner-shape: squircle;
   background: var(--color-neutral-100);
 }
 .thumb {
   flex: none;
   width: 64px;
   height: 64px;
-  border-radius: 0;
+  border-radius: 12px;
+  corner-shape: squircle;
   object-fit: cover;
 }
 .thumbMesh {
@@ -174,7 +179,8 @@
   width: 100%;
   padding: var(--space-2) 0;
   border: 0;
-  border-radius: 0;
+  border-radius: 16px;
+  corner-shape: squircle;
   background: transparent;
   color: var(--color-black);
   font: inherit;
@@ -185,7 +191,8 @@
 .logo {
   width: 52px;
   height: 52px;
-  border-radius: 0;
+  border-radius: 14px;
+  corner-shape: squircle;
   transition: transform var(--dur-sm) var(--ease-out-expo);
 }
 .more {
@@ -230,7 +237,8 @@
   margin-top: var(--space-5);
   padding: 6px 6px 6px var(--space-4);
   border: 1px solid var(--color-neutral-300);
-  border-radius: 0;
+  border-radius: 18px;
+  corner-shape: squircle;
   background: var(--color-white);
   transition: border-color var(--dur-xs) var(--ease-soft), box-shadow var(--dur-xs) var(--ease-soft);
 }
@@ -268,7 +276,8 @@
   height: 44px;
   padding: 0 var(--space-5);
   border: 0;
-  border-radius: 0;
+  border-radius: 12px;
+  corner-shape: squircle;
   background: var(--color-lagon-500);
   color: var(--color-white);
   font: inherit;
@@ -358,7 +367,8 @@
   }
   .card {
     padding: var(--space-5) var(--space-4) calc(var(--space-5) + env(safe-area-inset-bottom));
-    border-radius: 0;
+    border-radius: 28px 28px 0 0;
+    corner-shape: squircle;
   }
   .nets {
     grid-template-columns: repeat(4, minmax(0, 1fr));
