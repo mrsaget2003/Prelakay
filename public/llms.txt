@@ -1,0 +1,24 @@
+# Prelakay
+
+> Prelakay est une marketplace haïtienne : elle met en ligne les boutiques de votre ville. Vous commandez, votre argent reste protégé jusqu'à la remise, et vous retirez au comptoir ou vous vous faites livrer.
+
+- Acheter : https://app.prelakay.com (dans le navigateur, sur téléphone comme sur ordinateur)
+- Vendre (ouvrir sa boutique) : https://vendeurs.prelakay.com
+- Livrer (livreurs partenaires) : https://partenaires.prelakay.com
+- Contact : contactez-nous@prelakay.com
+- Partenariats boutiques : partenaires@prelakay.com
+
+## Comment ça marche
+
+- Argent protégé : Prelakay garde votre paiement jusqu'au retrait en magasin ou à la livraison, quel que soit le moyen de paiement. Si la boutique annule, si la commande n'est pas prête ou si l'article pose problème, vous êtes remboursé sur PrelakayPay.
+- Retrait : quand la boutique a préparé votre commande, vous recevez un code de retrait et un QR code à présenter au comptoir.
+- Payer pour un proche : un proche vous partage son panier par lien ou WhatsApp ; vous le payez, il retire sa commande.
+
+## Pages
+
+- [Accueil](https://www.prelakay.com/fr) : présentation, fonctionnement et FAQ (aussi en anglais : /en, et en créole : /kr)
+- [Blog](https://www.prelakay.com/fr/blog) : guides et actualités
+- [Conditions d'utilisation](https://www.prelakay.com/fr/legal/conditions)
+- [Politique de confidentialité](https://www.prelakay.com/fr/legal/confidentialite)
+- [Politique de retours](https://www.prelakay.com/fr/legal/retours)
+- [Moyens de paiement](https://www.prelakay.com/fr/legal/paiement)

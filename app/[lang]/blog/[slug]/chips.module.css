@@ -1,0 +1,71 @@
+/* Article : date et temps de lecture, puces catégorie / sujet, partage. */
+.when {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.withIcon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.cat,
+.topic,
+.draft {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 0;
+  white-space: nowrap;
+}
+
+.cat {
+  background: var(--color-lagon-500);
+  color: var(--color-white);
+}
+
+.cat[data-tone="lagon-700"] {
+  background: var(--color-lagon-700);
+}
+
+.cat[data-tone="lagon-900"] {
+  background: var(--color-lagon-900);
+}
+
+.cat[data-tone="black"] {
+  background: var(--color-black);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  corner-shape: round;
+  background: var(--color-lagon-300);
+}
+
+.topic {
+  background: var(--color-white);
+  color: var(--color-neutral-700);
+}
+
+.draft {
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+
+/* Partage (ShareDialog) : sous les puces. */
+.share {
+  margin-top: 16px;
+}

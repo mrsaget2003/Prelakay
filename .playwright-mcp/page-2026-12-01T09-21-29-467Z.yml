@@ -1,0 +1,787 @@
+- generic [active] [ref=f2e1]:
+  - banner [ref=f2e2]:
+    - generic [ref=f2e3]:
+      - generic [ref=f2e4]:
+        - link "Prelakay, accueil" [ref=f2e5] [cursor=pointer]:
+          - /url: /fr
+          - img "Prelakay" [ref=f2e6]
+        - search [ref=f2e8]:
+          - textbox "Rechercher" [ref=f2e9]:
+            - /placeholder: Cherchez-vous encore votre produit ?
+          - link "Recherche par photo" [ref=f2e10] [cursor=pointer]:
+            - /url: /fr/search/photo
+          - button "Rechercher" [ref=f2e14] [cursor=pointer]
+        - generic [ref=f2e18]:
+          - button [ref=f2e20] [cursor=pointer]
+          - button [ref=f2e25] [cursor=pointer]
+          - link "Mon compte" [ref=f2e28] [cursor=pointer]:
+            - /url: /fr/account
+          - link "Panier, 0 article" [ref=f2e33] [cursor=pointer]:
+            - /url: /fr/cart
+            - generic [ref=f2e37]: "0"
+      - navigation "Raccourcis" [ref=f2e38]:
+        - button "Toutes les catégories" [ref=f2e39] [cursor=pointer]
+        - generic [ref=f2e43]:
+          - link "Nouveaux sur Prelakay" [ref=f2e44] [cursor=pointer]:
+            - /url: /fr/discover?sort=new
+          - link "Près de vous" [ref=f2e45] [cursor=pointer]:
+            - /url: /fr/discover?sort=near
+          - link "Prêts à retirer" [ref=f2e46] [cursor=pointer]:
+            - /url: /fr/discover?ready=1
+          - link "Carte des stores" [ref=f2e47] [cursor=pointer]:
+            - /url: /fr/map
+          - link "Mode" [ref=f2e48] [cursor=pointer]:
+            - /url: /fr/discover?cat=mode
+          - link "Téléphones et tech" [ref=f2e49] [cursor=pointer]:
+            - /url: /fr/discover?cat=tech
+          - link "Maison" [ref=f2e50] [cursor=pointer]:
+            - /url: /fr/discover?cat=maison
+        - button "Plus" [ref=f2e52] [cursor=pointer]
+  - main [ref=f2e56]:
+    - generic [ref=f2e57]:
+      - region "À la une" [ref=f2e59]:
+        - generic [ref=f2e60]:
+          - link [ref=f2e61] [cursor=pointer]:
+            - /url: /fr/map
+            - generic [ref=f2e62]:
+              - heading "Commandez en ligne, récupérez en 2 heures" [level=2] [ref=f2e63]
+              - generic [aria-hidden] [ref=f2e64]: Voir les stores
+          - link [ref=f2e71] [cursor=pointer]:
+            - /url: /fr/wallet
+            - generic [ref=f2e72]:
+              - heading "Payez le panier d'un proche, même depuis l'étranger" [level=2] [ref=f2e73]
+              - generic [aria-hidden] [ref=f2e74]: Découvrir le wallet
+          - link [ref=f2e81] [cursor=pointer]:
+            - /url: /fr/discover?sort=new
+            - generic [ref=f2e82]:
+              - heading "Les nouveaux stores de Prelakay sont là" [level=2] [ref=f2e83]
+              - generic [aria-hidden] [ref=f2e84]: Voir les nouveautés
+        - button "Précédent" [ref=f2e91] [cursor=pointer]
+        - button "Suivant" [ref=f2e95] [cursor=pointer]
+        - generic [ref=f2e99]:
+          - button "Bannière 1" [ref=f2e100] [cursor=pointer]
+          - button "Bannière 2" [ref=f2e101] [cursor=pointer]
+          - button "Bannière 3" [ref=f2e102] [cursor=pointer]
+      - generic [ref=f2e103]:
+        - generic [ref=f2e104]: Retrait en magasin
+        - generic [ref=f2e108]: Paiement par wallet
+        - generic [ref=f2e112]: Argent protégé
+        - generic [ref=f2e116]: Avis vérifiés
+      - region "Offre du jour" [ref=f2e120]:
+        - heading "Offre du jour" [level=2] [ref=f2e121]
+        - generic [ref=f2e122]:
+          - generic [ref=f2e123]:
+            - heading "Offre flash" [level=3] [ref=f2e124]
+            - timer [ref=f2e125]:
+              - generic [ref=f2e126]: "--"
+              - text: ":"
+              - generic [ref=f2e127]: "--"
+              - text: ":"
+              - generic [ref=f2e128]: "--"
+            - link "Profitez-en maintenant" [ref=f2e129] [cursor=pointer]:
+              - /url: /fr/flash
+          - generic [ref=f2e130]:
+            - link "Flash Wishlist Sandales en cuir tressé Bientôt épuisé Ajouter au panier Sandales en cuir tressé 683 HTG 975 HTG 4,8 102 vendus Boutik Lakay Store de confiance · 600 m" [ref=f2e131] [cursor=pointer]:
+              - /url: /fr/p/mode-2
+              - generic [ref=f2e132]: Flash
+              - button "Wishlist" [ref=f2e133]
+              - generic [ref=f2e138]:
+                - img "Sandales en cuir tressé" [ref=f2e143]
+                - generic [ref=f2e144]: Bientôt épuisé
+                - button "Ajouter au panier" [ref=f2e145]
+              - generic [ref=f2e149]:
+                - generic [ref=f2e150]: Sandales en cuir tressé
+                - generic [ref=f2e151]:
+                  - generic [ref=f2e152]: 683 HTG
+                  - generic [ref=f2e153]: 975 HTG
+                - generic [ref=f2e154]: 4,8102 vendus
+                - generic [ref=f2e163]:
+                  - text: Boutik Lakay
+                  - img "Store de confiance" [ref=f2e164]
+                  - text: · 600 m
+            - link "Flash Wishlist Ajouter au panier Crème hydratante karité 5 020 HTG 6 275 HTG 680 vendus Bel Soley Beauté Store de confiance · 400 m" [ref=f2e168] [cursor=pointer]:
+              - /url: /fr/p/beaute-1
+              - generic [ref=f2e169]: Flash
+              - button "Wishlist" [ref=f2e170]
+              - button "Ajouter au panier" [ref=f2e180]
+              - generic [ref=f2e184]:
+                - generic [ref=f2e185]: Crème hydratante karité
+                - generic [ref=f2e186]:
+                  - generic [ref=f2e187]: 5 020 HTG
+                  - generic [ref=f2e188]: 6 275 HTG
+                - generic [ref=f2e189]: 680 vendus
+                - generic [ref=f2e194]:
+                  - text: Bel Soley Beauté
+                  - img "Store de confiance" [ref=f2e195]
+                  - text: · 400 m
+            - link "Flash Wishlist Ajouter au panier Corde à sauter 5 143 HTG 6 050 HTG 4,9 4 vendus Lekòl ak Jwèt · 2,3 km" [ref=f2e199] [cursor=pointer]:
+              - /url: /fr/p/sport-1
+              - generic [ref=f2e200]: Flash
+              - button "Wishlist" [ref=f2e201]
+              - button "Ajouter au panier" [ref=f2e211]
+              - generic [ref=f2e215]:
+                - generic [ref=f2e216]: Corde à sauter
+                - generic [ref=f2e217]:
+                  - generic [ref=f2e218]: 5 143 HTG
+                  - generic [ref=f2e219]: 6 050 HTG
+                - generic [ref=f2e220]: 4,94 vendus
+                - generic [ref=f2e225]: Lekòl ak Jwèt · 2,3 km
+            - link "Flash Wishlist Batterie externe 10 000 mAh Bientôt épuisé Ajouter au panier Batterie externe 10 000 mAh 4 575 HTG 6 100 HTG 4,7 593 vendus Tech Sud Store de confiance · 1,2 km" [ref=f2e230] [cursor=pointer]:
+              - /url: /fr/p/tech-3
+              - generic [ref=f2e231]: Flash
+              - button "Wishlist" [ref=f2e232]
+              - generic [ref=f2e237]:
+                - img "Batterie externe 10 000 mAh" [ref=f2e242]
+                - generic [ref=f2e243]: Bientôt épuisé
+                - button "Ajouter au panier" [ref=f2e244]
+              - generic [ref=f2e248]:
+                - generic [ref=f2e249]: Batterie externe 10 000 mAh
+                - generic [ref=f2e250]:
+                  - generic [ref=f2e251]: 4 575 HTG
+                  - generic [ref=f2e252]: 6 100 HTG
+                - generic [ref=f2e253]: 4,7593 vendus
+                - generic [ref=f2e262]:
+                  - text: Tech Sud
+                  - img "Store de confiance" [ref=f2e263]
+                  - text: · 1,2 km
+      - region [ref=f2e267]:
+        - generic [ref=f2e268]:
+          - heading "Acheter par catégories" [level=2] [ref=f2e270]
+          - link "Tout voir" [ref=f2e271] [cursor=pointer]:
+            - /url: /fr/discover
+        - generic [ref=f2e275]:
+          - link "La sélection du moment Mode 8 produits · dès 275 HTG Découvrir" [ref=f2e276] [cursor=pointer]:
+            - /url: /fr/discover?cat=mode
+            - generic [ref=f2e281]:
+              - generic [ref=f2e282]: La sélection du moment
+              - generic [ref=f2e283]: Mode
+              - generic [ref=f2e284]: 8 produits · dès 275 HTG
+              - generic [ref=f2e285]: Découvrir
+          - link "Téléphones et tech 8 produits · dès 325 HTG" [ref=f2e289] [cursor=pointer]:
+            - /url: /fr/discover?cat=tech
+            - generic [ref=f2e294]:
+              - generic [ref=f2e295]: Téléphones et tech
+              - generic [ref=f2e296]: 8 produits · dès 325 HTG
+          - link "Maison 8 produits · dès 300 HTG" [ref=f2e301] [cursor=pointer]:
+            - /url: /fr/discover?cat=maison
+            - generic [ref=f2e306]:
+              - generic [ref=f2e307]: Maison
+              - generic [ref=f2e308]: 8 produits · dès 300 HTG
+          - link "Beauté et soins 8 produits · dès 1 000 HTG" [ref=f2e313] [cursor=pointer]:
+            - /url: /fr/discover?cat=beaute
+            - generic [ref=f2e318]:
+              - generic [ref=f2e319]: Beauté et soins
+              - generic [ref=f2e320]: 8 produits · dès 1 000 HTG
+          - link "Épicerie 8 produits · dès 1 225 HTG" [ref=f2e325] [cursor=pointer]:
+            - /url: /fr/discover?cat=alim
+            - generic [ref=f2e330]:
+              - generic [ref=f2e331]: Épicerie
+              - generic [ref=f2e332]: 8 produits · dès 1 225 HTG
+      - generic [ref=f2e337]:
+        - generic [ref=f2e338]:
+          - heading "Produits du monde" [level=2] [ref=f2e340]
+          - link "Tout voir" [ref=f2e341] [cursor=pointer]:
+            - /url: /fr/monde
+        - generic [ref=f2e345]:
+          - link "ALIEXPRESS Écouteurs sans fil à réduction de bruit 4 890 HTG" [ref=f2e346] [cursor=pointer]:
+            - /url: /fr/monde/imp-1
+            - generic [ref=f2e351]:
+              - generic "Acheté chez ALIEXPRESS" [ref=f2e352]:
+                - img "ALIEXPRESS" [ref=f2e353]
+              - text: Écouteurs sans fil à réduction de bruit
+            - generic [ref=f2e354]: 4 890 HTG
+          - link "SHEIN Jean droit taille haute 3 650 HTG" [ref=f2e355] [cursor=pointer]:
+            - /url: /fr/monde/imp-2
+            - generic [ref=f2e360]:
+              - generic "Acheté chez SHEIN" [ref=f2e361]:
+                - img "SHEIN" [ref=f2e362]
+              - text: Jean droit taille haute
+            - generic [ref=f2e363]: 3 650 HTG
+          - link "TEMU Lampe solaire LED 1 290 HTG" [ref=f2e364] [cursor=pointer]:
+            - /url: /fr/monde/imp-3
+            - generic [ref=f2e369]:
+              - generic [ref=f2e370]: TEMU
+              - text: Lampe solaire LED
+            - generic [ref=f2e371]: 1 290 HTG
+          - link "AMAZON Tapis de yoga antidérapant 1 950 HTG" [ref=f2e372] [cursor=pointer]:
+            - /url: /fr/monde/imp-4
+            - generic [ref=f2e377]:
+              - generic "Acheté chez AMAZON" [ref=f2e378]:
+                - img "AMAZON" [ref=f2e379]
+              - text: Tapis de yoga antidérapant
+            - generic [ref=f2e380]: 1 950 HTG
+          - link "AMAZON Calculatrice scientifique 2 450 HTG" [ref=f2e381] [cursor=pointer]:
+            - /url: /fr/monde/imp-5
+            - generic [ref=f2e386]:
+              - generic "Acheté chez AMAZON" [ref=f2e387]:
+                - img "AMAZON" [ref=f2e388]
+              - text: Calculatrice scientifique
+            - generic [ref=f2e389]: 2 450 HTG
+          - link "ALIEXPRESS Chargeur rapide 20 W 990 HTG" [ref=f2e390] [cursor=pointer]:
+            - /url: /fr/monde/imp-6
+            - generic [ref=f2e395]:
+              - generic "Acheté chez ALIEXPRESS" [ref=f2e396]:
+                - img "ALIEXPRESS" [ref=f2e397]
+              - text: Chargeur rapide 20 W
+            - generic [ref=f2e398]: 990 HTG
+          - link "SHEIN Robe en lin brodée 2 890 HTG" [ref=f2e399] [cursor=pointer]:
+            - /url: /fr/monde/imp-7
+            - generic [ref=f2e404]:
+              - generic "Acheté chez SHEIN" [ref=f2e405]:
+                - img "SHEIN" [ref=f2e406]
+              - text: Robe en lin brodée
+            - generic [ref=f2e407]: 2 890 HTG
+          - link "ALIEXPRESS Batterie externe 10 000 mAh 2 290 HTG" [ref=f2e408] [cursor=pointer]:
+            - /url: /fr/monde/imp-8
+            - generic [ref=f2e413]:
+              - generic "Acheté chez ALIEXPRESS" [ref=f2e414]:
+                - img "ALIEXPRESS" [ref=f2e415]
+              - text: Batterie externe 10 000 mAh
+            - generic [ref=f2e416]: 2 290 HTG
+      - generic [ref=f2e417]:
+        - generic [ref=f2e418]:
+          - heading "Près de vous" [level=2] [ref=f2e420]
+          - link "Voir la carte" [ref=f2e421] [cursor=pointer]:
+            - /url: /fr/map
+        - generic [ref=f2e425]:
+          - link "Bel Soley Beauté Bel Soley Beauté 400 m · Place d'Armes Store de confiance Retrait en magasin Huile de ricin noire Kit de tresses" [ref=f2e426] [cursor=pointer]:
+            - /url: /fr/store/bel-soley
+            - generic [ref=f2e427]:
+              - img "Bel Soley Beauté" [ref=f2e432]
+              - generic [ref=f2e433]:
+                - generic [ref=f2e434]: Bel Soley Beauté
+                - generic [ref=f2e435]: 400 m · Place d'Armes
+            - generic [ref=f2e436]:
+              - generic [ref=f2e437]: Store de confiance
+              - generic [ref=f2e441]: Retrait en magasin
+            - generic [ref=f2e442]:
+              - img "Huile de ricin noire" [ref=f2e447]
+              - img "Kit de tresses" [ref=f2e456]
+          - link "Boutik Lakay Boutik Lakay 600 m · Rue Geffrard Store de confiance Retrait en magasin Robe en lin brodée Sandales en cuir tressé Jean droit taille haute" [ref=f2e457] [cursor=pointer]:
+            - /url: /fr/store/boutik-lakay
+            - generic [ref=f2e458]:
+              - img "Boutik Lakay" [ref=f2e463]
+              - generic [ref=f2e464]:
+                - generic [ref=f2e465]: Boutik Lakay
+                - generic [ref=f2e466]: 600 m · Rue Geffrard
+            - generic [ref=f2e467]:
+              - generic [ref=f2e468]: Store de confiance
+              - generic [ref=f2e472]: Retrait en magasin
+            - generic [ref=f2e473]:
+              - img "Robe en lin brodée" [ref=f2e478]
+              - img "Sandales en cuir tressé" [ref=f2e483]
+              - img "Jean droit taille haute" [ref=f2e488]
+          - link "Kay Pratik Kay Pratik 900 m · Rue Capitale Retrait en magasin Ventilateur rechargeable Lampe solaire LED" [ref=f2e489] [cursor=pointer]:
+            - /url: /fr/store/kay-pratik
+            - generic [ref=f2e490]:
+              - img "Kay Pratik" [ref=f2e495]
+              - generic [ref=f2e496]:
+                - generic [ref=f2e497]: Kay Pratik
+                - generic [ref=f2e498]: 900 m · Rue Capitale
+            - generic [ref=f2e499]: Retrait en magasin
+            - generic [ref=f2e501]:
+              - img "Ventilateur rechargeable" [ref=f2e510]
+              - img "Lampe solaire LED" [ref=f2e515]
+          - link "Tech Sud Tech Sud 1,2 km · Avenue des Quatre Chemins Store de confiance Retrait en magasin Écouteurs sans fil Chargeur rapide 20 W Coque antichoc" [ref=f2e516] [cursor=pointer]:
+            - /url: /fr/store/tech-sud
+            - generic [ref=f2e517]:
+              - img "Tech Sud" [ref=f2e522]
+              - generic [ref=f2e523]:
+                - generic [ref=f2e524]: Tech Sud
+                - generic [ref=f2e525]: 1,2 km · Avenue des Quatre Chemins
+            - generic [ref=f2e526]:
+              - generic [ref=f2e527]: Store de confiance
+              - generic [ref=f2e531]: Retrait en magasin
+            - generic [ref=f2e532]:
+              - img "Écouteurs sans fil" [ref=f2e537]
+              - img "Chargeur rapide 20 W" [ref=f2e542]
+              - img "Coque antichoc" [ref=f2e547]
+          - link "Mache Bon Pri Mache Bon Pri 1,6 km · Marché Rue Nicolas Retrait en magasin Café des Cayes 500 g Mamba (beurre d'arachide)" [ref=f2e548] [cursor=pointer]:
+            - /url: /fr/store/mache-bon-pri
+            - generic [ref=f2e549]:
+              - img "Mache Bon Pri" [ref=f2e554]
+              - generic [ref=f2e555]:
+                - generic [ref=f2e556]: Mache Bon Pri
+                - generic [ref=f2e557]: 1,6 km · Marché Rue Nicolas
+            - generic [ref=f2e558]: Retrait en magasin
+            - generic [ref=f2e560]:
+              - img "Café des Cayes 500 g" [ref=f2e565]
+              - img "Mamba (beurre d'arachide)" [ref=f2e570]
+          - link "Lekòl ak Jwèt Lekòl ak Jwèt 2,3 km · Route de Torbeck Retrait en magasin Sac à dos scolaire Kit de crayons x24 Ballon junior" [ref=f2e575] [cursor=pointer]:
+            - /url: /fr/store/lekol-ak-jwet
+            - generic [ref=f2e576]:
+              - img "Lekòl ak Jwèt" [ref=f2e581]
+              - generic [ref=f2e582]:
+                - generic [ref=f2e583]: Lekòl ak Jwèt
+                - generic [ref=f2e584]: 2,3 km · Route de Torbeck
+            - generic [ref=f2e585]: Retrait en magasin
+            - generic [ref=f2e587]:
+              - img "Sac à dos scolaire" [ref=f2e592]
+              - img "Kit de crayons x24" [ref=f2e597]
+              - img "Ballon junior" [ref=f2e602]
+          - link "Moto Pyès Sud Moto Pyès Sud 3,1 km · Carrefour Laborde Store de confiance Retrait en magasin" [ref=f2e603] [cursor=pointer]:
+            - /url: /fr/store/moto-pyes
+            - generic [ref=f2e604]:
+              - img "Moto Pyès Sud" [ref=f2e609]
+              - generic [ref=f2e610]:
+                - generic [ref=f2e611]: Moto Pyès Sud
+                - generic [ref=f2e612]: 3,1 km · Carrefour Laborde
+            - generic [ref=f2e613]:
+              - generic [ref=f2e614]: Store de confiance
+              - generic [ref=f2e618]: Retrait en magasin
+      - generic [ref=f2e632]:
+        - generic [ref=f2e633]:
+          - heading "Nouveaux sur Prelakay" [level=2] [ref=f2e635]
+          - link "Tout voir" [ref=f2e636] [cursor=pointer]:
+            - /url: /fr/discover?sort=new
+        - generic [ref=f2e640]:
+          - link "Wishlist Sac cabas en paille Ajouter au panier Sac cabas en paille 275 HTG 350 HTG 4,8 456 vendus Atelier Lagon · 700 m" [ref=f2e641] [cursor=pointer]:
+            - /url: /fr/p/mode-3
+            - button "Wishlist" [ref=f2e642]
+            - generic [ref=f2e647]:
+              - img "Sac cabas en paille" [ref=f2e652]
+              - button "Ajouter au panier" [ref=f2e653]
+            - generic [ref=f2e657]:
+              - generic [ref=f2e658]: Sac cabas en paille
+              - generic [ref=f2e659]:
+                - generic [ref=f2e660]: 275 HTG
+                - generic [ref=f2e661]: 350 HTG
+              - generic [ref=f2e662]: 4,8456 vendus
+              - generic [ref=f2e667]: Atelier Lagon · 700 m
+          - link "Wishlist Casquette brodée Ajouter au panier Casquette brodée 1 000 HTG 650 vendus Boutik Lakay Store de confiance · 600 m" [ref=f2e672] [cursor=pointer]:
+            - /url: /fr/p/mode-6
+            - button "Wishlist" [ref=f2e673]
+            - generic [ref=f2e678]:
+              - img "Casquette brodée" [ref=f2e683]
+              - button "Ajouter au panier" [ref=f2e684]
+            - generic [ref=f2e688]:
+              - generic [ref=f2e689]: Casquette brodée
+              - generic [ref=f2e690]: 1 000 HTG
+              - generic [ref=f2e692]: 650 vendus
+              - generic [ref=f2e697]:
+                - text: Boutik Lakay
+                - img "Store de confiance" [ref=f2e698]
+                - text: · 600 m
+          - link "Wishlist Ensemble enfant coton Ajouter au panier Ensemble enfant coton 4 050 HTG 4 700 HTG 4,6 190 vendus Atelier Lagon · 700 m" [ref=f2e702] [cursor=pointer]:
+            - /url: /fr/p/mode-7
+            - button "Wishlist" [ref=f2e703]
+            - generic [ref=f2e708]:
+              - img "Ensemble enfant coton" [ref=f2e713]
+              - button "Ajouter au panier" [ref=f2e714]
+            - generic [ref=f2e718]:
+              - generic [ref=f2e719]: Ensemble enfant coton
+              - generic [ref=f2e720]:
+                - generic [ref=f2e721]: 4 050 HTG
+                - generic [ref=f2e722]: 4 700 HTG
+              - generic [ref=f2e723]: 4,6190 vendus
+              - generic [ref=f2e728]: Atelier Lagon · 700 m
+          - link "Wishlist Enceinte Bluetooth Ajouter au panier Enceinte Bluetooth 325 HTG 525 HTG 684 vendus Tech Sud Store de confiance · 1,2 km" [ref=f2e733] [cursor=pointer]:
+            - /url: /fr/p/tech-6
+            - button "Wishlist" [ref=f2e734]
+            - generic [ref=f2e739]:
+              - img "Enceinte Bluetooth" [ref=f2e744]
+              - button "Ajouter au panier" [ref=f2e745]
+            - generic [ref=f2e749]:
+              - generic [ref=f2e750]: Enceinte Bluetooth
+              - generic [ref=f2e751]:
+                - generic [ref=f2e752]: 325 HTG
+                - generic [ref=f2e753]: 525 HTG
+              - generic [ref=f2e754]: 684 vendus
+              - generic [ref=f2e759]:
+                - text: Tech Sud
+                - img "Store de confiance" [ref=f2e760]
+                - text: · 1,2 km
+      - generic [ref=f2e764]:
+        - generic [ref=f2e765]:
+          - heading "Prêts à retirer aujourd'hui" [level=2] [ref=f2e767]
+          - link "Tout voir" [ref=f2e768] [cursor=pointer]:
+            - /url: /fr/discover?ready=1
+        - generic [ref=f2e772]:
+          - link "Wishlist Robe en lin brodée Bientôt épuisé Ajouter au panier Robe en lin brodée 3 250 HTG 4,8 85 vendus Boutik Lakay Store de confiance · 600 m" [ref=f2e773] [cursor=pointer]:
+            - /url: /fr/p/mode-0
+            - button "Wishlist" [ref=f2e774]
+            - generic [ref=f2e779]:
+              - img "Robe en lin brodée" [ref=f2e784]
+              - generic [ref=f2e785]: Bientôt épuisé
+              - button "Ajouter au panier" [ref=f2e786]
+            - generic [ref=f2e790]:
+              - generic [ref=f2e791]: Robe en lin brodée
+              - generic [ref=f2e792]: 3 250 HTG
+              - generic [ref=f2e794]: 4,885 vendus
+              - generic [ref=f2e803]:
+                - text: Boutik Lakay
+                - img "Store de confiance" [ref=f2e804]
+                - text: · 600 m
+          - link "Wishlist Casquette brodée Ajouter au panier Casquette brodée 1 000 HTG 650 vendus Boutik Lakay Store de confiance · 600 m" [ref=f2e808] [cursor=pointer]:
+            - /url: /fr/p/mode-6
+            - button "Wishlist" [ref=f2e809]
+            - generic [ref=f2e814]:
+              - img "Casquette brodée" [ref=f2e819]
+              - button "Ajouter au panier" [ref=f2e820]
+            - generic [ref=f2e824]:
+              - generic [ref=f2e825]: Casquette brodée
+              - generic [ref=f2e826]: 1 000 HTG
+              - generic [ref=f2e828]: 650 vendus
+              - generic [ref=f2e833]:
+                - text: Boutik Lakay
+                - img "Store de confiance" [ref=f2e834]
+                - text: · 600 m
+          - link "Wishlist Chargeur rapide 20 W Ajouter au panier Chargeur rapide 20 W 1 325 HTG 1 975 HTG 4,9 260 vendus Tech Sud Store de confiance · 1,2 km" [ref=f2e838] [cursor=pointer]:
+            - /url: /fr/p/tech-1
+            - button "Wishlist" [ref=f2e839]
+            - generic [ref=f2e844]:
+              - img "Chargeur rapide 20 W" [ref=f2e849]
+              - button "Ajouter au panier" [ref=f2e850]
+            - generic [ref=f2e854]:
+              - generic [ref=f2e855]: Chargeur rapide 20 W
+              - generic [ref=f2e856]:
+                - generic [ref=f2e857]: 1 325 HTG
+                - generic [ref=f2e858]: 1 975 HTG
+              - generic [ref=f2e859]: 4,9260 vendus
+              - generic [ref=f2e868]:
+                - text: Tech Sud
+                - img "Store de confiance" [ref=f2e869]
+                - text: · 1,2 km
+          - link "Wishlist Coque antichoc Bientôt épuisé Ajouter au panier Coque antichoc 500 HTG 800 HTG 4,5 487 vendus Tech Sud Store de confiance · 1,2 km" [ref=f2e873] [cursor=pointer]:
+            - /url: /fr/p/tech-2
+            - button "Wishlist" [ref=f2e874]
+            - generic [ref=f2e879]:
+              - img "Coque antichoc" [ref=f2e884]
+              - generic [ref=f2e885]: Bientôt épuisé
+              - button "Ajouter au panier" [ref=f2e886]
+            - generic [ref=f2e890]:
+              - generic [ref=f2e891]: Coque antichoc
+              - generic [ref=f2e892]:
+                - generic [ref=f2e893]: 500 HTG
+                - generic [ref=f2e894]: 800 HTG
+              - generic [ref=f2e895]: 4,5487 vendus
+              - generic [ref=f2e904]:
+                - text: Tech Sud
+                - img "Store de confiance" [ref=f2e905]
+                - text: · 1,2 km
+          - link "Wishlist Enceinte Bluetooth Ajouter au panier Enceinte Bluetooth 325 HTG 525 HTG 684 vendus Tech Sud Store de confiance · 1,2 km" [ref=f2e909] [cursor=pointer]:
+            - /url: /fr/p/tech-6
+            - button "Wishlist" [ref=f2e910]
+            - generic [ref=f2e915]:
+              - img "Enceinte Bluetooth" [ref=f2e920]
+              - button "Ajouter au panier" [ref=f2e921]
+            - generic [ref=f2e925]:
+              - generic [ref=f2e926]: Enceinte Bluetooth
+              - generic [ref=f2e927]:
+                - generic [ref=f2e928]: 325 HTG
+                - generic [ref=f2e929]: 525 HTG
+              - generic [ref=f2e930]: 684 vendus
+              - generic [ref=f2e935]:
+                - text: Tech Sud
+                - img "Store de confiance" [ref=f2e936]
+                - text: · 1,2 km
+          - link "Wishlist Ventilateur rechargeable Ajouter au panier Ventilateur rechargeable 300 HTG 489 vendus Kay Pratik · 900 m" [ref=f2e940] [cursor=pointer]:
+            - /url: /fr/p/maison-1
+            - button "Wishlist" [ref=f2e941]
+            - generic [ref=f2e946]:
+              - img "Ventilateur rechargeable" [ref=f2e951]
+              - button "Ajouter au panier" [ref=f2e952]
+            - generic [ref=f2e956]:
+              - generic [ref=f2e957]: Ventilateur rechargeable
+              - generic [ref=f2e958]: 300 HTG
+              - generic [ref=f2e960]: 489 vendus
+              - generic [ref=f2e961]: Kay Pratik · 900 m
+          - link "Wishlist Lampe solaire LED Ajouter au panier Lampe solaire LED 1 525 HTG 4,3 158 vendus Kay Pratik · 900 m" [ref=f2e966] [cursor=pointer]:
+            - /url: /fr/p/maison-2
+            - button "Wishlist" [ref=f2e967]
+            - generic [ref=f2e972]:
+              - img "Lampe solaire LED" [ref=f2e977]
+              - button "Ajouter au panier" [ref=f2e978]
+            - generic [ref=f2e982]:
+              - generic [ref=f2e983]: Lampe solaire LED
+              - generic [ref=f2e984]: 1 525 HTG
+              - generic [ref=f2e986]: 4,3158 vendus
+              - generic [ref=f2e991]: Kay Pratik · 900 m
+          - link "Wishlist Seau et balai Ajouter au panier Seau et balai 650 HTG 4,8 16 vendus Kay Pratik · 900 m" [ref=f2e996] [cursor=pointer]:
+            - /url: /fr/p/maison-4
+            - button "Wishlist" [ref=f2e997]
+            - generic [ref=f2e1002]:
+              - img "Seau et balai" [ref=f2e1007]
+              - button "Ajouter au panier" [ref=f2e1008]
+            - generic [ref=f2e1012]:
+              - generic [ref=f2e1013]: Seau et balai
+              - generic [ref=f2e1014]: 650 HTG
+              - generic [ref=f2e1016]: 4,816 vendus
+              - generic [ref=f2e1021]: Kay Pratik · 900 m
+          - link "Wishlist Huile de ricin noire Ajouter au panier Huile de ricin noire 3 775 HTG 4 vendus Bel Soley Beauté Store de confiance · 400 m" [ref=f2e1026] [cursor=pointer]:
+            - /url: /fr/p/beaute-0
+            - button "Wishlist" [ref=f2e1027]
+            - generic [ref=f2e1032]:
+              - img "Huile de ricin noire" [ref=f2e1037]
+              - button "Ajouter au panier" [ref=f2e1038]
+            - generic [ref=f2e1042]:
+              - generic [ref=f2e1043]: Huile de ricin noire
+              - generic [ref=f2e1044]: 3 775 HTG
+              - generic [ref=f2e1046]: 4 vendus
+              - generic [ref=f2e1051]:
+                - text: Bel Soley Beauté
+                - img "Store de confiance" [ref=f2e1052]
+                - text: · 400 m
+          - link "Wishlist Kit de tresses Ajouter au panier Kit de tresses 3 975 HTG 4,2 143 vendus Bel Soley Beauté Store de confiance · 400 m" [ref=f2e1056] [cursor=pointer]:
+            - /url: /fr/p/beaute-2
+            - button "Wishlist" [ref=f2e1057]
+            - generic [ref=f2e1062]:
+              - img "Kit de tresses" [ref=f2e1067]
+              - button "Ajouter au panier" [ref=f2e1068]
+            - generic [ref=f2e1072]:
+              - generic [ref=f2e1073]: Kit de tresses
+              - generic [ref=f2e1074]: 3 975 HTG
+              - generic [ref=f2e1076]: 4,2143 vendus
+              - generic [ref=f2e1085]:
+                - text: Bel Soley Beauté
+                - img "Store de confiance" [ref=f2e1086]
+                - text: · 400 m
+      - generic [ref=f2e1090]:
+        - heading "Pour vous" [level=2] [ref=f2e1093]
+        - generic [ref=f2e1094]:
+          - link "Wishlist Chemise guayabera homme Ajouter au panier Chemise guayabera homme 4 625 HTG 6 325 HTG 833 vendus Atelier Lagon · 700 m" [ref=f2e1096] [cursor=pointer]:
+            - /url: /fr/p/mode-1
+            - button "Wishlist" [ref=f2e1097]
+            - generic [ref=f2e1102]:
+              - img "Chemise guayabera homme" [ref=f2e1107]
+              - button "Ajouter au panier" [ref=f2e1108]
+            - generic [ref=f2e1112]:
+              - generic [ref=f2e1113]: Chemise guayabera homme
+              - generic [ref=f2e1114]:
+                - generic [ref=f2e1115]: 4 625 HTG
+                - generic [ref=f2e1116]: 6 325 HTG
+              - generic [ref=f2e1117]: 833 vendus
+              - generic [ref=f2e1118]: Atelier Lagon · 700 m
+          - link "Wishlist T-shirt « Lakay » coton Ajouter au panier T-shirt « Lakay » coton 1 350 HTG 401 vendus Atelier Lagon · 700 m" [ref=f2e1124] [cursor=pointer]:
+            - /url: /fr/p/mode-5
+            - button "Wishlist" [ref=f2e1125]
+            - generic [ref=f2e1130]:
+              - img "T-shirt « Lakay » coton" [ref=f2e1135]
+              - button "Ajouter au panier" [ref=f2e1136]
+            - generic [ref=f2e1140]:
+              - generic [ref=f2e1141]: T-shirt « Lakay » coton
+              - generic [ref=f2e1142]: 1 350 HTG
+              - generic [ref=f2e1144]: 401 vendus
+              - generic [ref=f2e1145]: Atelier Lagon · 700 m
+          - link "Wishlist Smartphone 128 Go Ajouter au panier Smartphone 128 Go 10 125 HTG 4,6 516 vendus Tech Sud Store de confiance · 1,2 km" [ref=f2e1151] [cursor=pointer]:
+            - /url: /fr/p/tech-4
+            - button "Wishlist" [ref=f2e1152]
+            - generic [ref=f2e1157]:
+              - img "Smartphone 128 Go" [ref=f2e1162]
+              - button "Ajouter au panier" [ref=f2e1163]
+            - generic [ref=f2e1167]:
+              - generic [ref=f2e1168]: Smartphone 128 Go
+              - generic [ref=f2e1169]: 10 125 HTG
+              - generic [ref=f2e1171]: 4,6516 vendus
+              - generic [ref=f2e1180]:
+                - text: Tech Sud
+                - img "Store de confiance" [ref=f2e1181]
+                - text: · 1,2 km
+          - link "Wishlist Kit de tresses Ajouter au panier Kit de tresses 3 975 HTG 4,2 143 vendus Bel Soley Beauté Store de confiance · 400 m" [ref=f2e1186] [cursor=pointer]:
+            - /url: /fr/p/beaute-2
+            - button "Wishlist" [ref=f2e1187]
+            - generic [ref=f2e1192]:
+              - img "Kit de tresses" [ref=f2e1197]
+              - button "Ajouter au panier" [ref=f2e1198]
+            - generic [ref=f2e1202]:
+              - generic [ref=f2e1203]: Kit de tresses
+              - generic [ref=f2e1204]: 3 975 HTG
+              - generic [ref=f2e1206]: 4,2143 vendus
+              - generic [ref=f2e1215]:
+                - text: Bel Soley Beauté
+                - img "Store de confiance" [ref=f2e1216]
+                - text: · 400 m
+          - link "Wishlist Casquette brodée Ajouter au panier Casquette brodée 1 000 HTG 650 vendus Boutik Lakay Store de confiance · 600 m" [ref=f2e1221] [cursor=pointer]:
+            - /url: /fr/p/mode-6
+            - button "Wishlist" [ref=f2e1222]
+            - generic [ref=f2e1227]:
+              - img "Casquette brodée" [ref=f2e1232]
+              - button "Ajouter au panier" [ref=f2e1233]
+            - generic [ref=f2e1237]:
+              - generic [ref=f2e1238]: Casquette brodée
+              - generic [ref=f2e1239]: 1 000 HTG
+              - generic [ref=f2e1241]: 650 vendus
+              - generic [ref=f2e1246]:
+                - text: Boutik Lakay
+                - img "Store de confiance" [ref=f2e1247]
+                - text: · 600 m
+          - link "Wishlist Chargeur rapide 20 W Ajouter au panier Chargeur rapide 20 W 1 325 HTG 1 975 HTG 4,9 260 vendus Tech Sud Store de confiance · 1,2 km" [ref=f2e1252] [cursor=pointer]:
+            - /url: /fr/p/tech-1
+            - button "Wishlist" [ref=f2e1253]
+            - generic [ref=f2e1258]:
+              - img "Chargeur rapide 20 W" [ref=f2e1263]
+              - button "Ajouter au panier" [ref=f2e1264]
+            - generic [ref=f2e1268]:
+              - generic [ref=f2e1269]: Chargeur rapide 20 W
+              - generic [ref=f2e1270]:
+                - generic [ref=f2e1271]: 1 325 HTG
+                - generic [ref=f2e1272]: 1 975 HTG
+              - generic [ref=f2e1273]: 4,9260 vendus
+              - generic [ref=f2e1282]:
+                - text: Tech Sud
+                - img "Store de confiance" [ref=f2e1283]
+                - text: · 1,2 km
+          - link "Wishlist Rideau occultant Ajouter au panier Rideau occultant 375 HTG 525 HTG 4,5 585 vendus Kay Pratik · 900 m" [ref=f2e1288] [cursor=pointer]:
+            - /url: /fr/p/maison-5
+            - button "Wishlist" [ref=f2e1289]
+            - generic [ref=f2e1294]:
+              - img "Rideau occultant" [ref=f2e1299]
+              - button "Ajouter au panier" [ref=f2e1300]
+            - generic [ref=f2e1304]:
+              - generic [ref=f2e1305]: Rideau occultant
+              - generic [ref=f2e1306]:
+                - generic [ref=f2e1307]: 375 HTG
+                - generic [ref=f2e1308]: 525 HTG
+              - generic [ref=f2e1309]: 4,5585 vendus
+              - generic [ref=f2e1314]: Kay Pratik · 900 m
+          - link "Wishlist Riz local 5 kg Ajouter au panier Riz local 5 kg 1 975 HTG 2 225 HTG 325 vendus Mache Bon Pri · 1,6 km" [ref=f2e1320] [cursor=pointer]:
+            - /url: /fr/p/alim-6
+            - button "Wishlist" [ref=f2e1321]
+            - generic [ref=f2e1326]:
+              - img "Riz local 5 kg" [ref=f2e1331]
+              - button "Ajouter au panier" [ref=f2e1332]
+            - generic [ref=f2e1336]:
+              - generic [ref=f2e1337]: Riz local 5 kg
+              - generic [ref=f2e1338]:
+                - generic [ref=f2e1339]: 1 975 HTG
+                - generic [ref=f2e1340]: 2 225 HTG
+              - generic [ref=f2e1341]: 325 vendus
+              - generic [ref=f2e1342]: Mache Bon Pri · 1,6 km
+          - link "Wishlist Kit de crayons x24 Ajouter au panier Kit de crayons x24 1 200 HTG 1 750 HTG 295 vendus Lekòl ak Jwèt · 2,3 km" [ref=f2e1348] [cursor=pointer]:
+            - /url: /fr/p/enfants-1
+            - button "Wishlist" [ref=f2e1349]
+            - generic [ref=f2e1354]:
+              - img "Kit de crayons x24" [ref=f2e1359]
+              - button "Ajouter au panier" [ref=f2e1360]
+            - generic [ref=f2e1364]:
+              - generic [ref=f2e1365]: Kit de crayons x24
+              - generic [ref=f2e1366]:
+                - generic [ref=f2e1367]: 1 200 HTG
+                - generic [ref=f2e1368]: 1 750 HTG
+              - generic [ref=f2e1369]: 295 vendus
+              - generic [ref=f2e1370]: Lekòl ak Jwèt · 2,3 km
+          - link "Wishlist Haltères 2 x 2 kg Ajouter au panier Haltères 2 x 2 kg 4 750 HTG 4,1 873 vendus Lekòl ak Jwèt · 2,3 km" [ref=f2e1376] [cursor=pointer]:
+            - /url: /fr/p/sport-3
+            - button "Wishlist" [ref=f2e1377]
+            - generic [ref=f2e1382]:
+              - img "Haltères 2 x 2 kg" [ref=f2e1387]
+              - button "Ajouter au panier" [ref=f2e1388]
+            - generic [ref=f2e1392]:
+              - generic [ref=f2e1393]: Haltères 2 x 2 kg
+              - generic [ref=f2e1394]: 4 750 HTG
+              - generic [ref=f2e1396]: 4,1873 vendus
+              - generic [ref=f2e1401]: Lekòl ak Jwèt · 2,3 km
+          - link "Wishlist Robe en lin brodée Bientôt épuisé Ajouter au panier Robe en lin brodée 3 250 HTG 4,8 85 vendus Boutik Lakay Store de confiance · 600 m" [ref=f2e1407] [cursor=pointer]:
+            - /url: /fr/p/mode-0
+            - button "Wishlist" [ref=f2e1408]
+            - generic [ref=f2e1413]:
+              - img "Robe en lin brodée" [ref=f2e1418]
+              - generic [ref=f2e1419]: Bientôt épuisé
+              - button "Ajouter au panier" [ref=f2e1420]
+            - generic [ref=f2e1424]:
+              - generic [ref=f2e1425]: Robe en lin brodée
+              - generic [ref=f2e1426]: 3 250 HTG
+              - generic [ref=f2e1428]: 4,885 vendus
+              - generic [ref=f2e1437]:
+                - text: Boutik Lakay
+                - img "Store de confiance" [ref=f2e1438]
+                - text: · 600 m
+          - link "Wishlist Sandales en cuir tressé Bientôt épuisé Ajouter au panier Sandales en cuir tressé 975 HTG 4,8 102 vendus Boutik Lakay Store de confiance · 600 m" [ref=f2e1443] [cursor=pointer]:
+            - /url: /fr/p/mode-2
+            - button "Wishlist" [ref=f2e1444]
+            - generic [ref=f2e1449]:
+              - img "Sandales en cuir tressé" [ref=f2e1454]
+              - generic [ref=f2e1455]: Bientôt épuisé
+              - button "Ajouter au panier" [ref=f2e1456]
+            - generic [ref=f2e1460]:
+              - generic [ref=f2e1461]: Sandales en cuir tressé
+              - generic [ref=f2e1462]: 975 HTG
+              - generic [ref=f2e1464]: 4,8102 vendus
+              - generic [ref=f2e1473]:
+                - text: Boutik Lakay
+                - img "Store de confiance" [ref=f2e1474]
+                - text: · 600 m
+        - button "Voir plus de produits" [ref=f2e1479] [cursor=pointer]
+  - contentinfo [ref=f2e1480]:
+    - generic [ref=f2e1481]:
+      - generic [ref=f2e1482]:
+        - generic [ref=f2e1483]:
+          - img "Prelakay" [ref=f2e1485]
+          - paragraph [ref=f2e1486]: Cherchez-vous encore votre produit ?
+          - paragraph [ref=f2e1487]: Le marketplace des stores d'Haïti.
+          - generic "Suivez-nous" [ref=f2e1488]:
+            - link "Prelakay sur Instagram (@prelakay)" [ref=f2e1489] [cursor=pointer]:
+              - /url: https://www.instagram.com/prelakay
+            - link "Prelakay sur X (@prelakay)" [ref=f2e1490] [cursor=pointer]:
+              - /url: https://x.com/prelakay
+        - generic [ref=f2e1491]:
+          - heading "Acheter" [level=4] [ref=f2e1492]
+          - link "Découvrir" [ref=f2e1493] [cursor=pointer]:
+            - /url: /fr/discover
+          - link "Carte des stores" [ref=f2e1494] [cursor=pointer]:
+            - /url: /fr/map
+          - link "Retrait en magasin" [ref=f2e1495] [cursor=pointer]:
+            - /url: /fr/help
+          - link "Wallet" [ref=f2e1496] [cursor=pointer]:
+            - /url: /fr/wallet
+        - generic [ref=f2e1497]:
+          - heading "Vendre" [level=4] [ref=f2e1498]
+          - link "Enregistrer son commerce" [ref=f2e1499] [cursor=pointer]:
+            - /url: /fr/sell
+          - link "Devenir store de confiance" [ref=f2e1500] [cursor=pointer]:
+            - /url: /fr/help
+          - link "Devenir un partenaire de paiement" [ref=f2e1501] [cursor=pointer]:
+            - /url: /fr/partenaires/paiement
+          - link "Devenir partenaire de livraison" [ref=f2e1502] [cursor=pointer]:
+            - /url: /fr/partenaires/livraison
+          - link "Ambassadeurs étudiants" [ref=f2e1503] [cursor=pointer]:
+            - /url: /fr/ambassadeurs
+        - generic [ref=f2e1504]:
+          - heading "Aide" [level=4] [ref=f2e1505]
+          - link "Centre d'aide" [ref=f2e1506] [cursor=pointer]:
+            - /url: /fr/help
+          - link "Litiges et remboursements" [ref=f2e1507] [cursor=pointer]:
+            - /url: /fr/help
+          - button "Kreyòl" [ref=f2e1508] [cursor=pointer]
+          - button "Télécharger l'app" [ref=f2e1509] [cursor=pointer]
+        - generic [ref=f2e1510]:
+          - heading "Légal" [level=4] [ref=f2e1511]
+          - link "Conditions d'utilisation" [ref=f2e1512] [cursor=pointer]:
+            - /url: /fr/legal/conditions
+          - link "Conditions des vendeurs" [ref=f2e1513] [cursor=pointer]:
+            - /url: /fr/legal/vendeurs
+          - link "Politique de retours" [ref=f2e1514] [cursor=pointer]:
+            - /url: /fr/legal/retours
+          - link "Politique de confidentialité" [ref=f2e1515] [cursor=pointer]:
+            - /url: /fr/legal/confidentialite
+          - link "Moyens de paiement" [ref=f2e1516] [cursor=pointer]:
+            - /url: /fr/legal/paiement
+          - link "Mentions légales" [ref=f2e1517] [cursor=pointer]:
+            - /url: /fr/legal/mentions
+          - link "Crédits" [ref=f2e1518] [cursor=pointer]:
+            - /url: /fr/credits
+      - generic [ref=f2e1519]:
+        - heading "Moyens de paiement" [level=4] [ref=f2e1520]
+        - list "Moyens de paiement acceptés" [ref=f2e1521]:
+          - listitem [ref=f2e1522]:
+            - img "MonCash" [ref=f2e1523]
+          - listitem [ref=f2e1524]:
+            - img "NatCash" [ref=f2e1526]
+          - listitem [ref=f2e1527]:
+            - img "Sogebank" [ref=f2e1528]
+          - listitem [ref=f2e1529]:
+            - img "Visa" [ref=f2e1530]
+          - listitem [ref=f2e1531]:
+            - img "Mastercard" [ref=f2e1532]
+          - listitem [ref=f2e1533]:
+            - img "PayPal" [ref=f2e1534]
+          - listitem [ref=f2e1535]:
+            - img "Payoneer" [ref=f2e1536]
+          - listitem [ref=f2e1537]:
+            - img "Cash App" [ref=f2e1538]
+      - generic [ref=f2e1539]:
+        - generic [ref=f2e1540]: © 2026 Prelakay LLC · Haïti
+        - link "Espace admin" [ref=f2e1542] [cursor=pointer]:
+          - /url: /admin/login
+  - region "Notifications alt+T"
+  - alert [ref=f2e1543]

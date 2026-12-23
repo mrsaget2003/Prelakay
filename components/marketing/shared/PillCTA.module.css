@@ -1,0 +1,60 @@
+.pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px 0 8px;
+  border-radius: 6px;
+  corner-shape: squircle;
+  background: var(--color-lagon-500);
+  color: var(--color-white);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  transition: background-color 0.3s var(--ease-soft);
+}
+
+/* Zone de clic de 44 px sans changer le dessin. */
+.pill::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 100%;
+  height: 44px;
+  translate: -50% -50%;
+}
+
+.square {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  corner-shape: squircle;
+  background: var(--color-white);
+  transition:
+    transform 0.3s var(--ease-soft),
+    border-radius 0.3s var(--ease-soft);
+}
+
+.pill:active {
+  transform: scale(0.97);
+}
+
+.pill:focus-visible {
+  outline: 2px solid var(--color-lagon-300);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pill:hover {
+    background: var(--color-lagon-700);
+  }
+
+  .pill:hover .square {
+    border-radius: 50%;
+    corner-shape: round;
+    transform: rotate(90deg);
+  }
+}

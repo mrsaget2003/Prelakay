@@ -1,0 +1,380 @@
+/* Fenêtre de partage d'un article (ShareDialog.tsx). Tokens de docs/DESIGN-PRELAKAY.md (app/[lang]/globals.css). */
+
+/* ── Bouton qui ouvre la fenêtre ── */
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-neutral-300);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-black);
+  font: inherit;
+  font-size: var(--text-label);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--dur-xs) var(--ease-soft), border-color var(--dur-xs) var(--ease-soft), transform 120ms var(--ease-soft);
+}
+.trigger :global(.icon) {
+  width: 14px;
+  height: 14px;
+  color: var(--color-lagon-500);
+}
+@media (hover: hover) and (pointer: fine) {
+  .trigger:hover {
+    background: var(--color-neutral-100);
+    border-color: var(--color-neutral-500);
+  }
+}
+.trigger:active {
+  transform: scale(0.97);
+}
+.trigger:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* ── La fenêtre ── */
+.dialog {
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-black);
+  overflow: visible;
+}
+.dialog::backdrop {
+  background: rgb(5 42 46 / 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.card {
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-5);
+  border-radius: 0;
+  background: var(--color-white);
+  box-shadow:
+    0 0 0 1px rgb(11 12 16 / 0.06),
+    0 2px 4px rgb(11 12 16 / 0.06),
+    0 24px 28px -12px rgb(11 12 16 / 0.16);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+.title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 0;
+  background: var(--color-neutral-100);
+  color: var(--color-black);
+  cursor: pointer;
+  transition: background var(--dur-xs) var(--ease-soft), transform 120ms var(--ease-soft);
+}
+.close :global(.icon) {
+  width: 16px;
+  height: 16px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .close:hover {
+    background: var(--color-neutral-300);
+  }
+}
+.close:active {
+  transform: scale(0.95);
+}
+
+/* Aperçu de ce qui part */
+.preview {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3);
+  border-radius: 0;
+  background: var(--color-neutral-100);
+}
+.thumb {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 0;
+  object-fit: cover;
+}
+.thumbMesh {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(60% 60% at 20% 20%, var(--color-lagon-300) 0%, transparent 70%),
+    radial-gradient(70% 70% at 90% 90%, var(--color-lagon-500) 0%, transparent 70%),
+    var(--color-lagon-900);
+}
+.previewText {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.previewTitle {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.previewMeta {
+  font-size: var(--text-label);
+  line-height: 1.4;
+  color: var(--color-neutral-700);
+}
+
+.label {
+  margin: var(--space-5) 0 var(--space-3);
+  font-size: var(--text-label);
+  font-weight: 500;
+  color: var(--color-neutral-700);
+}
+
+/* Réseaux : 5 colonnes sur bureau, 4 sur téléphone */
+.nets {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.net {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-2) 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-black);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--dur-xs) var(--ease-soft);
+}
+.logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 0;
+  transition: transform var(--dur-sm) var(--ease-out-expo);
+}
+.more {
+  display: grid;
+  place-items: center;
+  background: var(--color-neutral-100);
+  color: var(--color-lagon-500);
+}
+.more :global(.icon) {
+  width: 20px;
+  height: 20px;
+}
+.netLabel {
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: var(--text-label);
+  line-height: 1.4;
+}
+@media (hover: hover) and (pointer: fine) {
+  .net:hover {
+    background: var(--color-neutral-100);
+  }
+  .net:hover .logo {
+    transform: translateY(-2px);
+  }
+}
+.net:active .logo {
+  transform: scale(0.95);
+}
+.net:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: 0;
+}
+
+/* Boîte du lien : angles droits, comme tout le site (aucun arrondi, 23 déc. 2026). */
+.linkBox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+  padding: 6px 6px 6px var(--space-4);
+  border: 1px solid var(--color-neutral-300);
+  border-radius: 0;
+  background: var(--color-white);
+  transition: border-color var(--dur-xs) var(--ease-soft), box-shadow var(--dur-xs) var(--ease-soft);
+}
+.linkBox:focus-within {
+  border-color: var(--color-lagon-500);
+  box-shadow: 0 0 0 3px rgb(14 107 116 / 0.15);
+}
+.linkIcon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--color-neutral-500);
+}
+.url {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-neutral-700);
+  font: inherit;
+  font-size: 0.875rem;
+  text-overflow: ellipsis;
+}
+.url:focus {
+  outline: none;
+}
+.copy {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 112px;
+  height: 44px;
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: 0;
+  background: var(--color-lagon-500);
+  color: var(--color-white);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--dur-xs) var(--ease-soft), transform 120ms var(--ease-soft);
+}
+.copy :global(.icon) {
+  width: 14px;
+  height: 14px;
+}
+.copyIcon {
+  display: inline-grid;
+}
+@media (hover: hover) and (pointer: fine) {
+  .copy:hover {
+    background: var(--color-lagon-700);
+  }
+}
+.copy:active {
+  transform: scale(0.97);
+}
+.copy:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+.linkBox[data-copied] .copy {
+  background: var(--color-success);
+}
+
+/* ── Mouvement (seulement si l'utilisateur ne le refuse pas) ── */
+@media (prefers-reduced-motion: no-preference) {
+  .dialog[open] .card {
+    animation: shareIn 320ms var(--ease-out-expo);
+  }
+  .dialog[open]::backdrop {
+    animation: shareFade 240ms var(--ease-soft);
+  }
+  .dialog[open] .nets > li {
+    animation: shareNet 360ms var(--ease-out-expo) both;
+    animation-delay: calc(60ms + var(--i, 0) * 25ms);
+  }
+  .linkBox[data-copied] .copy {
+    animation: sharePulse 220ms var(--ease-out-expo);
+  }
+  .copyIcon {
+    animation: shareSwap 180ms var(--ease-soft);
+  }
+}
+@keyframes shareIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+}
+@keyframes shareFade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes shareNet {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes sharePulse {
+  50% {
+    transform: scale(1.06);
+  }
+}
+@keyframes shareSwap {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: scale(0.8);
+  }
+}
+
+/* ── Téléphone : la fenêtre devient une feuille collée en bas ── */
+@media (max-width: 599px) {
+  .dialog {
+    width: 100vw;
+    max-width: 100vw;
+    margin: auto 0 0;
+  }
+  .card {
+    padding: var(--space-5) var(--space-4) calc(var(--space-5) + env(safe-area-inset-bottom));
+    border-radius: 0;
+  }
+  .nets {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .copy {
+    min-width: 0;
+    padding: 0 var(--space-4);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .dialog[open] .card {
+      animation: shareUp 360ms var(--ease-out-expo);
+    }
+  }
+}
+@keyframes shareUp {
+  from {
+    transform: translateY(100%);
+  }
+}

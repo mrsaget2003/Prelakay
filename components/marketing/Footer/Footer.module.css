@@ -1,0 +1,309 @@
+/* #7 Pied de page sombre (réf. itsasidejob.com, relevée le 22 déc. 2026 : colonnes à ≈ 35 %, bouton à
+   droite, « back to top » au centre de la ligne du bas ; mot-marque géant repris de Motive). */
+.footer {
+  --pad-x: 40px;
+
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  padding: 64px var(--pad-x) 24px;
+  background: var(--color-black);
+  color: var(--color-white);
+  overflow: clip;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 24fr 4fr 72fr;
+  align-items: start;
+}
+
+.lead {
+  grid-column: 1;
+  display: grid;
+  justify-items: start;
+  gap: 24px;
+}
+
+.lead > :last-child {
+  margin-top: 24px;
+}
+
+.tagline {
+  max-width: 12ch;
+  font-family: var(--font-heading), Georgia, serif;
+  font-size: clamp(1.75rem, 1.2rem + 1.4vw, 2.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+/* Grille à zones : chaque groupe a sa place (style gridArea dans Footer.tsx). */
+.columns {
+  grid-column: 3;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-areas:
+    "prelakay commencer legal aide"
+    "prelakay ressources legal suivre";
+  grid-template-rows: auto 1fr;
+  column-gap: 24px;
+  row-gap: 40px;
+  align-items: start;
+}
+
+.group {
+  min-width: 0;
+}
+
+/* Titre de groupe : petites capitales grises, nettement sous les liens (hiérarchie lisible). */
+.colTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-neutral-500);
+}
+
+.square {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  corner-shape: squircle;
+  background: var(--color-lagon-300);
+}
+
+.links {
+  display: grid;
+  list-style: none;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+/* Lien : 36 px de haut au moins (zone de toucher), texte blanc. */
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: var(--color-white);
+}
+
+/* Lien avec icône 28 px (réseaux, e-mail, WhatsApp). */
+.iconLink {
+  gap: 12px;
+  min-height: 44px;
+}
+
+.socialImg {
+  flex: none;
+  width: 28px;
+  height: 28px;
+}
+
+.socialSoon {
+  opacity: 0.45;
+  filter: grayscale(1);
+}
+
+/* E-mail : une tuile lagon de la taille des icônes de réseaux, enveloppe blanche dedans. */
+.mailTile {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  corner-shape: squircle;
+  background: var(--color-lagon-500);
+  color: var(--color-white);
+  font-size: 13px;
+}
+
+/* L'adresse ne se coupe qu'avant « @ » (jamais après le tiret de « contactez- »). */
+.nowrap {
+  white-space: nowrap;
+}
+
+.link:focus-visible,
+.backTop:focus-visible {
+  outline: 2px solid var(--color-lagon-300);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Logo géant : toute la largeur ; le scroll ne joue que sur scale (origine en bas à gauche). */
+.logo {
+  width: 100%;
+  transform-origin: 0% 100%;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.logoImg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.soonItem {
+  color: var(--color-neutral-500);
+}
+
+.soonTag {
+  margin-left: 4px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  corner-shape: squircle;
+  background: rgb(255 250 247 / 0.08);
+  font-size: 0.75rem;
+}
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgb(255 250 247 / 0.14);
+  font-size: 0.75rem;
+  color: var(--color-neutral-500);
+}
+
+.backTop {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: var(--color-white);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+@media (max-width: 1023px) {
+  .top {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .tagline {
+    max-width: none;
+  }
+
+  .columns {
+    width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .footer {
+    --pad-x: 16px;
+
+    gap: 48px;
+    padding-top: 48px;
+  }
+
+  .top {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  /* Téléphone : deux colonnes de liens courts, puis Centre d'aide et Suivre sur toute la largeur.
+     Un filet sépare la lettre d'information des liens. */
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "prelakay commencer"
+      "ressources legal"
+      "aide aide"
+      "suivre suivre";
+    grid-template-rows: none;
+    column-gap: 16px;
+    row-gap: 32px;
+    padding-top: 32px;
+    border-top: 1px solid rgb(255 250 247 / 0.14);
+  }
+
+  .links {
+    font-size: 1rem;
+  }
+
+  .link {
+    min-height: 40px;
+  }
+
+  /* Réseaux côte à côte sur une ligne (retour à la ligne si l'écran est trop étroit). */
+  .socials {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 24px;
+  }
+
+  .backTop {
+    padding: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo {
+    will-change: auto;
+  }
+}
+
+/* Choix de la langue (LanguageSwitcher), au centre de la dernière ligne. */
+.langs {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.langIcon {
+  width: 14px;
+  height: 14px;
+  color: var(--color-neutral-500);
+}
+.langList {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.langOn,
+.langLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.75rem;
+}
+.langOn {
+  color: var(--color-white);
+  text-decoration: underline;
+  text-decoration-color: var(--color-lagon-300);
+  text-underline-offset: 0.3em;
+}
+.langLink {
+  color: var(--color-neutral-300);
+  text-decoration: none;
+}
+@media (max-width: 767px) {
+  .bottom {
+    flex-wrap: wrap;
+  }
+  .langs {
+    order: 3;
+    width: 100%;
+  }
+}

@@ -1,0 +1,98 @@
+/* #12 Bande finale (réf. itsasidejob.com, relevée le 22 déc. 2026) : carte arrondie presque pleine page,
+   titre énorme centré, un bouton. La photo de ciel de la référence devient une matière mesh Lagon. */
+.contact {
+  position: relative;
+  z-index: 1;
+  padding: 24px 8px 8px;
+  background: var(--color-white);
+}
+
+.card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 40px;
+  min-height: min(100svh, 920px);
+  padding: 120px 24px 72px;
+  overflow: hidden;
+  border-radius: 24px;
+  corner-shape: squircle;
+  color: var(--ta-text, var(--color-white));
+  text-align: center;
+  background:
+    radial-gradient(60% 55% at 18% 22%, rgb(128 230 240 / 0.55), transparent 70%),
+    radial-gradient(55% 60% at 85% 30%, rgb(14 107 116 / 0.9), transparent 70%),
+    radial-gradient(70% 70% at 50% 110%, rgb(10 76 82 / 0.95), transparent 70%),
+    var(--color-lagon-900);
+  will-change: transform;
+}
+
+/* Grain fin : casse les bandes du dégradé. */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.5'/></svg>");
+  mix-blend-mode: soft-light;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Photo de fond (data/images/take-action.json) et voile qui aide la lecture. */
+.photo {
+  z-index: -2;
+  object-fit: cover;
+}
+
+.veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ta-veil);
+  opacity: var(--ta-veil-opacity);
+  pointer-events: none;
+}
+
+.card[data-photo]::before {
+  display: none;
+}
+
+.title {
+  font-size: clamp(3rem, 1rem + 8.5vw, 9.5rem);
+  font-weight: 500;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.line {
+  display: block;
+}
+
+.after {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+}
+
+@media (max-width: 767px) {
+  .contact {
+    padding: 16px 8px 8px;
+  }
+
+  .card {
+    gap: 32px;
+    min-height: 88svh;
+    padding: 96px 16px 56px;
+    border-radius: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    will-change: auto;
+  }
+}

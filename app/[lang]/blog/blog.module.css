@@ -1,0 +1,86 @@
+/* /blog : mêmes marges que la home, titre Fraunces, grille de cartes (Sprint 4 #10). */
+.blog {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 24px;
+  min-height: 80svh;
+  padding: 200px 40px 120px;
+}
+
+.title {
+  max-width: 14ch;
+  font-family: var(--font-heading), Georgia, serif;
+  font-size: var(--text-h1);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.intro {
+  max-width: 560px;
+  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem);
+  line-height: 1.4;
+  color: var(--color-neutral-700);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px 8px;
+  width: 100%;
+  margin-top: 40px;
+  list-style: none;
+}
+
+.empty {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 16px 20px;
+  border-radius: 0;
+  background: var(--color-neutral-100);
+  font-weight: 500;
+}
+
+.emptyIcon {
+  color: var(--color-lagon-500);
+}
+
+.back {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9375rem;
+}
+
+.back:focus-visible {
+  outline: 2px solid var(--color-lagon-500);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1023px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .blog {
+    padding: 140px 16px 96px;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+}
+
+/* Bandeau « articles en français » sur /en et /kr. */
+.notice {
+  margin: 0 0 var(--space-6);
+  font-size: var(--text-label);
+  color: var(--color-neutral-700);
+}

@@ -1,0 +1,129 @@
+/* #4 Liste « services » (réf. itsasidejob.com, relevée le 22 déc. 2026 à 1440, 820 et 390 px).
+   Fond clair, mots énormes centrés ; le mot actif passe en Lagon et s'entoure de deux photos. */
+
+.services {
+  --pad-x: 40px;
+
+  position: relative;
+  z-index: 1;
+  padding: 48px 0 0;
+  background: var(--color-white);
+  overflow-x: clip;
+}
+
+.labelRow {
+  padding-inline: var(--pad-x);
+}
+
+/* La scène est épinglée pendant que la liste défile dedans. */
+.stage {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  perspective: 1200px;
+}
+
+.list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  list-style: none;
+  will-change: transform;
+}
+
+.item {
+  position: relative;
+  display: inline-block;
+  transform-style: preserve-3d;
+}
+
+.word {
+  display: block;
+  padding-block: 0.02em;
+  font-family: var(--font-heading), Georgia, serif;
+  font-size: var(--text-list-xl);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  color: var(--color-black);
+  /* La couleur passe par l'intermédiaire, jamais de bascule sèche. */
+  transition: color 0.4s var(--ease-soft);
+}
+
+.item[data-active] .word {
+  color: var(--color-lagon-500);
+}
+
+/* Photos collées aux bords du mot : gauche un peu plus haut, droite un peu plus bas. */
+.follow {
+  position: absolute;
+  z-index: 1;
+  width: 9vw;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+
+.left {
+  right: calc(100% + 16px);
+  top: -8%;
+}
+
+.right {
+  left: calc(100% + 16px);
+  top: 22%;
+}
+
+.img {
+  display: block;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.media {
+  border-radius: 4px;
+  corner-shape: squircle;
+  box-shadow: var(--shadow-float);
+}
+
+/* ── Tablette ─────────────────────────────────────── */
+@media (max-width: 1023px) {
+  .services {
+    --pad-x: 24px;
+  }
+
+  .follow {
+    width: 12vw;
+  }
+}
+
+/* ── Téléphone : une photo, à droite, qui chevauche la fin du mot ── */
+@media (max-width: 767px) {
+  .services {
+    --pad-x: 16px;
+    padding-top: 40px;
+  }
+
+  .word {
+    font-size: clamp(2.25rem, 11vw, 3.5rem);
+  }
+
+  .left {
+    display: none;
+  }
+
+  .right {
+    left: calc(100% - 6vw);
+    top: 30%;
+    width: 26vw;
+  }
+}
+
+/* Mouvement réduit : pas d'épinglage, la liste prend sa hauteur naturelle. */
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    height: auto;
+    overflow: visible;
+    padding-block: 64px 96px;
+  }
+}

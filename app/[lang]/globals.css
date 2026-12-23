@@ -1,0 +1,305 @@
+/*
+ * Prelakay — landing v3 (template itsasidejob.com, 21 déc. 2026)
+ * Tokens : docs/DESIGN-PRELAKAY.md v1.1 §8.5 (seule source de vérité).
+ * Les polices sont chargées par next/font/local (app/layout.tsx) qui expose
+ * --font-wordmark, --font-heading et --font-body sur <html>.
+ */
+
+:root {
+  /* Couleurs de base — règle 60 % blanc / 30 % noir / 10 % Lagon */
+  --color-white: #fffaf7;
+  --color-black: #0b0c10;
+
+  /* Rampe Lagon (seul accent de marque) */
+  --color-lagon-100: #dbf8fb;
+  --color-lagon-300: #80e6f0;
+  --color-lagon-500: #0e6b74;
+  --color-lagon-700: #0a4c52;
+  --color-lagon-900: #052a2e;
+
+  /* Neutres */
+  --color-neutral-100: #f7f8f8;
+  --color-neutral-300: #d8dada;
+  --color-neutral-500: #898f90;
+  --color-neutral-700: #575b5c;
+  --color-neutral-900: #141515;
+
+  /* Fonctionnelles */
+  --color-success: #1c832c;
+  --color-error: #c62a2a;
+  --color-warning: #825f1c;
+
+  /* Rayons */
+  --radius-sm: 10px;
+  --radius-lg: 20px;
+
+  /* Espacement (grille 8pt) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  /* Ombres */
+  --shadow-card: 0 4px 12px rgba(11, 12, 16, 0.08);
+  --shadow-float: 0 30px 60px -20px rgba(11, 12, 16, 0.35);
+  --shadow-float-strong: 0 40px 80px -30px rgba(11, 12, 16, 0.45);
+
+  /* Focus */
+  --focus-ring-color: var(--color-lagon-500);
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+
+  /* Échelle typographique fluide (master §0.1) */
+  --text-display: clamp(5rem, 18vw, 17rem);
+  --text-h1: clamp(2.75rem, 6vw, 5.5rem);
+  --text-h2: clamp(2rem, 4vw, 3.5rem);
+  --text-list-xl: clamp(3rem, 8vw, 7.5rem);
+  --text-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-label: 0.8125rem; /* 13px */
+  --text-micro: 0.75rem; /* 12px : « Caption 12/16 » de docs/DESIGN-PRELAKAY.md (plus petit texte autorisé) */
+
+  /* Mouvement (miroir CSS de lib/motion.ts) */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-3: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+  --dur-xs: 0.2s;
+  --dur-sm: 0.35s;
+  --dur-md: 0.6s;
+
+  --background: var(--color-white);
+  --foreground: var(--color-black);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: clip;
+}
+
+body {
+  min-height: 100svh;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-body), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: var(--text-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading), Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+img,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+[data-theme="dark"] :focus-visible {
+  outline-color: var(--color-lagon-300);
+}
+
+::selection {
+  background: var(--color-lagon-100);
+  color: var(--color-lagon-900);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Labels micro (tags, sommaires) — Onest en capitales, pas de police mono. */
+.micro {
+  font-family: var(--font-body), sans-serif;
+  font-size: var(--text-micro);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Icônes Font Awesome (components/ui/Icon.tsx) : hauteur du texte, couleur du texte. */
+.icon {
+  display: inline-block;
+  flex: none;
+  width: auto;
+  height: 1em;
+  vertical-align: -0.125em;
+}
+
+/* ── Survol unifié (SAGA, 22 déc. 2026 : « garde celui du nav pour tout l'UI ») ──────────────
+   Dans un groupe de liens (.hl-group), celui qu'on survole garde sa couleur et les autres s'effacent
+   en gris, comme dans la barre de navigation. Un lien seul (.hl-solo) part un peu atténué et prend sa
+   pleine couleur au survol : même idée, « l'élément visé est le seul à l'encre pleine ».
+   Ni soulignement qui apparaît, ni changement de teinte. Clavier : même retour au focus. */
+.hl {
+  transition: color 0.3s var(--ease-soft), opacity 0.3s var(--ease-soft);
+}
+
+.hl-solo {
+  opacity: 0.62;
+  transition: opacity 0.3s var(--ease-soft);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hl-group:has(.hl:hover) .hl:not(:hover) {
+    color: var(--color-neutral-500);
+  }
+
+  .hl-solo:hover {
+    opacity: 1;
+  }
+}
+
+.hl-group:has(.hl:focus-visible) .hl:not(:focus-visible) {
+  color: var(--color-neutral-500);
+}
+
+.hl-solo:focus-visible {
+  opacity: 1;
+}
+
+/* ── Grain de fond (réf. Sidejob : un papier photo, pas un aplat) ──────────
+   Calque fixe au-dessus de tout, y compris les photos, sans clic. Une tuile SVG de 160 px. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: multiply;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")
+    0 0 / 160px 160px;
+}
+
+/* ── Lenis ─────────────────────────────────────────── */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* ── Masques SplitText : laissent respirer accents et jambages ── */
+.split-mask {
+  padding-block: 0.14em 0.22em;
+  margin-block: -0.14em -0.22em;
+}
+
+/* ── Intro du hero : masquée avant hydratation (classe posée par le script de démarrage,
+   retirée dès que GSAP a posé les états de départ ; filet de sécurité à 4 s). Sur téléphone, rien n’est
+   masqué : le hero s’affiche tout de suite, sans intro (23 déc. 2026, vitesse d’affichage). ── */
+@media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+  html.js.intro-pending :is([data-slogan], [data-photo-intro], [data-nav-item], [data-hero-intro], [data-hero-meta]) {
+    visibility: hidden;
+  }
+}
+
+/* ── Révélations : masquées avant JS uniquement si le mouvement est permis ── */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal-text] {
+    visibility: hidden;
+  }
+}
+
+/* ── Curseur custom : le natif reste, sauf sur les zones à contexte fort ── */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html.has-cursor [data-cursor="view"],
+  html.has-cursor [data-cursor="view"] *,
+  html.has-cursor [data-cursor="pause"],
+  html.has-cursor [data-cursor="pause"] *,
+  html.has-cursor [data-cursor="drag"],
+  html.has-cursor [data-cursor="drag"] * {
+    cursor: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.15s !important;
+  }
+}
+
+/* Impression (pages légales, articles) : sans barre, sans pied de page, sans curseur ni grain. */
+@media print {
+  [data-nav-root],
+  footer,
+  body::after {
+    display: none !important;
+  }
+}

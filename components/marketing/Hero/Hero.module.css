@@ -1,0 +1,278 @@
+/* #1 Hero (réf. itsasidejob.com, relevée le 21 déc. 2026 à 1440, 820 et 390 px).
+   Le groupe accroche + photos est centré entre la barre et la rangée basse. Les photos (proportions
+   relevées sur la référence, en % de la grande photo) recouvrent le bas de l'accroche.
+   Le hero reste en place : la section suivante le recouvre (Sprint 2). */
+
+.hero {
+  /* Accroche en Fraunces : deux lignes sur ordinateur (« Cherchez-vous encore / votre produit ? »). */
+  --sl: clamp(2.75rem, 7.2vw, 8.5rem);
+  /* Grande photo : 38 vw comme la référence, bornée par la hauteur pour les écrans bas. */
+  --main-w: min(38vw, calc((100svh - 360px) * 1.33), 680px);
+  /* Les photos montent sur le bas de la dernière ligne de l'accroche (sous la mi-hauteur des minuscules). */
+  --overlap: calc(var(--sl) * -0.3);
+  --pad-x: 40px;
+  --top-reserve: 96px;
+  --bottom-reserve: 120px;
+
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  height: 100svh;
+  min-height: 600px;
+  overflow: clip;
+  color: var(--color-black);
+}
+
+.stage {
+  position: absolute;
+  inset: var(--top-reserve) 0 var(--bottom-reserve);
+  display: grid;
+  place-items: center;
+  perspective: 1200px;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.sloganWrap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  transform-origin: 50% 100%;
+}
+
+.slogan {
+  /* « Cherchez-vous encore » tient sur une ligne, « votre » passe à la suivante. */
+  max-width: calc(9.2em + 32px);
+  padding-inline: 16px;
+  font-size: var(--sl);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  text-align: center;
+  /* Coupure simple (pas balance) : « Cherchez-vous encore / votre produit ? » sur ordinateur,
+     « Cherchez-vous / encore votre / produit ? » sur téléphone, sans mot seul sur sa ligne. */
+  text-wrap: wrap;
+}
+
+.word {
+  white-space: nowrap;
+}
+
+/* Pendant l'intro, chaque mot masque ses lettres qui tombent ; la marge laisse respirer
+   accents et jambages sans changer l'interligne. */
+.masked .word {
+  display: inline-block;
+  overflow: clip;
+  padding-block: 0.14em 0.22em;
+  margin-block: -0.14em -0.22em;
+}
+
+.char {
+  display: inline-block;
+  will-change: transform;
+}
+
+.photos {
+  position: relative;
+  z-index: 2;
+  width: var(--main-w);
+  aspect-ratio: 4 / 3;
+  margin-top: var(--overlap);
+  transform-style: preserve-3d;
+}
+
+/* Zone de geste : un toucher, un clic ou un glissement horizontal écarte les photos ;
+   le glissement vertical reste au défilement de la page. */
+.hit {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  touch-action: pan-y;
+  transform-style: preserve-3d;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Bouton clavier : invisible tant qu'il n'a pas le focus, puis centré sur la grande photo. */
+.revealBtn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 10;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 10px;
+  corner-shape: squircle;
+  background: var(--color-black);
+  color: var(--color-white);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.revealBtn:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+  outline: 2px solid var(--color-lagon-500);
+  outline-offset: 3px;
+}
+
+.photo {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+
+.layer {
+  transform-style: preserve-3d;
+}
+
+.media {
+  box-shadow: var(--shadow-float);
+}
+
+/* Indice de geste à la souris : la photo survolée se soulève à peine (pas d'effet au toucher). */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .media {
+    transition:
+      transform 0.35s var(--ease-soft),
+      box-shadow 0.35s var(--ease-soft);
+  }
+
+  .photos:not([data-scattered]) .photo:hover .media {
+    transform: translateY(-6px) scale(1.012);
+    box-shadow: 0 40px 70px -24px rgb(11 12 16 / 0.38);
+  }
+}
+
+.main {
+  inset: 0;
+  z-index: 3;
+}
+
+.main .tilt {
+  transform: rotate(-0.5deg);
+}
+
+/* Petite photo de gauche : plus bas que le centre, inclinée. */
+.left {
+  z-index: 2;
+  top: 33%;
+  left: -47%;
+  width: 40%;
+}
+
+.left .tilt {
+  transform: rotate(-7deg);
+}
+
+/* Petite photo de droite : chevauche le bord de la grande, devant elle. */
+.right {
+  z-index: 4;
+  top: 48%;
+  left: 93%;
+  width: 42%;
+}
+
+.right .tilt {
+  transform: rotate(6deg);
+}
+
+/* ── Rangée basse ─────────────────────────────────── */
+.bottom {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  bottom: 32px;
+  z-index: 5;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.intro {
+  max-width: 330px;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  white-space: nowrap;
+}
+
+.scroll {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: -12px; /* zone de clic de 44 px sans déplacer la ligne */
+}
+
+/* ── Tablette (768 → 1023 px) ─────────────────────── */
+@media (max-width: 1023px) {
+  .hero {
+    --sl: 8.4vw;
+    --main-w: min(50vw, calc((100svh - 380px) * 1.33));
+    --pad-x: 24px;
+    --top-reserve: 88px;
+  }
+
+  .bottom {
+    bottom: 24px;
+    font-size: 0.9375rem;
+  }
+}
+
+/* ── Téléphone (< 768 px) ─────────────────────────── */
+@media (max-width: 767px) {
+  .hero {
+    /* Trois lignes ; la grande photo couvre le bas de la 3e. */
+    --sl: 12.4vw;
+    --main-w: 70vw;
+    --pad-x: 16px;
+    --top-reserve: 72px;
+    --bottom-reserve: 190px;
+    min-height: 620px;
+  }
+
+  .left {
+    top: 55%;
+    left: -18%;
+    width: 40%;
+  }
+
+  .right {
+    top: 64%;
+    left: 78%;
+    width: 40%;
+  }
+
+  .bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    bottom: 20px;
+    font-size: 1.0625rem;
+  }
+
+  .intro {
+    max-width: 30ch;
+  }
+
+  .meta {
+    gap: 16px;
+  }
+}

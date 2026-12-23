@@ -1,0 +1,224 @@
+/* #6 FAQ (réf. itsasidejob.com, relevée le 22 déc. 2026 à 1440 px) : filet en haut ; ■ titre ≈ 30 px à
+   gauche, photo ≈ 24 vw collante dessous ; questions de ≈ 35 % à ≈ 89 % de la largeur, rangées de ≈ 92 px,
+   texte Onest ≈ 30 px, carré au bout. */
+.faq {
+  --pad-x: 40px;
+
+  position: relative;
+  z-index: 1;
+  padding: 48px var(--pad-x) 160px;
+  background: var(--color-white);
+}
+
+.topRule,
+.rule {
+  height: 1px;
+  background: var(--color-neutral-300);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 32fr 3fr 54fr 11fr;
+  margin-top: 24px;
+}
+
+.aside {
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-body), sans-serif;
+  font-size: clamp(1.5rem, 1rem + 1vw, 1.875rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.square {
+  flex: none;
+  width: 0.85em;
+  height: 0.85em;
+  border-radius: 4px;
+  corner-shape: squircle;
+  background: var(--color-lagon-500);
+}
+
+.photoWrap {
+  flex: 1;
+}
+
+.photo {
+  position: sticky;
+  top: 40vh;
+  width: min(100%, 360px);
+  rotate: -1deg;
+  box-shadow: var(--shadow-float);
+  border-radius: var(--radius-sm);
+  corner-shape: squircle;
+}
+
+.list {
+  grid-column: 3;
+  list-style: none;
+}
+
+.qWrap {
+  font: inherit;
+}
+
+.q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  min-height: 92px;
+  padding: 16px 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: clamp(1.25rem, 0.8rem + 1.1vw, 1.875rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.3s var(--ease-soft);
+}
+
+.q:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.qText {
+  transition: translate 0.3s var(--ease-soft);
+}
+
+.dot {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-right: 8px;
+  border-radius: 3px;
+  background: var(--color-lagon-500);
+  transition: border-radius 0.3s var(--ease-soft), scale 0.3s var(--ease-soft);
+}
+
+/* Ouverte : le carré reste rond. */
+.row[data-open] .dot {
+  border-radius: 50%;
+  corner-shape: round;
+  scale: 0.8;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .q:hover {
+    background: var(--color-neutral-100);
+  }
+
+  .q:hover .qText {
+    translate: 8px 0;
+  }
+
+  .q:hover .dot {
+    border-radius: 50%;
+    corner-shape: round;
+    scale: 0.8;
+  }
+}
+
+/* Réponse : fermée = hauteur nulle ; GSAP anime la hauteur à l'ouverture et à la fermeture. */
+.panel {
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.row[data-open] .panel {
+  height: auto;
+  visibility: visible;
+}
+
+.answer {
+  max-width: 640px;
+  padding: 0 0 32px;
+  font-size: var(--text-body);
+  line-height: 1.5;
+  color: var(--color-neutral-700);
+}
+
+/* Adresses écrites dans data/faq/landing-faq.json (app., vendeurs., partenaires.prelakay.com) : cliquables. */
+.answerLink {
+  color: var(--color-lagon-700);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-skip-ink: auto;
+  overflow-wrap: anywhere;
+  transition: color 0.3s var(--ease-soft);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .answerLink:hover {
+    color: var(--color-lagon-500);
+  }
+}
+
+.answerLink:focus-visible {
+  outline: 2px solid var(--color-lagon-500);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@media (max-width: 1023px) {
+  .grid {
+    grid-template-columns: 30fr 3fr 67fr;
+  }
+
+  .list {
+    grid-column: 3;
+  }
+}
+
+/* Téléphone : photo au-dessus des questions, non collante ; rangées de 64 px au moins. */
+@media (max-width: 767px) {
+  .faq {
+    --pad-x: 16px;
+
+    padding: 40px var(--pad-x) 96px;
+  }
+
+  .grid {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .aside {
+    gap: 24px;
+  }
+
+  .photo {
+    position: static;
+    width: 80%;
+  }
+
+  .q {
+    min-height: 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .q,
+  .qText,
+  .dot {
+    transition: none;
+  }
+}

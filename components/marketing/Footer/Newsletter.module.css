@@ -1,0 +1,199 @@
+/* Lettre d'information (réf. zypsy) : titre, une phrase, champ souligné et « ↳ S'inscrire » à droite. */
+.newsletter {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  max-width: 380px;
+}
+
+.title {
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.text {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-neutral-300);
+}
+
+.form {
+  margin-top: 16px;
+}
+
+.label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--color-neutral-500);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid rgb(255 250 247 / 0.24);
+  transition: border-color 0.25s var(--ease-soft);
+}
+
+.row:focus-within {
+  border-color: var(--color-lagon-300);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  border: 0;
+  background: transparent;
+  color: var(--color-white);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.input::placeholder {
+  color: var(--color-neutral-700);
+}
+
+.input:focus {
+  outline: none;
+}
+
+/* Saisie automatique du navigateur : pas de bloc bleu clair, le champ reste sombre. */
+.input:-webkit-autofill,
+.input:-webkit-autofill:hover,
+.input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--color-white);
+  caret-color: var(--color-white);
+  box-shadow: 0 0 0 1000px var(--color-black) inset;
+  transition: background-color 9999s ease-out 0s;
+}
+
+.input:autofill {
+  background: transparent;
+}
+
+.input[aria-invalid="true"] {
+  color: color-mix(in srgb, var(--color-error) 40%, var(--color-white));
+}
+
+.submit {
+  flex: none;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--color-white);
+  font: inherit;
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+}
+
+.submit:disabled {
+  cursor: progress;
+}
+
+.submit:focus-visible {
+  outline: 2px solid var(--color-lagon-300);
+  outline-offset: 2px;
+}
+
+/* Champ piège : hors de l'écran (pas display:none, que certains robots repèrent). */
+.trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* Case d'accord : décochée par défaut, le texte entier est cliquable. */
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 16px;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-neutral-300);
+  cursor: pointer;
+}
+
+.check {
+  flex: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  border: 1px solid rgb(255 250 247 / 0.4);
+  border-radius: 5px;
+  corner-shape: squircle;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease-soft), border-color 0.2s var(--ease-soft);
+}
+
+.check::after {
+  content: "";
+  width: 9px;
+  height: 5px;
+  border: solid var(--color-black);
+  border-width: 0 0 2px 2px;
+  transform: translateY(-1px) rotate(-45deg) scale(0);
+  transition: transform 0.15s var(--ease-soft);
+}
+
+.check:checked {
+  border-color: var(--color-lagon-300);
+  background: var(--color-lagon-300);
+}
+
+.check:checked::after {
+  transform: translateY(-1px) rotate(-45deg) scale(1);
+}
+
+.check[aria-invalid="true"] {
+  border-color: color-mix(in srgb, var(--color-error) 50%, var(--color-white));
+}
+
+.check:focus-visible {
+  outline: 2px solid var(--color-lagon-300);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .check,
+  .check::after {
+    transition: none;
+  }
+}
+
+.msg {
+  min-height: 1.5em;
+  margin-top: 8px;
+  font-size: 0.8125rem;
+  color: var(--color-neutral-300);
+}
+
+.msg[data-state="invalid"],
+.msg[data-state="consent"],
+.msg[data-state="error"],
+.msg[data-state="captcha"] {
+  color: color-mix(in srgb, var(--color-error) 40%, var(--color-white));
+}
+
+.done {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  corner-shape: squircle;
+  background: rgb(255 250 247 / 0.08);
+  font-size: 0.9375rem;
+}
+
+/* Cloudflare Turnstile : rien quand il est invisible ; sa case (si Cloudflare doute) sous la ligne d'accord. */
+.captcha:not(:empty) {
+  margin-top: 16px;
+}

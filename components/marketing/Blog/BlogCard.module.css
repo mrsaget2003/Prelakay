@@ -1,0 +1,234 @@
+/* Carte d'article (réf. motiveone.com, relevée le 22 déc. 2026) : image 16:10 à petit rayon, puces sur
+   l'image, date micro, titre, extrait. Survol en 0,4 s : flou 14 px + voile noir 35 %, l'image grossit à
+   1,06 pour que les bords flous ne se voient pas. */
+.card {
+  min-width: 0;
+}
+
+.link {
+  display: grid;
+  gap: 0;
+  color: inherit;
+  -webkit-user-drag: none;
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.link:focus-visible .media {
+  outline: 2px solid var(--color-lagon-500);
+  outline-offset: 3px;
+}
+
+.media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 0;
+  background: var(--color-lagon-900);
+  isolation: isolate;
+}
+
+.photo {
+  object-fit: cover;
+  transition: filter 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Sans couverture : mesh Lagon + grain (prelakay-ui § matières). */
+.mesh {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 80% at 18% 20%, var(--color-lagon-300) 0%, transparent 60%),
+    radial-gradient(70% 90% at 85% 75%, var(--color-lagon-500) 0%, transparent 65%),
+    radial-gradient(50% 60% at 60% 10%, var(--color-lagon-700) 0%, transparent 70%),
+    var(--color-lagon-900);
+}
+
+.mesh::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.22;
+  mix-blend-mode: soft-light;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")
+    0 0 / 120px 120px;
+}
+
+.veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--color-black);
+  opacity: 0;
+  transition: opacity 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.read {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  z-index: 2;
+  translate: -50% calc(-50% + 8px);
+  color: var(--color-white);
+  font-size: var(--text-micro);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), translate 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.chips {
+  position: absolute;
+  inset: 8px 8px auto 8px;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.cat,
+.topic,
+.draft {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 0;
+  color: var(--color-white);
+  white-space: nowrap;
+}
+
+.cat {
+  background: var(--color-lagon-500);
+}
+
+.cat[data-tone="lagon-700"] {
+  background: var(--color-lagon-700);
+}
+
+.cat[data-tone="lagon-900"] {
+  background: var(--color-lagon-900);
+}
+
+.cat[data-tone="black"] {
+  background: var(--color-black);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  corner-shape: round;
+  background: var(--color-lagon-300);
+}
+
+.topic {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: rgb(11 12 16 / 0.55);
+  backdrop-filter: blur(6px);
+}
+
+/* Brouillon : visible seulement en développement (lib/blog.ts). */
+.draft {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 3;
+  background: var(--color-white);
+  color: var(--color-black);
+}
+
+.date {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  color: var(--color-neutral-500);
+}
+
+.title {
+  display: -webkit-box;
+  margin-top: 6px;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  font-family: var(--font-heading), Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-black);
+  text-wrap: pretty;
+}
+
+.excerpt {
+  display: -webkit-box;
+  margin-top: 8px;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--color-neutral-500);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link:hover .photo {
+    filter: blur(14px);
+    transform: scale(1.06);
+  }
+
+  .link:hover .veil {
+    opacity: 0.35;
+  }
+
+  .link:hover .read {
+    opacity: 1;
+    translate: -50% -50%;
+  }
+}
+
+/* Clavier : même retour que le survol. */
+.link:focus-visible .photo {
+  filter: blur(14px);
+  transform: scale(1.06);
+}
+
+.link:focus-visible .veil {
+  opacity: 0.35;
+}
+
+.link:focus-visible .read {
+  opacity: 1;
+  translate: -50% -50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo,
+  .veil,
+  .read {
+    transition: none;
+  }
+}
+
+/* Compteur de vues (ViewCount), après le temps de lecture. */
+.views {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 6px;
+}
+.views::before {
+  content: "·";
+  margin-right: 6px;
+}

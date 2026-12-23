@@ -1,0 +1,53 @@
+{
+  "_lisezmoi": "Documents légaux listés dans la colonne « Légal » du pied de page de la landing, dans l'ordre de « order ». Les textes vivent dans l'application (app.prelakay.com/legal/<slug>, CLAUDE.md règle 8) : ce fichier est une copie de data/legal/index.json de l'application, à resynchroniser à la main quand un document est ajouté, renommé ou retiré. Seuls « slug », « title » et « order » servent ici ; « ready »: false masque un document.",
+  "legal": [
+    {
+      "slug": "conditions",
+      "title": "Conditions d'utilisation",
+      "updated": "2026-11-27",
+      "seller": true,
+      "order": 1,
+      "ready": true
+    },
+    {
+      "slug": "vendeurs",
+      "title": "Conditions des vendeurs",
+      "updated": "2026-11-27",
+      "seller": true,
+      "order": 2,
+      "ready": true
+    },
+    {
+      "slug": "retours",
+      "title": "Politique de retours",
+      "updated": "2026-11-27",
+      "seller": true,
+      "order": 3,
+      "ready": true
+    },
+    {
+      "slug": "confidentialite",
+      "title": "Politique de confidentialité",
+      "updated": "2026-11-27",
+      "seller": true,
+      "order": 4,
+      "ready": true
+    },
+    {
+      "slug": "paiement",
+      "title": "Moyens de paiement",
+      "updated": "2026-11-27",
+      "seller": false,
+      "order": 5,
+      "ready": true
+    },
+    {
+      "slug": "mentions",
+      "title": "Mentions légales",
+      "updated": "2026-11-27",
+      "seller": false,
+      "order": 6,
+      "ready": true
+    }
+  ]
+}

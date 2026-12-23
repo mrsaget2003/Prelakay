@@ -1,0 +1,114 @@
+/* Chaque état est un calque : on ne fait varier que transform et opacity. */
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s var(--ease-soft);
+}
+
+.cursor[data-visible] {
+  opacity: 1;
+}
+
+.dot,
+.view,
+.pause,
+.drag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  transition:
+    transform 0.35s var(--ease-out-expo),
+    opacity 0.25s var(--ease-soft);
+  will-change: transform;
+}
+
+/* default : point 8 px */
+.dot {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-black);
+  transform: translate(-50%, -50%) scale(0.2);
+  opacity: 1;
+}
+
+.cursor[data-dark] .dot {
+  background: var(--color-white);
+}
+
+/* link : le point grossit à 40 px, opacité 0.15 */
+.cursor[data-ctx="link"] .dot {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 0.15;
+}
+
+.cursor[data-ctx="view"] .dot,
+.cursor[data-ctx="pause"] .dot,
+.cursor[data-ctx="drag"] .dot {
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+}
+
+/* view : pastille Lagon 56 px « Voir » */
+.view,
+.drag {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--color-lagon-500);
+  color: var(--color-white);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.drag {
+  letter-spacing: 0.08em;
+}
+
+/* pause : pilule 36×22 avec deux barres */
+.pause {
+  width: 36px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--color-lagon-500);
+  grid-auto-flow: column;
+  gap: 3px;
+  place-content: center;
+}
+
+.pause i {
+  display: block;
+  width: 3px;
+  height: 9px;
+  border-radius: 1px;
+  background: var(--color-white);
+}
+
+.cursor[data-ctx="view"] .view,
+.cursor[data-ctx="pause"] .pause,
+.cursor[data-ctx="drag"] .drag {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+}
+
+.cursor[data-dark] .view,
+.cursor[data-dark] .pause,
+.cursor[data-dark] .drag {
+  background: var(--color-lagon-300);
+  color: var(--color-lagon-900);
+}
+
+.cursor[data-dark] .pause i {
+  background: var(--color-lagon-900);
+}

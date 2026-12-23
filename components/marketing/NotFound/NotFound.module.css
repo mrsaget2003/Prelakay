@@ -1,0 +1,123 @@
+/* #9 404 (réf. iyO) : fond noir plein écran, radar centré sur ≈ 64 % de la hauteur, marque, trois lignes
+   de texte et une recherche soulignée dessous. */
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 100svh;
+  min-height: 100dvh;
+  padding: 96px 16px 40px;
+  overflow: clip;
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+.radar {
+  width: min(1100px, 100%);
+  height: min(62svh, 640px);
+  perspective: 900px;
+}
+
+.tilt {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.canvas {
+  display: block;
+  cursor: crosshair;
+}
+
+.below {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  max-width: 440px;
+  text-align: center;
+}
+
+.mark {
+  width: 40px;
+  height: 40px;
+}
+
+.text {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--color-neutral-500);
+  text-wrap: balance;
+}
+
+.home {
+  color: var(--color-white);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.home:focus-visible,
+.submit:focus-visible {
+  outline: 2px solid var(--color-lagon-300);
+  outline-offset: 2px;
+}
+
+.form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 8px;
+  border-bottom: 1px solid rgb(255 250 247 / 0.24);
+  transition: border-color 0.25s var(--ease-soft);
+}
+
+.form:focus-within {
+  border-color: var(--color-lagon-300);
+}
+
+.searchIcon {
+  color: var(--color-neutral-500);
+  font-size: 14px;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  border: 0;
+  background: transparent;
+  color: var(--color-white);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.input::placeholder {
+  color: var(--color-neutral-700);
+}
+
+.input:focus {
+  outline: none;
+}
+
+.input::-webkit-search-cancel-button {
+  filter: invert(1);
+}
+
+.submit {
+  flex: none;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--color-white);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+@media (max-width: 767px) {
+  .radar {
+    height: min(46svh, 420px);
+  }
+}

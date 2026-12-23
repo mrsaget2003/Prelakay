@@ -1,0 +1,53 @@
+{
+  "_lisezmoi": "Articles du blog. Un article = une ligne dans « articles » + son texte dans data/blog/md/<fichier>.mdx. slug : l'adresse (prelakay.com/blog/<slug>, minuscules, sans accent, tirets). fichier : le nom du texte dans md/. titre, extrait (2 phrases au plus : sous le titre et dans Google), date (AAAA-MM-JJ), categorie (guide, actualites, boutiques ou vendeurs : couleur de la puce), sujet (seconde puce, 1 à 3 mots), image (photo 16:10 d'au moins 1600 × 1000 px déposée dans public/images/assets/blog/, ex. « blog/argent-protege.jpg » ; null = fond Lagon sur la carte, pas d'image dans l'article), alt (description de la photo), publie (false = brouillon visible seulement en développement ; true = en ligne). Mode d'emploi complet : data/images/LISEZMOI.md §4.",
+  "articles": [
+    {
+      "slug": "ce-qu-est-prelakay",
+      "fichier": "ce-qu-est-prelakay.mdx",
+      "titre": "[COPY À VALIDER] Prelakay, c’est quoi ? Les boutiques de votre ville, en ligne",
+      "extrait": "[COPY À VALIDER] Trouver un produit près de chez vous, payer sans crainte de ne rien recevoir, retirer au comptoir ou se faire livrer : voici comment marche Prelakay.",
+      "date": "2026-12-23",
+      "categorie": "actualites",
+      "sujet": "[COPY À VALIDER] Découvrir Prelakay",
+      "image": "blog/prelakay.webp",
+      "alt": "[COPY À VALIDER] L’icône de Prelakay sur l’écran d’accueil d’un téléphone",
+      "publie": false
+    },
+    {
+      "slug": "soutenir-prelakay",
+      "fichier": "soutenir-prelakay.mdx",
+      "titre": "[COPY À VALIDER] Comment soutenir Prelakay : 7 gestes simples",
+      "extrait": "[COPY À VALIDER] Suivre, partager, parler de Prelakay à votre boutique préférée, laisser un avis : de petits gestes qui aident les commerces de votre ville à être trouvés.",
+      "date": "2026-12-23",
+      "categorie": "actualites",
+      "sujet": "[COPY À VALIDER] Communauté",
+      "image": "blog/supporter-prelakay.webp",
+      "alt": "[COPY À VALIDER] Deux sacs de livraison aux couleurs de Prelakay",
+      "publie": false
+    },
+    {
+      "slug": "devenir-store-partenaire",
+      "fichier": "devenir-store-partenaire.mdx",
+      "titre": "[COPY À VALIDER] Devenir store partenaire de Prelakay, étape par étape",
+      "extrait": "[COPY À VALIDER] Inscription gratuite, aucune commission les 3 premiers mois, commandes payées d’avance : tout ce qu’il faut pour ouvrir votre boutique sur Prelakay.",
+      "date": "2026-12-23",
+      "categorie": "vendeurs",
+      "sujet": "[COPY À VALIDER] Devenir store",
+      "image": "blog/store-de-confiance.webp",
+      "alt": "[COPY À VALIDER] Un téléphone ouvert sur Prelakay : offres flash, catégories et stores",
+      "publie": false
+    },
+    {
+      "slug": "argent-protege",
+      "fichier": "argent-protege.mdx",
+      "titre": "[COPY À VALIDER] Votre argent reste protégé jusqu’au retrait",
+      "extrait": "[COPY À VALIDER] Payer une boutique avant d’avoir l’article en main fait peur. Voici ce qui arrive à votre argent, du paiement jusqu’au comptoir.",
+      "date": "2026-12-22",
+      "categorie": "guide",
+      "sujet": "[COPY À VALIDER] Argent protégé",
+      "image": "blog/argent-protege.webp",
+      "alt": "[COPY À VALIDER] texte alternatif",
+      "publie": false
+    }
+  ]
+}

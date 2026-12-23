@@ -1,0 +1,204 @@
+/* Logos des boutiques : un seul encrage (noir, ou blanc sur section sombre), révélés par un
+   masque qui descend. Les couleurs d'origine ne s'affichent jamais : la page garde sa palette. */
+.label {
+  margin-bottom: 16px;
+  font-size: 0.8125rem;
+  color: var(--color-neutral-700);
+}
+
+[data-theme="dark"] .label {
+  color: var(--color-neutral-300);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 480px;
+  list-style: none;
+}
+
+.item {
+  min-width: 0;
+}
+
+.mark {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  corner-shape: squircle;
+  background: var(--color-neutral-100);
+  overflow: hidden;
+}
+
+.img {
+  object-fit: contain;
+  padding: 18%;
+  opacity: 0.72;
+  transition: opacity 0.3s var(--ease-soft), scale 0.4s var(--ease-soft);
+}
+
+/* Masque noir et blanc. silhouette : toute forme opaque devient noire. gris : noir et blanc contrasté,
+   le fond blanc disparaît dans la tuile (multiply). */
+.silhouette {
+  filter: brightness(0);
+}
+
+.gris {
+  filter: grayscale(1) contrast(1.25);
+  mix-blend-mode: multiply;
+}
+
+[data-theme="dark"] .mark {
+  background: rgb(255 250 247 / 0.06);
+}
+
+[data-theme="dark"] .silhouette {
+  filter: brightness(0) invert(1);
+}
+
+[data-theme="dark"] .gris {
+  filter: grayscale(1) contrast(1.25) invert(1);
+  mix-blend-mode: screen;
+}
+
+.link {
+  display: block;
+}
+
+.link:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .item:hover .img {
+    opacity: 1;
+    scale: 1.06;
+  }
+}
+
+/* Tuile « + » : même gabarit que les logos, filet pointillé lagon ; infobulle au-dessus. */
+.partnerItem {
+  position: relative;
+}
+
+.partner {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 8px;
+  background: transparent;
+  border: 1px dashed color-mix(in srgb, var(--color-lagon-500) 45%, transparent);
+  color: var(--color-lagon-700);
+  transition: background-color 0.3s var(--ease-soft), border-color 0.3s var(--ease-soft);
+}
+
+.plus {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  transition: rotate 0.4s var(--ease-soft);
+}
+
+.plus::before,
+.plus::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+.plus::after {
+  rotate: 90deg;
+}
+
+/* Le texte n'est écrit dans la tuile que sur écran tactile (pas de survol pour l'infobulle). */
+.partnerText {
+  display: none;
+  max-width: 90%;
+  font-size: var(--text-micro);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.tip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  z-index: 2;
+  padding: 6px 10px;
+  border-radius: 8px;
+  corner-shape: squircle;
+  background: var(--color-black);
+  color: var(--color-white);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  translate: -50% 4px;
+  transition: opacity 0.2s var(--ease-soft), translate 0.2s var(--ease-soft);
+}
+
+.tip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -5px;
+  border: 5px solid transparent;
+  border-top-color: var(--color-black);
+}
+
+.partnerItem:has(.partner:focus-visible) .tip {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .partnerItem:hover .tip {
+    opacity: 1;
+    translate: -50% 0;
+  }
+
+  .partner:hover {
+    background: color-mix(in srgb, var(--color-lagon-100) 60%, transparent);
+    border-color: var(--color-lagon-500);
+  }
+
+  .partner:hover .plus {
+    rotate: 90deg;
+  }
+}
+
+@media (hover: none) {
+  .partnerText {
+    display: block;
+  }
+
+  .tip {
+    display: none;
+  }
+}
+
+[data-theme="dark"] .partner {
+  color: var(--color-lagon-300);
+  border-color: color-mix(in srgb, var(--color-lagon-300) 45%, transparent);
+}
+
+@media (max-width: 767px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .img,
+  .plus,
+  .tip {
+    transition: none;
+  }
+}

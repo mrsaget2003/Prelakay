@@ -1,0 +1,105 @@
+{
+  "_lisezmoi": "Photos de la landing, une par emplacement (slot). Les chemins sont déjà écrits : déposez simplement la photo en .webp dans public/images/assets/<dossier>/, nommée comme le slot (ex. hero/hero-main.webp) ; chaque dossier contient un fichier <slot>.txt qui donne le nom exact, la place sur la page et la taille. Tant que le fichier n'est pas là, la page affiche un fond Lagon à la place. « alt » décrit la photo pour les lecteurs d’écran et Google : une phrase simple, ce qu’on voit. Le format (4:3, 16:10…) est fixé par la page : la photo est recadrée au centre. Tableau des slots, dossiers, formats et tailles : data/images/LISEZMOI.md. Jamais de photo générée par IA ; Unsplash, Pexels ou vos propres photos.",
+  "photos": {
+    "hero-main": {
+      "fichier": "hero/hero-main.webp",
+      "alt": "[COPY À VALIDER] Un marché en Haïti"
+    },
+    "hero-left": {
+      "fichier": "hero/hero-left.webp",
+      "alt": "[COPY À VALIDER] texte alternatif"
+    },
+    "hero-right": {
+      "fichier": "hero/hero-right.webp",
+      "alt": "[COPY À VALIDER] texte alternatif"
+    },
+    "content-sticky": {
+      "fichier": "a-propos/content-sticky.webp",
+      "alt": "[COPY À VALIDER] Une boutique, au comptoir"
+    },
+    "service-chercher-a": {
+      "fichier": "services/service-chercher-a.webp",
+      "alt": "[COPY À VALIDER] texte alternatif"
+    },
+    "service-chercher-b": {
+      "fichier": "services/service-chercher-b.webp",
+      "alt": "[COPY À VALIDER] texte alternatif"
+    },
+    "service-comparer-a": {
+      "fichier": "services/service-comparer-a.webp",
+      "alt": "[COPY À VALIDER] texte alternatif"
+    },
+    "service-comparer-b": {
+      "fichier": "services/service-comparer-b.webp",
+      "alt": "[COPY À VALIDER] texte alternatif"
+    },
+    "service-commander-a": {
+      "fichier": "services/service-commander-a.webp",
+      "alt": "[COPY À VALIDER] texte alternatif"
+    },
+    "service-commander-b": {
+      "fichier": "services/service-commander-b.webp",
+      "alt": "[COPY À VALIDER] texte alternatif"
+    },
+    "service-payer-a": {
+      "fichier": "services/service-payer-a.webp",
+      "alt": "[COPY À VALIDER] texte alternatif"
+    },
+    "service-payer-b": {
+      "fichier": "services/service-payer-b.webp",
+      "alt": "[COPY À VALIDER] texte alternatif"
+    },
+    "service-retirer-a": {
+      "fichier": "services/service-retirer-a.webp",
+      "alt": "[COPY À VALIDER] texte alternatif"
+    },
+    "service-retirer-b": {
+      "fichier": "services/service-retirer-b.webp",
+      "alt": "[COPY À VALIDER] texte alternatif"
+    },
+    "service-recevoir-a": {
+      "fichier": "services/service-recevoir-a.webp",
+      "alt": "[COPY À VALIDER] texte alternatif"
+    },
+    "service-recevoir-b": {
+      "fichier": "services/service-recevoir-b.webp",
+      "alt": "[COPY À VALIDER] texte alternatif"
+    },
+    "service-offrir-a": {
+      "fichier": "services/service-offrir-a.webp",
+      "alt": "[COPY À VALIDER] texte alternatif"
+    },
+    "service-offrir-b": {
+      "fichier": "services/service-offrir-b.webp",
+      "alt": "[COPY À VALIDER] texte alternatif"
+    },
+    "work-1": {
+      "fichier": "boutiques/work-1.webp",
+      "alt": "[COPY À VALIDER] Une boutique sur Prelakay"
+    },
+    "work-2": {
+      "fichier": "boutiques/work-2.webp",
+      "alt": "[COPY À VALIDER] Une boutique sur Prelakay"
+    },
+    "work-3": {
+      "fichier": "boutiques/work-3.webp",
+      "alt": "[COPY À VALIDER] Une boutique sur Prelakay"
+    },
+    "work-4": {
+      "fichier": "boutiques/work-4.webp",
+      "alt": "[COPY À VALIDER] Une boutique sur Prelakay"
+    },
+    "work-5": {
+      "fichier": "boutiques/work-5.webp",
+      "alt": "[COPY À VALIDER] Une boutique sur Prelakay"
+    },
+    "work-6": {
+      "fichier": "boutiques/work-6.webp",
+      "alt": "[COPY À VALIDER] Une boutique sur Prelakay"
+    },
+    "faq-photo": {
+      "fichier": "faq/faq-photo.webp",
+      "alt": "[COPY À VALIDER] texte alternatif"
+    }
+  }
+}

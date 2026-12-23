@@ -1,0 +1,7 @@
+{
+  "_lisezmoi": "Boutons des magasins d'applications de la landing (bande « Votre ville vous attend »), même règle que data/app.json de l'application. Pour chaque magasin : « on » à true ET un lien « url » (https://…) rendent le bouton cliquable ; sinon il reste visible, grisé, avec la bulle « À venir » au survol ou au toucher.",
+  "stores": {
+    "android": { "on": false, "url": "" },
+    "ios": { "on": false, "url": "" }
+  }
+}

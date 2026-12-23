@@ -1,0 +1,136 @@
+/* #3 À propos (réf. itsasidejob.com, relevée le 22 déc. 2026 à 1440, 820 et 390 px).
+   Fond noir, texte blanc ; la section remonte par-dessus le hero collé (z-index au-dessus).
+   Colonnes relevées sur la référence : photo ≈ 25 % à gauche, blocs à partir de ≈ 50 %, ≈ 31 % de large. */
+
+.about {
+  --pad-x: 40px;
+
+  position: relative;
+  z-index: 1;
+  padding: 48px var(--pad-x) 160px;
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+/* Phrase d'intro : Onest ≈ 30 px, quatre lignes environ, moins de la moitié de la largeur. */
+.intro {
+  max-width: min(46%, 680px);
+  font-size: clamp(1.5rem, 1.1rem + 1.1vw, 2rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.word {
+  will-change: opacity;
+}
+
+.labelRow {
+  margin-top: 112px;
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: 25fr 25fr 31fr 19fr;
+  margin-top: 40px;
+}
+
+.mediaCol {
+  grid-column: 1;
+}
+
+/* La photo reste au tiers de l'écran pendant que les blocs défilent. */
+.sticky {
+  position: sticky;
+  top: 30vh;
+  perspective: 1200px;
+}
+
+.tilt {
+  transform-origin: 30% 50%;
+}
+
+.media {
+  border-radius: 6px;
+  corner-shape: squircle;
+  box-shadow: var(--shadow-float-strong);
+}
+
+.blocks {
+  grid-column: 3;
+  display: grid;
+  gap: 96px;
+  padding-top: 8px;
+}
+
+.blockTitle {
+  margin-bottom: 12px;
+  font-family: var(--font-body), sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.blockBody {
+  max-width: 46ch;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: var(--color-neutral-500);
+}
+
+/* ── Tablette (768 → 1023 px) ─────────────────────── */
+@media (max-width: 1023px) {
+  .about {
+    --pad-x: 24px;
+  }
+
+  .intro {
+    max-width: 70%;
+  }
+
+  .cols {
+    grid-template-columns: 38fr 8fr 54fr;
+  }
+
+  .blocks {
+    gap: 72px;
+  }
+}
+
+/* ── Téléphone (< 768 px) : une colonne, photo pleine largeur et non collante ── */
+@media (max-width: 767px) {
+  .about {
+    --pad-x: 16px;
+    padding: 40px var(--pad-x) 96px;
+  }
+
+  .intro {
+    max-width: none;
+    font-size: clamp(1.625rem, 7vw, 2rem);
+  }
+
+  .labelRow {
+    margin-top: 72px;
+  }
+
+  .cols {
+    grid-template-columns: 1fr;
+    margin-top: 24px;
+  }
+
+  .sticky {
+    position: static;
+  }
+
+  .blocks {
+    grid-column: 1;
+    gap: 48px;
+    margin-top: 40px;
+  }
+
+  .blockBody {
+    font-size: 1rem;
+  }
+}

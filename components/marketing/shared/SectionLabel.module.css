@@ -1,0 +1,52 @@
+/* Label de section (réf. itsasidejob.com) : ■ titre à gauche, index à droite, Onest 16 px. */
+.label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+}
+
+.square {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  corner-shape: squircle;
+  background: var(--color-lagon-500);
+}
+
+[data-theme-label="dark"] .square {
+  background: var(--color-lagon-300);
+}
+
+.right {
+  text-align: right;
+}
+
+/* Téléphone : libellés un cran plus petits, chacun garde sa moitié de ligne. */
+@media (max-width: 767px) {
+  .label {
+    gap: 16px;
+    font-size: 0.875rem;
+  }
+
+  .left,
+  .right {
+    min-width: 0;
+  }
+}

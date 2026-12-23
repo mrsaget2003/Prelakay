@@ -1,0 +1,66 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+_archive/
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+!.env.example
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# editor / OS
+.vscode/*
+!.vscode/extensions.json
+Thumbs.db
+
+# local-only Claude Code settings (machine-specific permissions)
+.claude/settings.local.json
+
+# heavy source assets not served by the site (kept locally, not in git)
+# generic stock mockup templates — not referenced anywhere in app/ or README.md
+_README/images-from-mockup/
+public/images/image-from-mockup/
+# PWA account-avatar picker set (53MB) — belongs to app.prelakay.com, not the landing
+public/images/avatar/3D Avatars/
+prompt-temp.txt
+Prototype/
+apps-script/*
+!apps-script/Code.gs
+!apps-script/Templates.gs
+
+# notes et prompts de travail (privés)
+/_fix/
+.claude/skills/mobile-ui/

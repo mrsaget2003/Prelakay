@@ -1,0 +1,26 @@
+.slot {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--color-neutral-300);
+}
+
+.img {
+  object-fit: cover;
+}
+
+.placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--color-lagon-100) 0%, var(--color-neutral-300) 100%);
+}
+
+.name {
+  font-family: var(--font-body), sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-lagon-700);
+  letter-spacing: 0.02em;
+}

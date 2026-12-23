@@ -1,0 +1,520 @@
+/* Pages de lecture (réf. Build Australia, planche 08 ; Sprint 5 #8) : fond neutre clair, colonne
+   collante à gauche (≈ 25 %), texte à droite à partir de ≈ 33 % (680 px au plus), sections séparées
+   par un filet et 64 px. */
+.doc {
+  --pad-x: 40px;
+  --top: 132px;
+
+  display: grid;
+  grid-template-columns: 25fr 8fr 67fr;
+  align-items: start;
+  padding: 168px var(--pad-x) 160px;
+  background: var(--color-neutral-100);
+  color: var(--color-black);
+}
+
+.aside {
+  grid-column: 1;
+  align-self: stretch;
+}
+
+/* Colonne collante : elle tient toujours dans l'écran. Si elle est trop haute (titre long, petit écran),
+   seul le sommaire défile, avec une barre fine visible : il n'est jamais coupé sans signe. */
+.sticky {
+  position: sticky;
+  top: var(--top);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  max-height: calc(100svh - var(--top) - 60px); /* 60 : marge du haut de page (168 − 132) + 24 */
+}
+
+.sticky > * {
+  flex-shrink: 0;
+}
+
+.eyebrow {
+  color: var(--color-lagon-500);
+}
+
+.title {
+  font-family: var(--font-heading), Georgia, serif;
+  font-size: clamp(2rem, 1.4rem + 1.4vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.main {
+  grid-column: 3;
+  width: 100%;
+  max-width: 680px;
+  min-width: 0;
+}
+
+/* ── Sommaire ─────────────────────────────────────── */
+.sticky > .toc {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 1;
+  min-height: 0;
+}
+
+.toc {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.tocScroll {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-neutral-300) transparent;
+}
+
+.tocToggle {
+  display: none;
+}
+
+.tocTitle {
+  margin-bottom: 8px;
+  color: var(--color-black);
+}
+
+.tocTrack {
+  position: relative;
+  padding-left: 14px;
+}
+
+/* Filet du sommaire et barre Lagon qui glisse sous l'entrée en cours. */
+.tocTrack::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 1px;
+  background: var(--color-neutral-300);
+}
+
+.tocBar {
+  position: absolute;
+  top: 0;
+  left: -0.5px;
+  width: 2px;
+  border-radius: 0;
+  background: var(--color-lagon-500);
+  transition: transform 0.35s var(--ease-soft), height 0.35s var(--ease-soft);
+}
+
+.tocList {
+  display: grid;
+  list-style: none;
+}
+
+.tocLink {
+  display: block;
+  padding: 3px 0;
+  font-size: var(--text-micro);
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-neutral-500);
+}
+
+.tocLink[aria-current="location"] {
+  color: var(--color-black);
+}
+
+/* Survol unifié : celui qu'on vise passe à l'encre pleine, les autres restent gris. */
+@media (hover: hover) and (pointer: fine) {
+  .tocLink:hover {
+    color: var(--color-black);
+  }
+}
+
+.tocLink:focus-visible,
+.tocToggle:focus-visible,
+.anchor:focus-visible {
+  outline: 2px solid var(--color-lagon-500);
+  outline-offset: 2px;
+}
+
+/* ── Texte ────────────────────────────────────────── */
+.prose {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--color-neutral-900);
+}
+
+.prose > * + * {
+  margin-top: 1em;
+}
+
+.h2 {
+  position: relative;
+  margin-top: 64px;
+  padding-top: 64px;
+  border-top: 1px solid var(--color-neutral-300);
+  font-family: var(--font-heading), Georgia, serif;
+  font-size: clamp(1.625rem, 1.2rem + 1vw, 2rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  scroll-margin-top: 140px;
+}
+
+.prose > .h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.prose .h2 + * {
+  margin-top: 16px;
+}
+
+.prose h3 {
+  margin-top: 32px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.prose strong {
+  font-weight: 600;
+}
+
+.prose a {
+  color: var(--color-lagon-500);
+  text-decoration: underline;
+  text-decoration-skip-ink: auto;
+  text-underline-offset: 0.2em;
+}
+
+.prose ul,
+.prose ol {
+  display: grid;
+  gap: 6px;
+  padding-left: 1.25em;
+}
+
+.prose ul {
+  list-style: disc;
+}
+
+.prose ol {
+  list-style: decimal;
+}
+
+.prose li::marker {
+  color: var(--color-lagon-500);
+  font-variant-numeric: tabular-nums;
+}
+
+.prose blockquote {
+  padding: 16px 20px;
+  border-radius: 0;
+  background: var(--color-white);
+  color: var(--color-neutral-700);
+  font-size: 0.875rem;
+}
+
+.prose table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.prose th,
+.prose td {
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--color-neutral-300);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose th {
+  font-weight: 600;
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--color-neutral-300);
+}
+
+/* Lien d'ancre « # » à gauche du titre, au survol. */
+.anchorWrap {
+  position: absolute;
+  left: -36px;
+  bottom: 0.1em;
+}
+
+.anchor {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-neutral-500);
+  font-size: 14px;
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 0.2s var(--ease-soft), color 0.2s var(--ease-soft);
+}
+
+.h2:hover .anchor,
+.anchor:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .anchor:hover {
+    color: var(--color-black);
+  }
+}
+
+.copied {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 6px);
+  padding: 4px 8px;
+  border-radius: 0;
+  background: var(--color-black);
+  color: var(--color-white);
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s var(--ease-soft);
+}
+
+.copied[data-on] {
+  opacity: 1;
+}
+
+/* ── Éléments propres aux articles ────────────────── */
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: -12px 0 8px;
+  font-size: 0.875rem;
+}
+
+.lead {
+  margin-bottom: 40px;
+  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.3125rem);
+  line-height: 1.45;
+  color: var(--color-neutral-700);
+  text-wrap: pretty;
+}
+
+.cover {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 48px;
+  overflow: hidden;
+  border-radius: 0;
+  background: var(--color-lagon-900);
+}
+
+.cover img {
+  object-fit: cover;
+}
+
+.after {
+  margin-top: 64px;
+  padding-top: 32px;
+  border-top: 1px solid var(--color-neutral-300);
+  font-size: 0.875rem;
+  color: var(--color-neutral-700);
+}
+
+.after a {
+  color: var(--color-lagon-500);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ── Tablette et mobile : une colonne, sommaire dans un bouton collant ── */
+@media (max-width: 1023px) {
+  .doc {
+    --top: 76px;
+
+    grid-template-columns: minmax(0, 1fr);
+    padding: 128px var(--pad-x) 112px;
+  }
+
+  .aside,
+  .sticky {
+    display: contents;
+  }
+
+  .back,
+  .eyebrow,
+  .title {
+    grid-column: 1;
+  }
+
+  .eyebrow {
+    margin-bottom: 12px;
+  }
+
+  .title {
+    margin-bottom: 16px;
+    font-size: clamp(2rem, 1.4rem + 3vw, 2.75rem);
+  }
+
+  .main {
+    grid-column: 1;
+    max-width: 680px;
+  }
+
+  .toc {
+    position: sticky;
+    top: var(--top);
+    z-index: 5;
+    margin: 16px 0 40px;
+  }
+
+  .tocTitle {
+    display: none;
+  }
+
+  .tocToggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 48px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 0;
+    background: var(--color-white);
+    box-shadow: 0 1px 2px rgb(11 12 16 / 0.06), 0 8px 24px -12px rgb(11 12 16 / 0.18);
+    color: var(--color-black);
+    font: inherit;
+    font-size: 0.875rem;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .tocToggleLabel {
+    font-weight: 600;
+  }
+
+  .tocCurrent {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--color-neutral-500);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .tocChevron {
+    transition: rotate 0.25s var(--ease-soft);
+  }
+
+  .toc[data-open] .tocChevron {
+    rotate: 180deg;
+  }
+
+  .tocScroll {
+    position: absolute;
+    inset: calc(100% + 8px) 0 auto;
+    display: none;
+    max-height: 60svh;
+    padding: 12px 16px;
+    border-radius: 0;
+    background: var(--color-white);
+    box-shadow: 0 1px 2px rgb(11 12 16 / 0.06), 0 16px 40px -16px rgb(11 12 16 / 0.28);
+  }
+
+  .toc[data-open] .tocScroll {
+    display: block;
+  }
+
+  .tocLink {
+    padding: 8px 0;
+    font-size: 0.75rem;
+  }
+
+  .anchorWrap {
+    display: none;
+  }
+
+  .h2 {
+    margin-top: 48px;
+    padding-top: 48px;
+  }
+}
+
+@media (max-width: 767px) {
+  .doc {
+    --pad-x: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tocBar,
+  .tocChevron,
+  .anchor,
+  .copied {
+    transition: none;
+  }
+}
+
+/* Impression : une colonne, sans sommaire, adresses des liens en clair. */
+@media print {
+  .doc {
+    display: block;
+    padding: 0;
+    background: none;
+  }
+
+  .sticky {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .toc,
+  .back,
+  .anchorWrap {
+    display: none;
+  }
+
+  .main {
+    max-width: none;
+    margin-top: 24px;
+  }
+
+  .prose a[href^="http"]::after,
+  .prose a[href^="mailto"]::after {
+    content: " (" attr(href) ")";
+    color: var(--color-neutral-700);
+  }
+}
+
+/* Bandeau « écrit en français » sur /en et /kr (articles, textes légaux). */
+.notice {
+  margin: 0 0 var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  border-radius: 0;
+  background: var(--color-lagon-100);
+  color: var(--color-lagon-900);
+  font-size: var(--text-label);
+  line-height: 1.5;
+}

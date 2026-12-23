@@ -1,0 +1,423 @@
+/* Navigation (réf. itsasidejob.com, relevée le 21 déc. 2026 à 1440, 820 et 390 px) :
+   logo à gauche, liens séparés par des virgules au centre, bouton à droite + ligne discrète dessous.
+   Survol d'un lien : il reste noir, les autres passent en gris. */
+
+.root {
+  --nav-pad-x: 40px;
+  --nav-top: 20px;
+  --nav-type: clamp(1.125rem, 1.25vw + 0.25rem, 1.4375rem); /* ≈ 18 → 23 px */
+  /* Couleur du fondu sous la barre : celle du fond de la page (une section sombre pourra la changer). */
+  --nav-fade: var(--color-white);
+}
+
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  pointer-events: none; /* seuls les éléments reçoivent le clic : la barre ne masque pas la page */
+}
+
+/* Fondu sous la barre fixe (demande de SAGA, 22 déc. 2026) : dès qu'on a défilé, le contenu qui
+   passe dessous s'efface et se floute progressivement au lieu de buter contre les liens.
+   Teinte pleine derrière la barre (rien ne se lit sous les liens) → transparente 48 px plus bas ;
+   le flou suit le même masque. */
+.header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: calc(100% + 48px);
+  background: linear-gradient(
+    to bottom,
+    var(--nav-fade) 0%,
+    var(--nav-fade) 60%,
+    color-mix(in srgb, var(--nav-fade) 55%, transparent) 82%,
+    transparent 100%
+  );
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-soft);
+}
+
+.root[data-scrolled] .header::before {
+  opacity: 1;
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+  padding: var(--nav-top) var(--nav-pad-x) 0;
+}
+
+.bar > * {
+  pointer-events: auto;
+}
+
+/* ── Logo ───────────────────────────────────────── */
+.logo {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.logoImg {
+  width: auto;
+  height: 34px;
+}
+
+.logoDark {
+  display: none;
+}
+
+/* ── Liens « À propos, Services, Boutiques, FAQ » ── */
+.links ul {
+  display: flex;
+  align-items: center;
+  gap: 0.3em; /* l'espace après chaque virgule (le flex avale les espaces du texte) */
+  font-size: var(--nav-type);
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.link {
+  display: inline-block;
+  padding-block: 10px;
+  font-size: var(--nav-type);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  color: var(--color-black);
+  transition: color 0.3s var(--ease-soft);
+}
+
+.comma {
+  /* La virgule suit son mot (gris compris), comme sur la référence. */
+  margin-right: 0.04em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .links ul:has(.link:hover) .link:not(:hover) {
+    color: var(--color-neutral-500);
+  }
+}
+
+.links ul:has(.link:focus-visible) .link:not(:focus-visible) {
+  color: var(--color-neutral-500);
+}
+
+/* ── Droite : bouton + ligne discrète ───────────── */
+.right {
+  justify-self: end;
+  display: grid;
+  grid-template-columns: auto;
+  justify-items: end;
+  row-gap: 6px;
+}
+
+.cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 12px 0 7px;
+  border-radius: 6px;
+  corner-shape: squircle;
+  background: var(--color-lagon-500);
+  color: var(--color-white);
+  font-size: var(--nav-type);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  transition:
+    background-color 0.3s var(--ease-soft),
+    transform 0.15s var(--ease-soft);
+}
+
+.ctaSquare {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  corner-shape: squircle;
+  background: var(--color-lagon-300);
+  transition:
+    border-radius 0.3s var(--ease-soft),
+    transform 0.3s var(--ease-soft);
+}
+
+.cta:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cta:hover {
+    background: var(--color-lagon-700);
+  }
+
+  /* Le carré pivote et s'arrondit (PillCTA du master, Sprint 2). */
+  .cta:hover .ctaSquare {
+    border-radius: 50%;
+    corner-shape: round;
+    transform: rotate(90deg);
+  }
+}
+
+.sub {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  letter-spacing: -0.02em;
+  color: var(--color-neutral-700);
+}
+
+.subLink {
+  position: relative;
+  color: inherit;
+  font-size: inherit;
+  letter-spacing: inherit;
+}
+
+/* Petites cibles : zone de clic agrandie à 44 px sans changer le dessin. */
+.subLink::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: max(100%, 44px);
+  height: 44px;
+  translate: -50% -50%;
+}
+
+/* Bouton « Menu » : seulement sous 768 px. */
+.menuBtn {
+  display: none;
+}
+
+/* ── Panneau plein écran (téléphone) ────────────── */
+.panel {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 104px 24px 32px;
+  background: var(--color-white);
+  overflow-y: auto;
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.panelLinks {
+  display: grid;
+  gap: 4px;
+}
+
+/* Chaque lien monte dans sa ligne à l'ouverture (la ligne masque le débordement). */
+.panelLinks li {
+  overflow: clip;
+  overflow-clip-margin: 4px;
+}
+
+.panelLink {
+  display: block;
+  padding-block: 6px;
+  font-family: var(--font-heading), Georgia, serif;
+  font-size: clamp(2.5rem, 12vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--color-black);
+}
+
+.panelLink:active {
+  color: var(--color-lagon-500);
+}
+
+.panelFoot {
+  display: grid;
+  gap: 8px;
+}
+
+.ctaBig {
+  justify-content: center;
+  height: 48px;
+  font-size: 1.125rem;
+}
+
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  border-radius: 6px;
+  corner-shape: squircle;
+  background: var(--color-lagon-100);
+  color: var(--color-lagon-900);
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.soundBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 0.875rem;
+  color: var(--color-neutral-700);
+}
+
+.soundDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  corner-shape: squircle;
+  background: var(--color-neutral-500);
+}
+
+.soundDot[data-on] {
+  background: var(--color-lagon-500);
+}
+
+/* ── Tablette (768 → 1023 px) : même barre, plus serrée ── */
+@media (max-width: 1023px) {
+  .root {
+    --nav-pad-x: 24px;
+    --nav-top: 16px;
+  }
+
+  .logoImg {
+    height: 28px;
+  }
+}
+
+/* ── Téléphone (< 768 px) : logo, bouton, Menu ──── */
+@media (max-width: 767px) {
+  .root {
+    --nav-pad-x: 16px;
+    --nav-top: 12px;
+    --nav-type: 1.0625rem;
+  }
+
+  .bar {
+    grid-template-columns: 1fr auto;
+  }
+
+  .links,
+  .sub {
+    display: none;
+  }
+
+  .logoImg {
+    height: 26px;
+  }
+
+  .right {
+    grid-auto-flow: column;
+    align-items: center;
+    column-gap: 8px;
+  }
+
+  .cta {
+    height: 40px;
+    padding: 0 12px 0 8px;
+  }
+
+  .ctaSquare {
+    width: 20px;
+    height: 20px;
+  }
+
+  .menuBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 12px;
+    border-radius: 6px;
+    corner-shape: squircle;
+    background: var(--color-black);
+    color: var(--color-white);
+    font-size: var(--nav-type);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+  }
+
+  .menuBtn:active {
+    transform: scale(0.97);
+  }
+
+  .menuIcon {
+    display: grid;
+    gap: 4px;
+    width: 14px;
+  }
+
+  .menuIcon i {
+    display: block;
+    height: 2px;
+    border-radius: 1px;
+    background: currentColor;
+    transition: transform 0.25s var(--ease-soft);
+  }
+
+  .menuBtn[aria-expanded="true"] .menuIcon i:first-child {
+    transform: translateY(3px) rotate(45deg);
+  }
+
+  .menuBtn[aria-expanded="true"] .menuIcon i:last-child {
+    transform: translateY(-3px) rotate(-45deg);
+  }
+
+  /* Panneau ouvert : le bouton « Commencer » de la barre laisse la place (il est dans le panneau). */
+  .root[data-open] .bar .cta {
+    visibility: hidden;
+  }
+}
+
+/* ── Barre au-dessus d'une section sombre (réf. Sidejob : la barre passe en clair) ── */
+.root[data-theme="dark"] {
+  --nav-fade: var(--color-black);
+}
+
+.root[data-theme="dark"] .logoLight {
+  display: none;
+}
+
+.root[data-theme="dark"] .logoDark {
+  display: block;
+}
+
+.root[data-theme="dark"] .link {
+  color: var(--color-white);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .root[data-theme="dark"] .links ul:has(.link:hover) .link:not(:hover) {
+    color: var(--color-neutral-500);
+  }
+}
+
+.root[data-theme="dark"] .links ul:has(.link:focus-visible) .link:not(:focus-visible) {
+  color: var(--color-neutral-500);
+}
+
+.root[data-theme="dark"] .sub {
+  color: var(--color-neutral-300);
+}
+
+@media (max-width: 767px) {
+  .root[data-theme="dark"]:not([data-open]) .menuBtn {
+    background: var(--color-white);
+    color: var(--color-black);
+  }
+}

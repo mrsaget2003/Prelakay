@@ -1,0 +1,26 @@
+{
+  "_lisezmoi": "Réseaux du pied de page de la landing, colonne Contact › « Suivre » (même liste que data/social.json de l'application, à garder synchronisée à la main). Une ligne par réseau, dans l'ordre d'affichage : network (identifiant sans espace), label (le nom affiché), image (l'icône, un fichier de public/images/social/ : ig.png, x.png, ws.png, fb.png, tiktok.png, yt.png, in.png, tlg.png, threads.png, snap.png…), handle (facultatif) et url (https://…). Une url vide affiche le réseau grisé avec « bientôt ». Chaîne WhatsApp : lien collé le 22 déc. 2026.",
+  "socials": [
+    {
+      "network": "instagram",
+      "label": "Instagram",
+      "image": "/images/social/ig.png",
+      "handle": "prelakay_ht",
+      "url": "https://www.instagram.com/prelakay_ht"
+    },
+    {
+      "network": "x",
+      "label": "X",
+      "image": "/images/social/x.png",
+      "handle": "prelakay_ht",
+      "url": "https://x.com/prelakay_ht"
+    },
+    {
+      "network": "whatsapp",
+      "label": "Chaîne WhatsApp",
+      "image": "/images/social/ws.png",
+      "handle": "",
+      "url": "https://whatsapp.com/channel/0029VbEK6cbH5JM4Kk0ddB2F"
+    }
+  ]
+}

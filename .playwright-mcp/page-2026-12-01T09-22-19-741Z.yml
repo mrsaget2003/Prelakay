@@ -1,0 +1,170 @@
+- generic [ref=f3e2]:
+  - banner [ref=f3e3]:
+    - link [ref=f3e4] [cursor=pointer]:
+      - /url: /
+      - img "Prélakay" [ref=f3e5]
+    - navigation [ref=f3e6]:
+      - link "Acheteurs" [ref=f3e7] [cursor=pointer]:
+        - /url: /fr#atouts
+      - link "Stores" [ref=f3e8] [cursor=pointer]:
+        - /url: /fr#stores
+      - link "Diaspora" [ref=f3e9] [cursor=pointer]:
+        - /url: /fr#diaspora
+      - link "Aide" [ref=f3e10] [cursor=pointer]:
+        - /url: mailto:dev@prelakay.com
+      - link "Ouvrir l'application" [ref=f3e11] [cursor=pointer]:
+        - /url: https://app.prelakay.com/fr
+  - main [ref=f3e12]:
+    - region "Cherchez-vous encore votre produit ?" [ref=f3e13]:
+      - generic [ref=f3e14]:
+        - paragraph [ref=f3e15]: La marketplace des commerces locaux en Haïti
+        - heading "Cherchez-vous encore votre produit ?" [level=1] [ref=f3e16]
+        - paragraph [ref=f3e17]: Commandez auprès des commerces près de chez vous, retirez au comptoir ou faites-vous livrer. Votre argent reste protégé jusqu'à ce que vous ayez votre article en main.
+        - generic [ref=f3e18]:
+          - link "Ouvrir l'application" [ref=f3e19] [cursor=pointer]:
+            - /url: https://app.prelakay.com/fr
+            - text: Ouvrir l'application
+            - generic [aria-hidden] [ref=f3e20]: →
+          - link "Vendre sur Prélakay" [ref=f3e21] [cursor=pointer]:
+            - /url: https://app.prelakay.com/fr/login?next=%2Ffr%2Fseller
+        - paragraph [ref=f3e22]: Paiement en gourdes, retrait en magasin ou livraison.
+      - figure "L'application Prélakay · Les écrans illustrent le produit." [ref=f3e23]:
+        - img "Téléphone affichant l'accueil de l'application Prélakay, posé sur un support de bureau" [ref=f3e24]
+    - region "Vous payez. Vous recevez. Le store est payé." [ref=f3e26]:
+      - paragraph [ref=f3e27]: Acheter dans les commerces de votre ville, en confiance
+      - heading "Vous payez. Vous recevez. Le store est payé." [level=2] [ref=f3e28]
+      - paragraph [ref=f3e29]: Votre paiement reste protégé jusqu'au retrait ou à la livraison de votre commande.
+      - generic "Comment votre paiement est protégé" [ref=f3e30]:
+        - generic [ref=f3e31]: Vous payez
+        - generic [ref=f3e32]:
+          - generic [aria-hidden] [ref=f3e33]: →
+          - text: Votre argent est protégé
+        - generic [ref=f3e34]:
+          - generic [aria-hidden] [ref=f3e35]: →
+          - text: Vous récupérez la commande
+        - generic [ref=f3e36]:
+          - generic [aria-hidden] [ref=f3e37]: →
+          - text: Le store est payé
+    - region "Le commerce local, à portée de recherche." [ref=f3e38]:
+      - generic [ref=f3e39]:
+        - paragraph [ref=f3e40]: Une façon plus simple de faire ses achats
+        - heading "Le commerce local, à portée de recherche." [level=2] [ref=f3e41]
+        - paragraph [ref=f3e42]: Repérez les produits disponibles près de vous, choisissez comment les recevoir et suivez le mécanisme de paiement.
+      - generic [ref=f3e43]:
+        - article [ref=f3e44]:
+          - heading "Retrait en magasin" [level=3] [ref=f3e45]
+          - paragraph [ref=f3e46]: Présentez votre code au comptoir et récupérez votre commande.
+        - article [ref=f3e47]:
+          - heading "Paiement en gourdes" [level=3] [ref=f3e48]
+          - paragraph [ref=f3e49]: Payez avec PrelakayPay, MonCash, NatCash ou carte.
+        - article [ref=f3e50]:
+          - heading "Livraison" [level=3] [ref=f3e51]
+          - paragraph [ref=f3e52]: Faites-vous livrer par un livreur partenaire dans votre zone.
+        - article [ref=f3e53]:
+          - heading "Stores près de vous" [level=3] [ref=f3e54]
+          - paragraph [ref=f3e55]: Consultez le store et sa distance depuis chaque produit.
+    - region "De la recherche à la remise." [ref=f3e56]:
+      - generic [ref=f3e57]:
+        - generic [ref=f3e58]:
+          - paragraph [ref=f3e59]: En quelques étapes
+          - heading "De la recherche à la remise." [level=2] [ref=f3e60]
+          - paragraph [ref=f3e61]: Vous gardez le choix à chaque étape, du produit à la façon de le recevoir.
+        - list [ref=f3e62]:
+          - listitem [ref=f3e63]:
+            - generic [ref=f3e64]: "01"
+            - generic [ref=f3e65]:
+              - heading "Trouvez ce qu'il vous faut" [level=3] [ref=f3e66]
+              - paragraph [ref=f3e67]: Parcourez les produits et les commerces de votre ville.
+          - listitem [ref=f3e68]:
+            - generic [ref=f3e69]: "02"
+            - generic [ref=f3e70]:
+              - heading "Payez en confiance" [level=3] [ref=f3e71]
+              - paragraph [ref=f3e72]: Votre argent reste protégé jusqu'à la remise de la commande.
+          - listitem [ref=f3e73]:
+            - generic [ref=f3e74]: "03"
+            - generic [ref=f3e75]:
+              - heading "Retirez ou faites-vous livrer" [level=3] [ref=f3e76]
+              - paragraph [ref=f3e77]: Récupérez votre commande au comptoir ou recevez-la chez vous.
+    - region "Les boutiques de votre ville, dans votre poche." [ref=f3e78]:
+      - generic [ref=f3e79]:
+        - paragraph [ref=f3e80]: Un commerce à découvrir
+        - heading "Les boutiques de votre ville, dans votre poche." [level=2] [ref=f3e81]
+        - paragraph [ref=f3e82]: Repérez les commerces et leurs produits depuis un même endroit, puis choisissez le retrait ou la livraison selon ce qui vous convient.
+        - link "Faire connaître Prélakay" [ref=f3e83] [cursor=pointer]:
+          - /url: /ambassadeurs
+          - text: Faire connaître Prélakay
+          - generic [aria-hidden] [ref=f3e84]: →
+      - figure "Photo d'illustration Unsplash. Cette scène ne représente pas un commerce partenaire." [ref=f3e85]:
+        - img "Une personne parcourt des vêtements dans un commerce" [ref=f3e86]
+    - region "Faites découvrir votre boutique en ligne." [ref=f3e88]:
+      - figure "Photo d'illustration Unsplash. Cette scène ne représente pas un commerce partenaire." [ref=f3e89]:
+        - img "Enseigne d'un commerce affichant « Open shop »" [ref=f3e90]
+      - generic [ref=f3e92]:
+        - paragraph [ref=f3e93]: Pour les commerces
+        - heading "Faites découvrir votre boutique en ligne." [level=2] [ref=f3e94]
+        - paragraph [ref=f3e95]: Présentez vos produits aux acheteurs de votre zone et recevez des commandes à préparer pour le retrait ou la livraison.
+        - link "Vendre sur Prélakay" [ref=f3e96] [cursor=pointer]:
+          - /url: https://app.prelakay.com/fr/login?next=%2Ffr%2Fseller
+    - region "Des commerces bien réels, une autre façon de les trouver." [ref=f3e97]:
+      - generic [ref=f3e98]:
+        - paragraph [ref=f3e99]: Le commerce de proximité
+        - heading "Des commerces bien réels, une autre façon de les trouver." [level=2] [ref=f3e100]
+        - paragraph [ref=f3e101]: Une scène de marché pour illustrer les commerces locaux. La vidéo est un visuel de stock, pas un commerce Prélakay.
+      - figure "Vidéo d'illustration Pexels · Aucun lien avec un commerce partenaire de Prélakay." [ref=f3e102]:
+        - generic "Des commerces bien réels, une autre façon de les trouver." [ref=f3e103]: Votre navigateur ne peut pas lire cette vidéo.
+    - region "Avant de commander." [ref=f3e105]:
+      - generic [ref=f3e106]:
+        - paragraph [ref=f3e107]: Questions fréquentes
+        - heading "Avant de commander." [level=2] [ref=f3e108]
+        - paragraph [ref=f3e109]: Les réponses essentielles sur le paiement et la remise de votre commande.
+      - generic [ref=f3e110]:
+        - group [ref=f3e111]:
+          - generic "Comment récupérer ma commande ? +" [ref=f3e112] [cursor=pointer]
+        - group [ref=f3e113]:
+          - generic "Comment fonctionne le paiement protégé ? +" [ref=f3e114] [cursor=pointer]
+        - group [ref=f3e115]:
+          - generic "Quels moyens de paiement puis-je utiliser ? +" [ref=f3e116] [cursor=pointer]
+        - group [ref=f3e117]:
+          - generic "Puis-je payer les courses d'un proche en Haïti ? +" [ref=f3e118] [cursor=pointer]
+    - region "Les boutiques de votre ville, dans votre poche." [ref=f3e119]:
+      - paragraph [ref=f3e120]: À vous de chercher
+      - heading "Les boutiques de votre ville, dans votre poche." [level=2] [ref=f3e121]
+      - paragraph [ref=f3e122]: Découvrez les commerces locaux sur Prélakay.
+      - link "Ouvrir l'application" [ref=f3e123] [cursor=pointer]:
+        - /url: https://app.prelakay.com/fr
+        - text: Ouvrir l'application
+        - generic [aria-hidden] [ref=f3e124]: →
+  - contentinfo [ref=f3e125]:
+    - generic [ref=f3e126]:
+      - generic [ref=f3e127]:
+        - img "Prélakay" [ref=f3e128]
+        - paragraph [ref=f3e129]: Les boutiques de votre ville, dans votre poche.
+      - generic [ref=f3e130]:
+        - heading "Produit" [level=3] [ref=f3e131]
+        - list [ref=f3e132]:
+          - listitem [ref=f3e133]:
+            - link "Acheteurs" [ref=f3e134] [cursor=pointer]:
+              - /url: /fr#atouts
+          - listitem [ref=f3e135]:
+            - link "Stores" [ref=f3e136] [cursor=pointer]:
+              - /url: /fr#stores
+          - listitem [ref=f3e137]:
+            - link "Diaspora" [ref=f3e138] [cursor=pointer]:
+              - /url: /fr#diaspora
+      - generic [ref=f3e139]:
+        - heading "Rejoignez-nous" [level=3] [ref=f3e140]
+        - list [ref=f3e141]:
+          - listitem [ref=f3e142]:
+            - link "Devenir ambassadeur" [ref=f3e143] [cursor=pointer]:
+              - /url: /ambassadeurs
+          - listitem [ref=f3e144]:
+            - link "Partenaire de paiement" [ref=f3e145] [cursor=pointer]:
+              - /url: /partenaires/paiement
+          - listitem [ref=f3e146]:
+            - link "Partenaire de livraison" [ref=f3e147] [cursor=pointer]:
+              - /url: /partenaires/livraison
+    - generic [ref=f3e148]:
+      - paragraph [ref=f3e149]: © 2026 Prélakay LLC. Haïti.
+      - paragraph [ref=f3e150]:
+        - link "dev@prelakay.com" [ref=f3e151] [cursor=pointer]:
+          - /url: mailto:dev@prelakay.com

@@ -1,0 +1,247 @@
+/* #5 « Comment ça marche » (structure de itsasidejob.com « we've done a lot », relevée le 22 déc. 2026).
+   Phrase collante ≈ 40 % à gauche, trois blocs (acheter, vendre, livrer) à partir de ≈ 43 %.
+   Les photos défilent dans une bande inclinée sous les blocs : elles ne couvrent plus le texte. */
+
+.work {
+  --pad-x: 40px;
+
+  position: relative;
+  z-index: 1;
+  padding: 48px var(--pad-x) 160px;
+  background: var(--color-white);
+  overflow: clip;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: 40fr 3fr 46fr 11fr;
+  margin-top: 48px;
+}
+
+.left {
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 160px;
+}
+
+.statementWrap {
+  flex: 1;
+}
+
+.statement {
+  position: sticky;
+  top: 120px;
+  font-family: var(--font-heading), Georgia, serif;
+  font-size: clamp(2.5rem, 4.2vw, 4.25rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.line {
+  display: block;
+}
+
+.right {
+  grid-column: 3;
+  display: grid;
+  gap: 96px;
+  align-content: start;
+}
+
+/* ── Un bloc par public ── */
+.role {
+  display: grid;
+  gap: 32px;
+  justify-items: start;
+}
+
+.roleHead {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.roleIndex {
+  font-size: var(--text-label);
+  font-weight: 500;
+  color: var(--color-lagon-500);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pastille Lagon avec l'icône du public, au bout du titre. */
+.roleIcon {
+  display: grid;
+  place-items: center;
+  align-self: center;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  border-radius: 12px;
+  corner-shape: squircle;
+  background: var(--color-lagon-100);
+  color: var(--color-lagon-500);
+  font-size: 18px;
+}
+
+.roleTitle {
+  font-family: var(--font-heading), Georgia, serif;
+  font-size: clamp(2rem, 1.2rem + 2.2vw, 3.25rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.steps {
+  display: grid;
+  width: 100%;
+  list-style: none;
+  border-top: 1px solid var(--color-neutral-300);
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--color-neutral-300);
+  font-size: clamp(1.0625rem, 0.9rem + 0.45vw, 1.375rem);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+
+.stepNum {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  corner-shape: squircle;
+  background: var(--color-lagon-100);
+  color: var(--color-lagon-700);
+  font-size: var(--text-label);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Bande de photos inclinée, sous le texte ── */
+.bandWrap {
+  margin: 140px calc(-1 * var(--pad-x)) 0;
+  padding-block: 48px;
+}
+
+.band {
+  display: flex;
+  gap: 24px;
+  width: max-content;
+  rotate: -4deg;
+}
+
+.bandCard {
+  width: 28vw;
+}
+
+.cardMedia {
+  border-radius: 4px;
+  corner-shape: squircle;
+  box-shadow: var(--shadow-float);
+}
+
+/* ── Tablette ─────────────────────────────────────── */
+@media (max-width: 1023px) {
+  .work {
+    --pad-x: 24px;
+  }
+
+  .body {
+    grid-template-columns: 38fr 4fr 58fr;
+  }
+
+  .left {
+    gap: 96px;
+  }
+
+  .bandCard {
+    width: 40vw;
+  }
+}
+
+/* ── Téléphone : une colonne ── */
+@media (max-width: 767px) {
+  .work {
+    --pad-x: 16px;
+    padding: 40px var(--pad-x) 96px;
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    margin-top: 32px;
+  }
+
+  .left {
+    display: contents;
+  }
+
+  .statementWrap {
+    order: 1;
+  }
+
+  .statement {
+    position: static;
+    font-size: clamp(2.5rem, 12vw, 3.25rem);
+  }
+
+  .right {
+    order: 2;
+    gap: 64px;
+  }
+
+  .logos {
+    order: 3;
+  }
+
+  .role {
+    gap: 24px;
+  }
+
+  .bandWrap {
+    margin-top: 72px;
+    padding-block: 24px;
+  }
+
+  .band {
+    gap: 16px;
+  }
+
+  .bandCard {
+    width: 62vw;
+  }
+}
+
+/* ── Mouvement réduit : photos en grille immobile ── */
+@media (prefers-reduced-motion: reduce) {
+  .bandWrap {
+    margin-inline: 0;
+  }
+
+  .band {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    width: auto;
+    rotate: none;
+  }
+
+  .bandCard {
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (max-width: 767px) {
+  .band {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
