@@ -195,16 +195,6 @@
   corner-shape: squircle;
   transition: transform var(--dur-sm) var(--ease-out-expo);
 }
-.more {
-  display: grid;
-  place-items: center;
-  background: var(--color-neutral-100);
-  color: var(--color-lagon-500);
-}
-.more :global(.icon) {
-  width: 20px;
-  height: 20px;
-}
 .netLabel {
   max-width: 100%;
   overflow: hidden;
@@ -371,7 +361,7 @@
     corner-shape: squircle;
   }
   .nets {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
   .copy {
     min-width: 0;

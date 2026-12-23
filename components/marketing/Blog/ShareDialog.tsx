@@ -23,9 +23,7 @@ export type ShareLabels = {
   button: string;
   title: string;
   sendWith: string;
-  more: string;
   sms: string;
-  email: string;
   link: string;
   copy: string;
   copied: string;
@@ -66,31 +64,44 @@ export function ShareDialog({ url, title, cover, meta, labels }: Props) {
   };
   const close = useCallback(() => dialog.current?.close(), []);
 
-  const copy = async () => {
+  const copy = async (): Promise<boolean> => {
     try {
       await navigator.clipboard.writeText(url);
     } catch {
       // Presse-papiers refusé (page non sécurisée, permission) : on sélectionne le lien pour un copier manuel.
       const input = dialog.current?.querySelector<HTMLInputElement>("input");
       input?.select();
-      return;
+      return false;
     }
     play("click");
     setCopied(true);
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setCopied(false), 2000);
+    return true;
+  };
+
+  // Instagram n'a pas d'adresse de partage : sur téléphone et tablette, la feuille de partage du système (Instagram y
+  // figure) ; ailleurs, le lien est copié (« Copié » s'affiche) puis Instagram s'ouvre dans un onglet.
+  const shareInstagram = async () => {
+    // Feuille du système seulement sur écran tactile : sur ordinateur, elle ne propose pas Instagram.
+    if (canNative && window.matchMedia("(pointer: coarse)").matches) {
+      play("click");
+      await navigator.share({ title, text: labels.text, url }).catch(() => undefined);
+      return;
+    }
+    await copy();
+    window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
   };
 
   const text = `${labels.text} ${title}`;
-  const nets = [
-    { label: "WhatsApp", logo: "/images/social/ws.png", href: `https://wa.me/?text=${enc(`${text} ${url}`)}` },
-    { label: "Facebook", logo: "/images/social/fb.png", href: `https://www.facebook.com/sharer/sharer.php?u=${enc(url)}` },
-    { label: "X", logo: "/images/social/x.png", href: `https://x.com/intent/post?url=${enc(url)}&text=${enc(text)}` },
-    { label: "Telegram", logo: "/images/social/tlg.png", href: `https://t.me/share/url?url=${enc(url)}&text=${enc(text)}` },
-    { label: "Threads", logo: "/images/social/threads.png", href: `https://www.threads.net/intent/post?text=${enc(`${text} ${url}`)}` },
-    { label: "LinkedIn", logo: "/images/social/in.png", href: `https://www.linkedin.com/sharing/share-offsite/?url=${enc(url)}` },
+  // Cinq réseaux, dans l'ordre choisi par SAGA (23 déc. 2026).
+  type Net = { label: string; logo: string; href?: string };
+  const nets: Net[] = [
     { label: labels.sms, logo: "/images/social/message.png", href: `sms:?&body=${enc(`${text} ${url}`)}` },
-    { label: labels.email, logo: "/images/social/google.png", href: `mailto:?subject=${enc(title)}&body=${enc(`${text}\n\n${url}`)}` },
+    { label: "Facebook", logo: "/images/social/fb.png", href: `https://www.facebook.com/sharer/sharer.php?u=${enc(url)}` },
+    { label: "Instagram", logo: "/images/social/ig.png" },
+    { label: "X", logo: "/images/social/x.png", href: `https://x.com/intent/post?url=${enc(url)}&text=${enc(text)}` },
+    { label: "LinkedIn", logo: "/images/social/in.png", href: `https://www.linkedin.com/sharing/share-offsite/?url=${enc(url)}` },
   ];
   const display = url.replace(/^https?:\/\//, "");
 
@@ -143,32 +154,25 @@ export function ShareDialog({ url, title, cover, meta, labels }: Props) {
           <ul className={styles.nets}>
             {nets.map((n, i) => (
               <li key={n.label} style={{ ["--i" as string]: i }}>
-                <a
-                  href={n.href}
-                  className={styles.net}
-                  {...(n.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  onClick={() => play("click")}
-                >
-                  <Image src={n.logo} alt="" width={52} height={52} sizes="52px" className={styles.logo} />
-                  <span className={styles.netLabel}>{n.label}</span>
-                  {n.href.startsWith("http") && <span className="sr-only"> {labels.newTab}</span>}
-                </a>
+                {n.href ? (
+                  <a
+                    href={n.href}
+                    className={styles.net}
+                    {...(n.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    onClick={() => play("click")}
+                  >
+                    <Image src={n.logo} alt="" width={52} height={52} sizes="52px" className={styles.logo} />
+                    <span className={styles.netLabel}>{n.label}</span>
+                    {n.href.startsWith("http") && <span className="sr-only"> {labels.newTab}</span>}
+                  </a>
+                ) : (
+                  <button type="button" className={styles.net} onClick={() => void shareInstagram()}>
+                    <Image src={n.logo} alt="" width={52} height={52} sizes="52px" className={styles.logo} />
+                    <span className={styles.netLabel}>{n.label}</span>
+                  </button>
+                )}
               </li>
             ))}
-            {canNative && (
-              <li style={{ ["--i" as string]: nets.length }}>
-                <button
-                  type="button"
-                  className={styles.net}
-                  onClick={() => void navigator.share({ title, text: labels.text, url }).catch(() => undefined)}
-                >
-                  <span className={`${styles.logo} ${styles.more}`} aria-hidden="true">
-                    <Icon name="ellipsis" />
-                  </span>
-                  <span className={styles.netLabel}>{labels.more}</span>
-                </button>
-              </li>
-            )}
           </ul>
 
           <div className={styles.linkBox} data-copied={copied || undefined}>
@@ -177,7 +181,7 @@ export function ShareDialog({ url, title, cover, meta, labels }: Props) {
             </label>
             <Icon name="link" className={styles.linkIcon} />
             <input id={`${id}-u`} className={styles.url} value={display} readOnly onFocus={(e) => e.currentTarget.select()} />
-            <button type="button" className={styles.copy} onClick={copy} aria-live="polite">
+            <button type="button" className={styles.copy} onClick={() => void copy()} aria-live="polite">
               <span className={styles.copyIcon} key={copied ? "ok" : "copy"}>
                 <Icon name={copied ? "checkSimple" : "copy"} />
               </span>
