@@ -1,4 +1,8 @@
 {
   "_lisezmoi": "Compteur de vues des articles du blog (une ligne par slug, le nombre de lectures). Rempli tout seul : chaque visiteur compte une fois par article (son navigateur s'en souvient), les robots ne comptent pas. En local (npm run dev), ce fichier est mis à jour directement. Sur le site publié (Netlify), les fichiers ne peuvent pas être modifiés : les vues sont comptées dans la feuille Google de la lettre d'information (onglet « Vues », apps-script/Code.gs, action « vues ») et ce fichier ne sert que de valeur de départ. Mode d'emploi : docs/BLOG.md.",
-  "vues": {}
+  "vues": {
+    "ce-qu-est-prelakay": 80,
+    "devenir-store-partenaire": 90,
+    "soutenir-prelakay": 100
+  }
 }
