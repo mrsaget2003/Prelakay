@@ -43,20 +43,20 @@ export const kr: LandingRaw = {
 
   content: {
     intro:
-      "[COPY À VALIDER] Prelakay mete boutik vil ou yo sou entènèt. Ou jwenn pwodui a toupre w, ou peye ak PrelakayPay, MonCash oswa NatCash, lajan ou rete pwoteje jiskaske ou resevwa l, epi ou al pran li nan kontwa a oswa yo livre l ba ou.",
+      "Prelakay mete boutik vil ou yo sou entènèt. Ou jwenn pwodui a toupre w, ou peye ak mwayen peman lokal ak entènasyonal, lajan ou rete pwoteje, epi ou al pran li nan kontwa a oswa yo livre l ba ou.",
     label: { left: "[COPY À VALIDER] sa nou fè pou ou", right: "[COPY À VALIDER] apwopo" },
     blocks: [
       {
-        title: "[COPY À VALIDER] Se pa yon senp anyè",
-        body: "[COPY À VALIDER] Chak pwodui montre boutik li ak distans ki genyen ant ou ak li. Ou wè sa ki disponib toupre w anvan ou deplase, epi chak boutik verifye anvan li louvri vitrin li.",
+        title: "Se pa yon senp anyè",
+        body: "Ou wè sa ki disponib toupre w anvan ou deplase, epi chak boutik verifye anvan li louvri vitrin li.",
       },
       {
         title: "[COPY À VALIDER] Kòmande, pase, pran",
         body: "[COPY À VALIDER] Ou kòmande sou entènèt, apre sa ou al pran li nan kontwa a ak yon kòd oswa yon QR. Ou pito rete lakay ou? Yon livrè patnè pote kòmand lan ba ou.",
       },
       {
-        title: "[COPY À VALIDER] Lajan ou rete pwoteje",
-        body: "[COPY À VALIDER] Ou peye ak PrelakayPay, MonCash, NatCash oswa ak kat. Lajan an rete bloke jiskaske atik la nan men ou, apre sa yo vèse l bay boutik la. Depi lòt bò dlo, ou ka peye panye yon fanmi tou.",
+        title: "Lajan ou rete pwoteje",
+        body: "Ou peye ak PrelakayPay, wallet ki entegre a, ak mwayen peman lokal oswa ak kat. Depi lòt bò dlo, ou ka peye panye yon fanmi tou.",
       },
     ],
     cta: { label: "[COPY À VALIDER] Jwenn pwodui mwen", href: "https://app.prelakay.com" },
@@ -81,9 +81,9 @@ export const kr: LandingRaw = {
         id: "acheteurs",
         title: "[COPY À VALIDER] Ou achte",
         steps: [
-          "[COPY À VALIDER] Chèche pwodui ou nan boutik vil ou yo: chak boutik montre distans li.",
-          "[COPY À VALIDER] Peye ak PrelakayPay, MonCash, NatCash oswa ak kat. Lajan ou rete pwoteje jiskaske ou resevwa l.",
-          "[COPY À VALIDER] Al pran li nan kontwa a ak kòd ou, oswa fè yo livre l ba ou. Depi lòt bò dlo, peye panye yon fanmi.",
+          "Chèche pwodui ou nan boutik vil ou yo: w ap konnen ki kote pou w al pran l.",
+          "Peye ak PrelakayPay, mwayen peman lokal oswa ak kat. Lajan ou rete pwoteje.",
+          "Al pran li nan kontwa a ak kòd ou, oswa fè yo livre l ba ou. Depi lòt bò dlo, peye panye yon fanmi.",
         ],
         cta: { label: "[COPY À VALIDER] Kòmanse achte", href: "https://app.prelakay.com" },
       },
@@ -91,9 +91,9 @@ export const kr: LandingRaw = {
         id: "vendeurs",
         title: "[COPY À VALIDER] Ou vann",
         steps: [
-          "[COPY À VALIDER] Anrejistre biznis ou ak yon pyès ou chwazi: CIN, NIF oswa paspò. Li gratis.",
-          "[COPY À VALIDER] Mete pwodui ou yo sou entènèt epi chwazi, pou chak, retrè, livrezon oswa toude.",
-          "[COPY À VALIDER] Prepare kòmand lan: lajan an rive sou PrelakayPay ou apre retrè a oswa livrezon an. Pa gen komisyon pandan 3 premye mwa yo.",
+          "Anrejistre biznis ou epi fè verifikasyon idantite a (KYC).",
+          "Mete pwodui ou yo sou entènèt epi swiv estatistik ou yo.",
+          "Prepare kòmand lan: lajan an rive sou PrelakayPay ou apre retrè a oswa livrezon an.",
         ],
         cta: { label: "[COPY À VALIDER] Anrejistre biznis mwen", href: "https://vendeurs.prelakay.com" },
       },
@@ -101,14 +101,15 @@ export const kr: LandingRaw = {
         id: "livreurs",
         title: "[COPY À VALIDER] Ou livre",
         steps: [
-          "[COPY À VALIDER] Kreye kont ou epi voye dosye ou: 18 an oswa plis, sou moto, sou bisiklèt oswa nan machin.",
-          "[COPY À VALIDER] Chwazi kous ou yo, toupre lakay ou: chak kous montre sa l ap rapòte anvan ou aksepte l.",
-          "[COPY À VALIDER] Remèt koli a, tape kòd kliyan an: yo peye w pou chak kous, san ou pa avanse anyen.",
+          "Kreye kont ou epi fè verifikasyon idantite a (KYC): 18 an oswa plis, sou moto, sou bisiklèt oswa nan machin.",
+          "Chwazi kous ou yo, toupre lakay ou: chak kous montre sa l ap rapòte anvan ou aksepte l.",
+          "Remèt koli a, tape kòd kliyan an: yo peye w pou chak kous, san ou pa avanse anyen.",
         ],
         cta: { label: "[COPY À VALIDER] Vin livrè patnè", href: "https://partenaires.prelakay.com" },
       },
     ],
     logosLabel: "Jwenn yo sou platfòm nou an",
+    logosA11y: { newTab: "nouvo onglè", shop: "Boutik", writeTo: "ekri bay", partner: "Vin patnè" },
   },
   contact: {
     title: ["[COPY À VALIDER] Vil ou", "ap tann ou", "sou Prelakay."],
@@ -120,7 +121,7 @@ export const kr: LandingRaw = {
   blog: {
     base: "/blog",
     title: "[COPY À VALIDER] Jounal Prelakay.",
-    intro: "[COPY À VALIDER] Konsèy pou byen achte ak byen vann, ak tout nouvèl Prelakay.",
+    intro: "Blog Prelakay la: kote nou pataje konsèy, kote pwojè a rive ak ti trik.",
     empty: "[COPY À VALIDER] Premye atik yo ap vini talè.",
     back: "Retounen nan akèy",
     latest: "Dènye atik yo",

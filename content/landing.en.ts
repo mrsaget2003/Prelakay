@@ -42,20 +42,20 @@ export const en: LandingRaw = {
 
   content: {
     intro:
-      "[COPY À VALIDER] Prelakay puts the shops of your city online. You find the product near you, you pay with PrelakayPay, MonCash or NatCash, your money stays protected until handover, and you pick up at the counter or get it delivered.",
+      "Prelakay puts the shops of your city online. You find the product near you, you pay with local and international payment methods, your money stays protected, and you pick up at the counter or get it delivered.",
     label: { left: "[COPY À VALIDER] what we do for you", right: "[COPY À VALIDER] about" },
     blocks: [
       {
-        title: "[COPY À VALIDER] More than a directory",
-        body: "[COPY À VALIDER] Every product shows its shop and how far it is from you. You see what is available near you before you head out, and every shop is verified before it opens its storefront.",
+        title: "More than a directory",
+        body: "You see what is available near you before you head out, and every shop is verified before it opens its storefront.",
       },
       {
         title: "[COPY À VALIDER] Order, stop by, pick up",
         body: "[COPY À VALIDER] You order online, then pick up at the counter with a code or a QR. Rather stay home? A delivery partner brings you the order.",
       },
       {
-        title: "[COPY À VALIDER] Your money stays protected",
-        body: "[COPY À VALIDER] You pay with PrelakayPay, MonCash, NatCash or by card. The money stays on hold until the item is in your hands, then it is paid to the shop. From abroad, you can also pay for a loved one's cart.",
+        title: "Your money stays protected",
+        body: "You pay with PrelakayPay, the built-in wallet, with local payment methods or by card. From abroad, you can also pay for a loved one's cart.",
       },
     ],
     cta: { label: "[COPY À VALIDER] Find my product", href: "https://app.prelakay.com" },
@@ -80,9 +80,9 @@ export const en: LandingRaw = {
         id: "acheteurs",
         title: "[COPY À VALIDER] You buy",
         steps: [
-          "[COPY À VALIDER] Look for your product in the shops of your city: each one shows its distance.",
-          "[COPY À VALIDER] Pay with PrelakayPay, MonCash, NatCash or by card. Your money stays protected until handover.",
-          "[COPY À VALIDER] Pick up at the counter with your code, or get it delivered. From abroad, pay for a loved one's cart.",
+          "Look for your product in the shops of your city: you will know where to get it.",
+          "Pay with PrelakayPay, local payment methods or by card. Your money stays protected.",
+          "Pick up at the counter with your code, or get it delivered. From abroad, pay for a loved one's cart.",
         ],
         cta: { label: "[COPY À VALIDER] Start shopping", href: "https://app.prelakay.com" },
       },
@@ -90,9 +90,9 @@ export const en: LandingRaw = {
         id: "vendeurs",
         title: "[COPY À VALIDER] You sell",
         steps: [
-          "[COPY À VALIDER] Register your business with one ID of your choice: CIN, NIF or passport. It's free.",
-          "[COPY À VALIDER] Put your products online and choose, for each one, pickup, delivery or both.",
-          "[COPY À VALIDER] Prepare the order: the money reaches your PrelakayPay after pickup or delivery. No commission for the first 3 months.",
+          "Register your business and complete the identity check (KYC).",
+          "Put your products online and follow your statistics.",
+          "Prepare the order: the money reaches your PrelakayPay after pickup or delivery.",
         ],
         cta: { label: "[COPY À VALIDER] Register my business", href: "https://vendeurs.prelakay.com" },
       },
@@ -100,14 +100,15 @@ export const en: LandingRaw = {
         id: "livreurs",
         title: "[COPY À VALIDER] You deliver",
         steps: [
-          "[COPY À VALIDER] Create your account and send your file: 18 and over, by motorbike, bicycle or car.",
-          "[COPY À VALIDER] Choose your runs, close to home: each one shows what it pays before you accept it.",
-          "[COPY À VALIDER] Hand over the parcel, enter the customer's code: you are paid per run, without advancing anything.",
+          "Create your account and complete the identity check (KYC): 18 and over, by motorbike, bicycle or car.",
+          "Choose your runs, close to home: each one shows what it pays before you accept it.",
+          "Hand over the parcel, enter the customer's code: you are paid per run, without advancing anything.",
         ],
         cta: { label: "[COPY À VALIDER] Become a delivery partner", href: "https://partenaires.prelakay.com" },
       },
     ],
     logosLabel: "Find them on our platform",
+    logosA11y: { newTab: "new tab", shop: "Shop", writeTo: "write to", partner: "Become a partner" },
   },
   contact: {
     title: ["[COPY À VALIDER] Your city", "is waiting for you", "on Prelakay."],
@@ -119,7 +120,7 @@ export const en: LandingRaw = {
   blog: {
     base: "/blog",
     title: "[COPY À VALIDER] The Prelakay journal.",
-    intro: "[COPY À VALIDER] Tips to buy well and sell well, and all the news from Prelakay.",
+    intro: "The Prelakay blog: where we share tips, project updates and advice.",
     empty: "[COPY À VALIDER] The first articles are coming soon.",
     back: "Back to home",
     latest: "Latest articles",

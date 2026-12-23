@@ -3,103 +3,103 @@
   "photos": {
     "hero-main": {
       "fichier": "hero/hero-main.webp",
-      "alt": "[COPY À VALIDER] Un marché en Haïti"
+      "alt": null
     },
     "hero-left": {
       "fichier": "hero/hero-left.webp",
-      "alt": "[COPY À VALIDER] texte alternatif"
+      "alt": null 
     },
     "hero-right": {
       "fichier": "hero/hero-right.webp",
-      "alt": "[COPY À VALIDER] texte alternatif"
+      "alt": null
     },
     "content-sticky": {
       "fichier": "a-propos/content-sticky.webp",
-      "alt": "[COPY À VALIDER] Une boutique, au comptoir"
+      "alt": null
     },
     "service-chercher-a": {
       "fichier": "services/service-chercher-a.webp",
-      "alt": "[COPY À VALIDER] texte alternatif"
+      "alt": null
     },
     "service-chercher-b": {
       "fichier": "services/service-chercher-b.webp",
-      "alt": "[COPY À VALIDER] texte alternatif"
+      "alt": null
     },
     "service-comparer-a": {
       "fichier": "services/service-comparer-a.webp",
-      "alt": "[COPY À VALIDER] texte alternatif"
+      "alt": null
     },
     "service-comparer-b": {
       "fichier": "services/service-comparer-b.webp",
-      "alt": "[COPY À VALIDER] texte alternatif"
+      "alt": null
     },
     "service-commander-a": {
       "fichier": "services/service-commander-a.webp",
-      "alt": "[COPY À VALIDER] texte alternatif"
+      "alt": null
     },
     "service-commander-b": {
       "fichier": "services/service-commander-b.webp",
-      "alt": "[COPY À VALIDER] texte alternatif"
+      "alt": null
     },
     "service-payer-a": {
       "fichier": "services/service-payer-a.webp",
-      "alt": "[COPY À VALIDER] texte alternatif"
+      "alt": null
     },
     "service-payer-b": {
       "fichier": "services/service-payer-b.webp",
-      "alt": "[COPY À VALIDER] texte alternatif"
+      "alt": null
     },
     "service-retirer-a": {
       "fichier": "services/service-retirer-a.webp",
-      "alt": "[COPY À VALIDER] texte alternatif"
+      "alt": null
     },
     "service-retirer-b": {
       "fichier": "services/service-retirer-b.webp",
-      "alt": "[COPY À VALIDER] texte alternatif"
+      "alt": null
     },
     "service-recevoir-a": {
       "fichier": "services/service-recevoir-a.webp",
-      "alt": "[COPY À VALIDER] texte alternatif"
+      "alt": null
     },
     "service-recevoir-b": {
       "fichier": "services/service-recevoir-b.webp",
-      "alt": "[COPY À VALIDER] texte alternatif"
+      "alt": null
     },
     "service-offrir-a": {
       "fichier": "services/service-offrir-a.webp",
-      "alt": "[COPY À VALIDER] texte alternatif"
+      "alt": null
     },
     "service-offrir-b": {
       "fichier": "services/service-offrir-b.webp",
-      "alt": "[COPY À VALIDER] texte alternatif"
+      "alt": null
     },
     "work-1": {
       "fichier": "boutiques/work-1.webp",
-      "alt": "[COPY À VALIDER] Une boutique sur Prelakay"
+      "alt": null
     },
     "work-2": {
       "fichier": "boutiques/work-2.webp",
-      "alt": "[COPY À VALIDER] Une boutique sur Prelakay"
+      "alt": null
     },
     "work-3": {
       "fichier": "boutiques/work-3.webp",
-      "alt": "[COPY À VALIDER] Une boutique sur Prelakay"
+      "alt": null
     },
     "work-4": {
       "fichier": "boutiques/work-4.webp",
-      "alt": "[COPY À VALIDER] Une boutique sur Prelakay"
+      "alt": null
     },
     "work-5": {
       "fichier": "boutiques/work-5.webp",
-      "alt": "[COPY À VALIDER] Une boutique sur Prelakay"
+      "alt": null
     },
     "work-6": {
       "fichier": "boutiques/work-6.webp",
-      "alt": "[COPY À VALIDER] Une boutique sur Prelakay"
+      "alt": null
     },
     "faq-photo": {
       "fichier": "faq/faq-photo.webp",
-      "alt": "[COPY À VALIDER] texte alternatif"
+      "alt": null
     }
   }
 }

@@ -77,7 +77,7 @@ export function WorkScroll({ content }: { content: LandingContent["work"] }) {
             </p>
           </div>
 
-          <LogoReveal label={content.logosLabel} className={styles.logos} />
+          <LogoReveal label={content.logosLabel} a11y={content.logosA11y} className={styles.logos} />
         </div>
 
         <div className={styles.right}>

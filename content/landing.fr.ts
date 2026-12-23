@@ -55,21 +55,21 @@ const raw = {
   // ── Sprints suivants : squelettes de contenu (remplis sprint par sprint) ──
   content: {
     intro:
-      "[COPY À VALIDER] Prelakay met en ligne les boutiques de votre ville. Vous trouvez le produit près de chez vous, vous payez avec PrelakayPay, MonCash ou NatCash, votre argent reste protégé jusqu'à la remise, et vous retirez au comptoir ou vous vous faites livrer.",
+      "Prelakay met en ligne les boutiques de votre ville. Vous trouvez le produit près de chez vous, vous payez avec les moyens de paiement locaux et internationaux, votre argent reste protégé, et vous retirez au comptoir ou vous vous faites livrer.",
     label: { left: "[COPY À VALIDER] ce qu'on fait pour vous", right: "[COPY À VALIDER] à propos" },
     // Faits vérifiés (prelakay-overview : produit, argent et règles) ; rédaction à valider par SAGA.
     blocks: [
       {
-        title: "[COPY À VALIDER] Pas un simple annuaire",
-        body: "[COPY À VALIDER] Chaque produit affiche sa boutique et la distance qui vous en sépare. Vous voyez ce qui est disponible près de chez vous avant de vous déplacer, et chaque boutique est vérifiée avant d'ouvrir sa vitrine.",
+        title: "Pas un simple annuaire",
+        body: "Vous voyez ce qui est disponible près de chez vous avant de vous déplacer, et chaque boutique est vérifiée avant d'ouvrir sa vitrine.",
       },
       {
         title: "[COPY À VALIDER] Commandez, passez, récupérez",
         body: "[COPY À VALIDER] Vous commandez en ligne, puis vous retirez au comptoir avec un code ou un QR. Vous préférez rester chez vous ? Un livreur partenaire vous apporte la commande.",
       },
       {
-        title: "[COPY À VALIDER] Votre argent reste protégé",
-        body: "[COPY À VALIDER] Vous payez avec PrelakayPay, MonCash, NatCash ou par carte. L'argent reste bloqué jusqu'à ce que l'article soit entre vos mains, puis il est versé à la boutique. Depuis l'étranger, vous pouvez aussi payer le panier d'un proche.",
+        title: "Votre argent reste protégé",
+        body: "Vous payez avec le wallet intégré PrelakayPay, les moyens de paiement locaux ou par carte. Depuis l'étranger, vous pouvez aussi payer le panier d'un proche.",
       },
     ],
     cta: { label: "[COPY À VALIDER] Trouver mon produit", href: "https://app.prelakay.com" },
@@ -99,9 +99,9 @@ const raw = {
         id: "acheteurs",
         title: "[COPY À VALIDER] Vous achetez",
         steps: [
-          "[COPY À VALIDER] Cherchez votre produit dans les boutiques de votre ville : chacune affiche sa distance.",
-          "[COPY À VALIDER] Payez avec PrelakayPay, MonCash, NatCash ou par carte. Votre argent reste protégé jusqu'à la remise.",
-          "[COPY À VALIDER] Retirez au comptoir avec votre code, ou faites-vous livrer. Depuis l'étranger, payez le panier d'un proche.",
+          "Cherchez votre produit dans les boutiques de votre ville : vous saurez où le prendre.",
+          "Payez avec PrelakayPay, les moyens de paiement locaux ou par carte. Votre argent reste protégé.",
+          "Retirez au comptoir avec votre code, ou faites-vous livrer. Depuis l'étranger, payez le panier d'un proche.",
         ],
         cta: { label: "[COPY À VALIDER] Commencer mes achats", href: "https://app.prelakay.com" },
       },
@@ -109,9 +109,9 @@ const raw = {
         id: "vendeurs",
         title: "[COPY À VALIDER] Vous vendez",
         steps: [
-          "[COPY À VALIDER] Enregistrez votre commerce avec une pièce au choix : CIN, NIF ou passeport. C'est gratuit.",
-          "[COPY À VALIDER] Mettez vos produits en ligne et choisissez, pour chacun, le retrait, la livraison ou les deux.",
-          "[COPY À VALIDER] Préparez la commande : l'argent arrive sur votre PrelakayPay après le retrait ou la livraison. Aucune commission les 3 premiers mois.",
+          "Enregistrez votre commerce et passez le KYC.",
+          "Mettez vos produits en ligne et suivez vos statistiques.",
+          "Préparez la commande : l'argent arrive sur votre PrelakayPay après le retrait ou la livraison.",
         ],
         cta: { label: "[COPY À VALIDER] Enregistrer mon commerce", href: "https://vendeurs.prelakay.com" },
       },
@@ -119,15 +119,17 @@ const raw = {
         id: "livreurs",
         title: "[COPY À VALIDER] Vous livrez",
         steps: [
-          "[COPY À VALIDER] Créez votre compte et envoyez votre dossier : 18 ans et plus, à moto, à vélo ou en voiture.",
-          "[COPY À VALIDER] Choisissez vos courses, près de chez vous : chacune affiche ce qu'elle rapporte avant que vous l'acceptiez.",
-          "[COPY À VALIDER] Remettez le colis, saisissez le code du client : vous êtes payé à la course, sans rien avancer.",
+          "Créez votre compte et passez le KYC : 18 ans et plus, à moto, à vélo ou en voiture.",
+          "Choisissez vos courses, près de chez vous : chacune affiche ce qu'elle rapporte avant que vous l'acceptiez.",
+          "Remettez le colis, saisissez le code du client : vous êtes payé à la course, sans rien avancer.",
         ],
         cta: { label: "[COPY À VALIDER] Devenir livreur partenaire", href: "https://partenaires.prelakay.com" },
       },
     ],
     /** Titre de la grille des logos (data/images/logo-reveal.json), seulement avec l'accord des boutiques. */
     logosLabel: "Retrouvez-les sur notre plateforme",
+    /** Lus par les lecteurs d'écran sur la grille des logos. */
+    logosA11y: { newTab: "nouvel onglet", shop: "Boutique", writeTo: "écrire à", partner: "" },
   },
   /** #12 Bande « passez à l'action » (réf. Sidejob « want to hear how we can help? »). Titre puis
    *  magasins d'applications (data/app.json) ; Acheter / Vendre / Livrer sont dans le pied de page.
@@ -145,7 +147,7 @@ const raw = {
     /** Adresse de la page du blog (préfixée par la langue). */
     base: "/blog",
     title: "[COPY À VALIDER] Le journal Prelakay.",
-    intro: "[COPY À VALIDER] Des conseils pour bien acheter et bien vendre, et toutes les nouveautés de Prelakay.",
+    intro: "Le blog de Prelakay : là où l'on partage des conseils, l'avancée du projet et des astuces.",
     empty: "[COPY À VALIDER] Les premiers articles arrivent bientôt.",
     back: "Retour à l'accueil",
     latest: "Derniers articles",

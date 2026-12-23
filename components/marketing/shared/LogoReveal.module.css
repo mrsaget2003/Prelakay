@@ -1,5 +1,5 @@
-/* Logos des boutiques : un seul encrage (noir, ou blanc sur section sombre), révélés par un
-   masque qui descend. Les couleurs d'origine ne s'affichent jamais : la page garde sa palette. */
+/* Logos des boutiques, révélés par un masque qui descend. Par défaut en couleurs d'origine ;
+   « silhouette » et « gris » les ramènent à un seul encrage (data/images/logo-reveal.json). */
 .label {
   margin-bottom: 16px;
   font-size: 0.8125rem;
@@ -19,11 +19,15 @@
 }
 
 .item {
+  position: relative;
   min-width: 0;
+  /* L'infobulle se cale sur la largeur de la tuile (unités cqw). */
+  container-type: inline-size;
 }
 
 .mark {
   position: relative;
+  display: block;
   aspect-ratio: 1 / 1;
   border-radius: 12px;
   corner-shape: squircle;
@@ -32,14 +36,30 @@
 }
 
 .img {
-  object-fit: contain;
-  padding: 18%;
-  opacity: 0.72;
   transition: opacity 0.3s var(--ease-soft), scale 0.4s var(--ease-soft);
 }
 
+/* centre : le logo garde sa largeur et sa hauteur, posé au milieu de la tuile avec une marge égale ;
+   un logo large (nom écrit) ou haut tient toujours dans sa tuile, sans déborder sur la voisine. */
+.centre {
+  object-fit: contain;
+  object-position: center;
+  padding: 16%;
+}
+
+/* plein : logo carré avec son propre fond (JPEG) ; il remplit la tuile, coins arrondis par la tuile. */
+.plein {
+  object-fit: cover;
+  object-position: center;
+}
+
 /* Masque noir et blanc. silhouette : toute forme opaque devient noire. gris : noir et blanc contrasté,
-   le fond blanc disparaît dans la tuile (multiply). */
+   le fond blanc disparaît dans la tuile (multiply). Atténués au repos, pleins au survol. */
+.silhouette,
+.gris {
+  opacity: 0.72;
+}
+
 .silhouette {
   filter: brightness(0);
 }
@@ -66,7 +86,7 @@
   display: block;
 }
 
-.link:focus-visible {
+.mark:focus-visible {
   outline: var(--focus-ring-width) solid var(--focus-ring-color);
   outline-offset: var(--focus-ring-offset);
 }
@@ -78,11 +98,7 @@
   }
 }
 
-/* Tuile « + » : même gabarit que les logos, filet pointillé lagon ; infobulle au-dessus. */
-.partnerItem {
-  position: relative;
-}
-
+/* Tuile « + » : même gabarit que les logos, filet pointillé lagon. */
 .partner {
   display: grid;
   place-items: center;
@@ -126,18 +142,23 @@
   text-align: center;
 }
 
+/* Infobulle au-dessus de la tuile : nom de la boutique, ou « Devenir partenaire » sur la tuile « + ». */
 .tip {
   position: absolute;
   bottom: calc(100% + 8px);
   left: 50%;
   z-index: 2;
+  width: max-content;
+  max-width: min(240px, 70vw);
   padding: 6px 10px;
   border-radius: 8px;
   corner-shape: squircle;
   background: var(--color-black);
   color: var(--color-white);
   font-size: 0.8125rem;
-  white-space: nowrap;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
   pointer-events: none;
   opacity: 0;
   translate: -50% 4px;
@@ -154,15 +175,27 @@
   border-top-color: var(--color-black);
 }
 
-.partnerItem:has(.partner:focus-visible) .tip {
+/* Première tuile : l'infobulle part du bord gauche (un nom long ne sort pas de l'écran),
+   la flèche reste au milieu de la tuile. */
+.item:first-child .tip {
+  --tip-x: 0px;
+  left: 0;
+  translate: 0 4px;
+}
+
+.item:first-child .tip::after {
+  left: 50cqw;
+}
+
+.item:has(.mark:focus-visible) .tip {
   opacity: 1;
-  translate: -50% 0;
+  translate: var(--tip-x, -50%) 0;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .partnerItem:hover .tip {
+  .item:hover .tip {
     opacity: 1;
-    translate: -50% 0;
+    translate: var(--tip-x, -50%) 0;
   }
 
   .partner:hover {
@@ -175,13 +208,23 @@
   }
 }
 
+/* Écran tactile : le toucher donne le focus au logo, qui affiche son nom ; la tuile « + » écrit son texte. */
 @media (hover: none) {
   .partnerText {
     display: block;
   }
 
-  .tip {
+  .partnerItem .tip {
     display: none;
+  }
+
+  .item:has(.mark:focus) .tip {
+    opacity: 1;
+    translate: var(--tip-x, -50%) 0;
+  }
+
+  .mark:focus:not(:focus-visible) {
+    outline: none;
   }
 }
 

@@ -4,58 +4,50 @@
   "questions": [
     {
       "id": "application",
-      "q": "[COPY À VALIDER] Faut-il télécharger une application ?",
-      "r": "[COPY À VALIDER] Non : Prelakay s'ouvre dans votre navigateur, sur app.prelakay.com, sur téléphone comme sur ordinateur. Les applications Google Play et App Store arrivent bientôt."
+      "q": "Faut-il télécharger une application ?",
+      "r": "Non : Prelakay s'ouvre dans votre navigateur, sur app.prelakay.com, sur téléphone comme sur ordinateur. Les applications Google Play et App Store arrivent bientôt."
     },
-    {
-      "id": "retrait",
-      "q": "Comment récupérer ma commande ?",
-      "r": "[COPY À VALIDER] Quand le store a préparé votre commande, vous recevez un code de retrait et un QR code. Présentez-les au comptoir : le store scanne, et la commande passe à « Retirée »."
-    },
-    {
-      "id": "argent-protege",
-      "q": "Comment mon argent est-il protégé ?",
-      "r": "Prelakay garde votre paiement jusqu'au retrait en magasin ou à la livraison, quel que soit le moyen de paiement. Si le store annule, si la commande n'est pas prête ou si l'article pose problème, vous êtes remboursé sur PrelakayPay."
-    },
-    {
-      "id": "paiement",
-      "q": "[COPY À VALIDER] Comment payer ?",
-      "r": "[COPY À VALIDER] Avec PrelakayPay, rechargé par MonCash, NatCash ou Sogebank en Haïti, ou par Wise, carte ou Meru depuis l'étranger. MonCash, NatCash, Visa et Mastercard sont aussi proposés au paiement : votre argent est protégé de la même façon."
-    },
-    {
-      "id": "livraison",
-      "q": "[COPY À VALIDER] Puis-je me faire livrer ?",
-      "r": "[COPY À VALIDER] Oui, quand le store propose la livraison pour ce produit. Son prix dépend de votre commune et s'affiche avant le paiement. Sinon, vous retirez au comptoir."
-    },
+
     {
       "id": "proche",
       "q": "Comment payer le panier d'un proche ?",
       "r": "Votre proche vous partage son panier par lien ou WhatsApp. Ouvrez le lien : son panier s'affiche, prêt à payer. Il retire ensuite avec son code."
     },
+
     {
-      "id": "non-retrait",
-      "q": "[COPY À VALIDER] Et si je ne viens pas chercher ma commande ?",
-      "r": "[COPY À VALIDER] Le store la garde 3 jours, avec un rappel à J+1 et à J+2. Au 7e jour sans retrait, elle est annulée : des frais de 5 % (au plus 250 HTG) sont retenus et le reste vous revient sur PrelakayPay. Votre premier non-retrait est gratuit."
+      "id": "argent-protege",
+      "q": "Comment mon argent est-il protégé ?",
+      "r": "Prelakay garde votre paiement jusqu'au retrait en magasin ou à la livraison, quel que soit le moyen de paiement. Si le store annule, si la commande n'est pas prête ou si l'article pose problème, vous êtes remboursé."
     },
+
     {
-      "id": "ou",
-      "q": "[COPY À VALIDER] Prelakay est disponible où ?",
-      "r": "[COPY À VALIDER] Prelakay ouvre d'abord dans le Sud d'Haïti, avec les boutiques de la région. Le reste du pays suivra, une ville à la fois."
+      "id": "paiement",
+      "q": "Comment payer ?",
+      "r": "Avec PrelakayPay, rechargé par les moyens de paiements en Haïti, par carte ou Meru depuis l'étranger. MonCash, NatCash, Visa et Mastercard sont aussi proposés au paiement : votre argent est protégé de la même façon."
     },
+
+    {
+      "id": "retrait",
+      "q": "Comment récupérer ma commande ?",
+      "r": "Quand le store a préparé votre commande, vous recevez un code de retrait et un QR code. Présentez-les au comptoir : le store scanne, et la commande passe à « Retirée »."
+    },
+
+    {
+      "id": "livraison",
+      "q": "Puis-je me faire livrer ?",
+      "r": "Oui, quand le store propose la livraison pour ce produit, ou si la zone est couverte par Prelakay. Le prix dépend de votre commune et s'affiche avant le paiement. Sinon, vous retirez au comptoir."
+    },
+
     {
       "id": "vendre",
       "q": "Qui peut vendre sur Prelakay ?",
-      "r": "[COPY À VALIDER] Tout commerce, physique ou en ligne, dont le responsable a 18 ans ou plus. Le dossier s'envoie depuis vendeurs.prelakay.com : nom, prénom, date de naissance et une pièce au choix — CIN, NIF ou passeport — en photo recto et verso."
+      "r": "Tout commerce, physique ou en ligne, dont le responsable a 18 ans ou plus. Le dossier s'envoie depuis vendeurs.prelakay.com."
     },
-    {
-      "id": "commission",
-      "q": "[COPY À VALIDER] Combien ça coûte pour une boutique ?",
-      "r": "[COPY À VALIDER] Ouvrir sa boutique est gratuit. Prelakay prend une commission sur chaque vente, entre 2,5 et 5 % selon la catégorie du produit, et aucune pendant les 3 premiers mois."
-    },
+
     {
       "id": "livrer",
-      "q": "[COPY À VALIDER] Qui peut devenir livreur partenaire ?",
-      "r": "[COPY À VALIDER] Les livreurs indépendants de 18 ans et plus, à moto, à vélo ou en voiture, avec un téléphone Android, et les sociétés de livraison de quartier. Vous créez votre compte et envoyez votre dossier sur partenaires.prelakay.com, puis vous êtes payé à la course."
+      "q": "Qui peut devenir livreur partenaire ?",
+      "r": "Les livreurs indépendants de 18 ans et plus, à moto, à vélo ou en voiture, avec un téléphone Android, et les sociétés de livraison de quartier. Vous créez votre compte et envoyez votre dossier sur partenaires.prelakay.com."
     }
   ]
 }

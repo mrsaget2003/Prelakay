@@ -16,7 +16,7 @@ export type MediaEntry = {
   src?: string;
 };
 
-type PhotoData = { fichier: string | null; alt: string };
+type PhotoData = { fichier: string | null; alt: string | null };
 const DATA = photos.photos as Record<string, PhotoData>;
 
 /** Dossier public des photos : le chemin du JSON est relatif à ce dossier. */
@@ -36,7 +36,8 @@ const entry = (slot: string, ratio: Ratio): MediaEntry => {
   return {
     slot,
     ratio,
-    alt: d?.alt ?? "[COPY À VALIDER] texte alternatif",
+    // alt null (ou absent) : photo décorative, alt vide (rien n'est lu par les lecteurs d'écran).
+    alt: typeof d?.alt === "string" ? d.alt : "",
     src: d?.fichier && hasAsset(d.fichier) ? assetUrl(d.fichier) : undefined,
   };
 };

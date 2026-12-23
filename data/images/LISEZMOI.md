@@ -69,28 +69,40 @@ Les fichiers vont dans `public/images/assets/logo-reveal/`. Chaque logo est une 
 `logos`, affichée dans cet ordre :
 
 ```json
-{ "fichier": "zephyr.png", "nom": "Zephyr", "lien": "https://app.prelakay.com/…", "traitement": "silhouette" }
+{ "fichier": "zephyr.png", "nom": "Zephyr - Produits bio et naturels", "lien": null, "traitement": null }
 ```
 
-Seul le logo s'affiche, sans texte.
+Le logo s'affiche dans sa tuile ; son nom apparaît dans une infobulle au survol (ou au toucher sur
+téléphone).
 
 - `fichier` : le nom exact du fichier, extension comprise.
-- `nom` : le nom de la boutique. Il ne s'affiche pas : il est lu par les lecteurs d'écran et par Google.
+- `nom` : le nom de la boutique, affiché dans l'infobulle et lu par les lecteurs d'écran et par Google.
 - `lien` (facultatif) : l'adresse ouverte **dans un nouvel onglet** quand on clique sur le logo (page de
   la boutique, son Instagram…). Elle doit commencer par `https://`. `null` (ou pas de `lien`) = logo
   non cliquable.
-- `traitement` : le masque noir et blanc posé sur le logo, pour que tous les logos aient la même encre
-  et que la page garde ses couleurs :
-  - `"silhouette"` (conseillé) : pour un **PNG ou SVG à fond transparent**. Toute la forme devient noire
-    (blanche si la section est sombre). C'est le cas d'Envoûta et de Zephyr.
-  - `"gris"` : pour un logo **à fond plein** (JPG, PNG avec fond blanc). Il passe en noir et blanc et
-    son fond blanc se fond dans la tuile.
+- `traitement` : comment le logo est encré.
+  - `null`, absent ou `"couleur"` (par défaut) : le logo **dans ses couleurs d'origine**.
+  - `"silhouette"` : pour un **PNG ou SVG à fond transparent**. Toute la forme devient noire (blanche si
+    la section est sombre), pour une grille d'une seule encre.
+  - `"gris"` : le logo passe en noir et blanc ; un fond blanc se fond dans la tuile.
+- `cadrage` (facultatif) : comment le logo occupe sa tuile.
+  - `"centre"` : le logo est posé au milieu avec une marge, **sa largeur et sa hauteur sont gardées** :
+    un logo large (nom écrit à côté du symbole) ou haut tient toujours dans sa tuile, centré, sans
+    déborder sur ses voisins. C'est le cadrage par défaut d'un **PNG, WebP ou SVG** (fond transparent).
+  - `"plein"` : l'image remplit toute la tuile, avec son propre fond (logo carré sur fond de couleur).
+    C'est le cadrage par défaut d'un **JPG** (qui n'a pas de transparence). À utiliser avec `"couleur"`
+    ou `"gris"` : une silhouette en plein donne un carré noir.
+
+Chaque boutique peut avoir plusieurs versions dans le dossier (ex. `zephyr.png` symbole transparent,
+`zephyr.jpg` carré avec fond, `zephyr-full-logo.png` symbole + nom) : seule celle écrite dans
+`fichier` s'affiche.
 
 **Ajouter un logo** : déposez le fichier dans `logo-reveal/`, ajoutez une ligne (avec une virgule entre
 deux lignes). **Retirer** : supprimez sa ligne. **Remplacer** : écrasez le fichier, ou changez `fichier`.
 
-- Format conseillé : PNG transparent ou SVG, carré ou presque, au moins 600 px de côté (les deux actuels
-  font plus de 2 400 px : c'est bien, la page les réduit).
+- Format conseillé : PNG transparent ou SVG (ou JPG carré avec son fond), environ 800 px de côté : la
+  tuile fait au plus 120 px, 800 px reste net sur tous les écrans. Les fichiers actuels ont été
+  réduits à 800 px (23 déc. 2026, originaux dans `_archive/logo-reveal-originaux-2026-12-23/`).
 - Noms de fichiers sans accent ni espace pour les prochains (`envoûta.png` fonctionne, mais
   `envouta.png` est plus sûr).
 - **Seulement avec l'accord de la boutique.** Une liste vide n'affiche rien.
@@ -171,4 +183,4 @@ Un article = une ligne dans `data/blog/blog.json` + son texte dans `data/blog/md
 nombre de logos. Il est aussi lancé après chaque `npm run build`.
 
 Un JSON mal fermé (virgule en trop, guillemet oublié) empêche la page de se charger : le message
-d'erreur indique la ligne. Gardez les clés (`photos`, `fichier`, `alt`, `logos`, `nom`, `lien`, `traitement`) telles quelles.
+d'erreur indique la ligne. Gardez les clés (`photos`, `fichier`, `alt`, `logos`, `nom`, `lien`, `traitement`, `cadrage`) telles quelles.

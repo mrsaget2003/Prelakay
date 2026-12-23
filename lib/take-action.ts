@@ -13,7 +13,9 @@ const veil = Math.max(-0.8, Math.min(0.8, Number(data.voile) || 0));
 export const TAKE_ACTION = {
   // Le chemin est écrit d'avance : la photo ne s'affiche qu'une fois le fichier déposé.
   image: typeof data.image === "string" && data.image.trim() && hasAsset(data.image.trim()) ? assetUrl(data.image.trim()) : undefined,
-  alt: typeof data.alt === "string" ? data.alt.trim() : "",
+  // Photo de fond sous le titre : tant que sa description porte un marqueur, elle est traitée comme décorative
+  // (alt vide) plutôt que de faire lire « [COPY À VALIDER] texte alternatif ».
+  alt: typeof data.alt === "string" && !data.alt.includes("[") ? data.alt.trim() : "",
   textColor: color(data.couleurTexte, "#fffaf7"),
   /** Voile : couleur et opacité ; négatif = voile blanc cassé qui éclaircit. */
   veilColor: veil < 0 ? "#fffaf7" : color(data.couleurVoile, "#0b0c10"),
