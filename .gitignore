@@ -48,7 +48,7 @@ Thumbs.db
 
 # local-only Claude Code settings (machine-specific permissions)
 .claude/settings.local.json
-
+prompt.txt
 # heavy source assets not served by the site (kept locally, not in git)
 # generic stock mockup templates — not referenced anywhere in app/ or README.md
 _README/images-from-mockup/
