@@ -2,16 +2,18 @@
   "_lisezmoi": "Logos des boutiques, affichés dans la section « Comment ça marche » (#boutiques) sous la phrase « Fait en Haïti, pour votre ville ». Les fichiers vivent dans public/images/assets/logo-reveal/. Un logo = une ligne de « logos » : fichier (nom exact du fichier, extension comprise), nom (nom de la boutique : affiché dans l'infobulle au survol, lu par les lecteurs d'écran et Google), lien (facultatif : adresse ouverte dans un nouvel onglet quand on clique sur le logo, ex. https://app.prelakay.com/… ; null ou absent = logo non cliquable), traitement (null ou « couleur » = couleurs d'origine, par défaut ; « silhouette » = forme noire, pour un PNG ou SVG à fond transparent ; « gris » = noir et blanc), cadrage (facultatif : « centre » = logo posé au milieu, largeur et hauteur gardées, par défaut pour un PNG, WebP ou SVG ; « plein » = l'image remplit la tuile avec son fond, par défaut pour un JPG). L'ordre de la liste est l'ordre d'affichage. N'ajoutez un logo qu'avec l'accord de la boutique. Mode d'emploi complet : data/images/LISEZMOI.md. « partenaire » règle la tuile « + » qui suit les logos : infobulle (le texte au survol, écrit dans la tuile sur téléphone), email (l'adresse qui reçoit les demandes), sujet et message (pré-remplis dans l'e-mail qui s'ouvre au clic ; dans « message », \\n = retour à la ligne). email vide = pas de tuile « + ».",
   "logos": [
     {
-      "fichier": "envoûta.jpg",
+      "fichier": "envoûta.png",
       "nom": "Envoûta Accessoires",
       "lien": null,
-      "traitement": null
+      "traitement": "silhouette",
+      "cadrage": "centre"
     },
     {
       "fichier": "zephyr.png",
-      "nom": "Zephyr - Produits bio et naturels",
+      "nom": "Zephyr - Produits bio",
       "lien": null,
-      "traitement": null
+      "traitement": "silhouette",
+      "cadrage": "centre"
     }
   ],
   "partenaire": {

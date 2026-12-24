@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SOCIALS } from "@/lib/app-links";
 import { landing } from "@/content/landing.fr";
-import { HTML_LANG, LOCALES, OG_LOCALE, localePath, type Locale } from "@/lib/i18n";
+import { DEFAULT_LOCALE, HTML_LANG, LOCALES, OG_LOCALE, localePath, type Locale } from "@/lib/i18n";
 
 /**
  * SEO de la landing (docs/PLAN.md §3) : une seule adresse canonique, une image de partage par défaut,
@@ -30,6 +30,13 @@ const X_HANDLE = "@prelakay_ht";
 
 export const absoluteUrl = (path: string) => new URL(path, SITE_URL).toString();
 
+/**
+ * Adresse publique d'une page : comme localePath, sauf l'accueil français, servi à la racine (/) et non
+ * à /fr. Google ne lit le nom du site (« Prelakay » au lieu de « prelakay.com ») que sur la page
+ * d'accueil à la racine du domaine ; /fr reste ouvert, avec / pour adresse canonique.
+ */
+export const pageUrl = (lang: Locale, path: string) => (path === "/" && lang === DEFAULT_LOCALE ? "/" : localePath(lang, path));
+
 type PageMeta = {
   /** Titre de la page ; le gabarit ajoute « | Prelakay ». `absoluteTitle` pour l'accueil. */
   title?: string;
@@ -50,12 +57,12 @@ type PageMeta = {
 export function pageMetadata(p: PageMeta): Metadata {
   const shareTitle = p.absoluteTitle ?? (p.title ? `${p.title} | ${SITE_NAME}` : SITE_NAME);
   const image = p.image ? { ...p.image, alt: p.image.alt || OG_DEFAULT.alt } : OG_DEFAULT;
-  const url = localePath(p.lang, p.path);
-  const canonical = p.frenchOnly ? localePath("fr", p.path) : url;
+  const url = pageUrl(p.lang, p.path);
+  const canonical = p.frenchOnly ? pageUrl("fr", p.path) : url;
   // hreflang : chaque langue pointe vers sa version ; x-default = le français (langue par défaut).
   const languages = p.frenchOnly
     ? undefined
-    : { ...Object.fromEntries(LOCALES.map((l) => [HTML_LANG[l], localePath(l, p.path)])), "x-default": localePath("fr", p.path) };
+    : { ...Object.fromEntries(LOCALES.map((l) => [HTML_LANG[l], pageUrl(l, p.path)])), "x-default": pageUrl("fr", p.path) };
   return {
     ...(p.absoluteTitle ? { title: { absolute: p.absoluteTitle } } : p.title ? { title: p.title } : {}),
     description: p.description,
@@ -113,8 +120,8 @@ export function siteJsonLd() {
         "@id": `${SITE_URL}/#website`,
         // Nom affiché par Google au-dessus de l'adresse dans les résultats (« nom du site »).
         name: SITE_NAME,
-        alternateName: ["prelakay", "prelakay.com"],
-        url: SITE_URL,
+        alternateName: ["prelakay"],
+        url: `${SITE_URL}/`,
         inLanguage: ["fr", "ht", "en"],
         publisher: { "@id": orgId },
       },

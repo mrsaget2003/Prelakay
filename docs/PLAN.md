@@ -37,6 +37,29 @@ Un seul design system (tokens de `design-prelakay.md` v1.1), un hero avec entré
 
 Pied de page commun à toutes les pages : liens légaux, réseaux (`data/social.json`), lien Documentation, lien Marque, copyright.
 
+### 2 bis. Pages pour les liens de Google — **validé par SAGA et construit le 24 déc. 2026**
+
+SAGA veut, sous le résultat Google de `www.prelakay.com` (comme Supabase) : Accueil, Acheter, Vendre,
+Livrer, Blog, Support, Légal. Google choisit seul ces liens (« sitelinks ») parmi les pages **du même
+site** : `app.`, `vendeurs.` et `partenaires.prelakay.com` n'y entrent presque jamais. Il faut donc une
+page sur `www` pour chacun, avec son propre titre, reliée depuis la barre et le pied de page.
+
+| Route (× fr, en, kr) | Titre Google | Contenu (rien d'inventé) | Bouton |
+| --- | --- | --- | --- |
+| `/acheter` | Acheter \| Prelakay | Les 3 étapes acheteur de « Comment ça marche », FAQ application, proche, argent protégé, paiement, retrait, livraison | `app.prelakay.com` |
+| `/vendre` | Vendre \| Prelakay | Les 3 étapes vendeur, FAQ « Qui peut vendre », article « Devenir store partenaire » | `vendeurs.prelakay.com` |
+| `/livrer` | Livrer \| Prelakay | Les 3 étapes livreur, FAQ « Qui peut devenir livreur » | `partenaires.prelakay.com` |
+| `/support` | Support \| Prelakay | Toute la FAQ, `contactez-nous@prelakay.com`, Support WhatsApp | e-mail / WhatsApp |
+| `/legal` | Légal \| Prelakay | Liste des documents de `data/legal/` (les textes restent sur `/legal/<slug>`) | — |
+
+Gabarit commun : celui des pages légales (titre et sommaire à gauche, texte à droite), sans nouvelle
+dépendance (lib/pages.ts, components/docs/InfoPage.tsx). **Décision de SAGA : pages cachées**, ni dans la
+barre ni dans le pied de page (qui garde /acheter, /vendre, /livrer vers les espaces de Prelakay) ; Google
+les trouve par le plan du site. Une page qui montrerait un texte à Google et redirigerait les visiteurs
+serait du « cloaking », sanctionné par Google : écarté. Les relier depuis le pied de page augmenterait
+leurs chances. Google met plusieurs semaines à afficher les
+liens, et ne promet rien : ces pages lui donnent seulement les bons candidats.
+
 ## 3. SEO, robots et analytics
 
 - **Ouvert aux robots partout** (à l'inverse du PWA et de l'admin) : `robots.txt` avec `allow: "/"`, aucune page `noindex`. S'inspirer de `lib/config/robots.ts` du PWA pour la structure, pas pour le contenu (ici tout est indexable).

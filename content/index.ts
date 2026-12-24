@@ -7,7 +7,7 @@ import { cleanContent } from "./markers";
 import { fr, type LandingRaw } from "./landing.fr";
 import { en } from "./landing.en";
 import { kr } from "./landing.kr";
-import { localePath, type Locale } from "@/lib/i18n";
+import { DEFAULT_LOCALE, localePath, type Locale } from "@/lib/i18n";
 import { SHORT_LINKS } from "@/lib/redirects";
 
 const RAW: Record<Locale, LandingRaw> = { fr, en, kr };
@@ -18,6 +18,8 @@ const PATH_KEYS = new Set(["href", "home", "base", "legalBase"]);
 function localize<T>(value: T, lang: Locale, key = ""): T {
   if (typeof value === "string") {
     if (!PATH_KEYS.has(key) || !value.startsWith("/") || value in SHORT_LINKS) return value;
+    // Accueil français servi à la racine (lib/seo.ts › pageUrl) : le lien garde son adresse canonique.
+    if (value === "/" && lang === DEFAULT_LOCALE) return value;
     return localePath(lang, value) as T;
   }
   if (Array.isArray(value)) return value.map((v) => localize(v, lang)) as T;

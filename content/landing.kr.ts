@@ -9,7 +9,7 @@ import type { LandingRaw } from "./landing.fr";
 
 export const kr: LandingRaw = {
   meta: {
-    title: "Prelakay | Ou toujou ap chèche pwodui ou?",
+    title: "Prelakay | Mache ou sou entènèt",
     description:
       "Prelakay mete boutik vil ou yo sou entènèt: ou kòmande, lajan ou rete pwoteje, epi ou al pran li nan kontwa a oswa yo livre l ba ou.",
   },
@@ -211,6 +211,14 @@ export const kr: LandingRaw = {
       title: "[COPY À VALIDER] Blog: byen achte, byen vann",
       description: "[COPY À VALIDER] Konsèy pou achte san tèt chaje, vann plis epi swiv tout nouvèl boutik Prelakay yo.",
     },
+  },
+  pages: {
+    labels: { how: "Kijan sa mache", faq: "Kesyon yo poze souvan", contact: "Ekri nou", email: "Pa imèl", docs: "Dokiman", read: "Li tou" },
+    acheter: { title: "Achte", description: "[COPY À VALIDER] Jwenn pwodui ou nan boutik vil ou yo, peye ak mwayen peman lokal oswa ak kat, epi al pran l nan kontwa a oswa fè yo livre l ba ou." },
+    vendre: { title: "Vann", description: "[COPY À VALIDER] Mete biznis ou sou Prelakay: anrejistre w, pibliye pwodui ou yo epi resevwa lajan an sou PrelakayPay ou apre retrè a oswa livrezon an." },
+    livrer: { title: "Livre", description: "[COPY À VALIDER] Vin livrè patnè Prelakay: 18 an oswa plis, sou moto, sou bisiklèt oswa nan machin, yo peye w pou chak kous." },
+    support: { title: "Sipò", description: "[COPY À VALIDER] Repons pou kesyon sou Prelakay, ak kijan pou ekri nou pa imèl oswa sou WhatsApp." },
+    legal: { title: "Legal", description: "[COPY À VALIDER] Dokiman legal Prelakay yo: kondisyon itilizasyon, kondisyon vandè yo, retou, konfidansyalite, mwayen peman ak mansyon legal." },
   },
   doc: { toc: "Rezime", anchor: "Kopye lyen seksyon sa a", copied: "Lyen an kopye", minutes: "min lekti" },
   legal: {

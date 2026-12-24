@@ -5,19 +5,20 @@ import { SHORT_LINKS } from "./lib/redirects";
 import { DEFAULT_LOCALE, LANG_COOKIE, LOCALES } from "./lib/i18n";
 
 /**
- * Langues (lib/i18n.ts) : toute adresse sans langue (/, /blog, /legal/…) part vers la même page dans la
- * langue choisie au pied de page (cookie PK_LANG), sinon en français : / → /fr, /blog → /fr/blog.
+ * Langues (lib/i18n.ts) : toute adresse sans langue (/blog, /legal/…) part vers la même page dans la
+ * langue choisie au pied de page (cookie PK_LANG), sinon en français : /blog → /fr/blog.
+ * L'accueil fait exception : / affiche l'accueil français sans redirection (réécriture plus bas), pour
+ * que Google y voie la page d'accueil du site et en lise le nom « Prelakay » ; cookie en ou kr → /en, /kr.
  * Exclus : les adresses qui commencent déjà par une langue, /api, /_next et tout fichier (un point dans
  * l'adresse : /robots.txt, /images/…, /favicon.ico). Redirections temporaires (307) : la destination
  * dépend du visiteur.
  */
-const NO_LOCALE = `(?!(?:${LOCALES.join("|")}|api|_next)(?:/|$))[^.]*`;
+const NO_LOCALE = `(?!(?:${LOCALES.join("|")}|api|_next)(?:/|$))[^.]+`;
 const OTHERS = LOCALES.filter((l) => l !== DEFAULT_LOCALE);
 const cookie = (value: string) => [{ type: "cookie" as const, key: LANG_COOKIE, value }];
 
 const localeRedirects = [
   ...OTHERS.map((l) => ({ source: "/", has: cookie(l), destination: `/${l}`, permanent: false })),
-  { source: "/", destination: `/${DEFAULT_LOCALE}`, permanent: false },
   ...OTHERS.map((l) => ({ source: `/:path(${NO_LOCALE})`, has: cookie(l), destination: `/${l}/:path`, permanent: false })),
   { source: `/:path(${NO_LOCALE})`, destination: `/${DEFAULT_LOCALE}/:path`, permanent: false },
 ];
@@ -67,6 +68,10 @@ const nextConfig: NextConfig = {
   // /acheter, /vendre, /livrer → les espaces de Prelakay (lib/redirects.ts), puis les langues.
   async redirects() {
     return [...Object.entries(SHORT_LINKS).map(([source, destination]) => ({ source, destination, permanent: false })), ...localeRedirects];
+  },
+  // / affiche l'accueil français (son adresse canonique est /, voir lib/seo.ts › pageUrl).
+  async rewrites() {
+    return [{ source: "/", destination: `/${DEFAULT_LOCALE}` }];
   },
 };
 
