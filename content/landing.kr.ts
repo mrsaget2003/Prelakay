@@ -182,7 +182,10 @@ export const kr: LandingRaw = {
     soon: "talè",
     legalTitle: "Legal",
     legalBase: "/legal/",
+    /** Pages /legal et /support (docs/PLAN.md §2 bis), en tête de leur colonne. */
+    legalAll: { label: "[COPY À VALIDER] Tout dokiman yo", href: "/legal" },
     helpTitle: "Sant èd",
+    helpPage: { label: "[COPY À VALIDER] Tout repons yo", href: "/support" },
     email: "contactez-nous@prelakay.com",
     support: { label: "Sipò WhatsApp", url: "https://wa.me/50931341428", image: "/images/social/ws.png" },
     followTitle: "Swiv nou",

@@ -53,11 +53,11 @@ page sur `www` pour chacun, avec son propre titre, reliée depuis la barre et le
 | `/legal` | Légal \| Prelakay | Liste des documents de `data/legal/` (les textes restent sur `/legal/<slug>`) | — |
 
 Gabarit commun : celui des pages légales (titre et sommaire à gauche, texte à droite), sans nouvelle
-dépendance (lib/pages.ts, components/docs/InfoPage.tsx). **Décision de SAGA : pages cachées**, ni dans la
-barre ni dans le pied de page (qui garde /acheter, /vendre, /livrer vers les espaces de Prelakay) ; Google
-les trouve par le plan du site. Une page qui montrerait un texte à Google et redirigerait les visiteurs
-serait du « cloaking », sanctionné par Google : écarté. Les relier depuis le pied de page augmenterait
-leurs chances. Google met plusieurs semaines à afficher les
+dépendance (lib/pages.ts, components/docs/InfoPage.tsx). Hors de la barre ; **reliées par le pied de page** (SAGA, 24 déc. 2026, après un premier essai en pages
+cachées) : Acheter, Vendre et Livrer y mènent aux pages, « Tous les documents » à /legal, « Toutes les
+réponses » à /support. À la racine, /acheter, /vendre, /livrer restent des adresses courtes vers les
+espaces de Prelakay, à partager. Une page qui montrerait un texte à Google et redirigerait les visiteurs
+serait du « cloaking », sanctionné par Google : écarté. Google met plusieurs semaines à afficher les
 liens, et ne promet rien : ces pages lui donnent seulement les bons candidats.
 
 ## 3. SEO, robots et analytics

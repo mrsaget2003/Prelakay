@@ -181,7 +181,10 @@ export const en: LandingRaw = {
     soon: "soon",
     legalTitle: "Legal",
     legalBase: "/legal/",
+    /** Pages /legal et /support (docs/PLAN.md §2 bis), en tête de leur colonne. */
+    legalAll: { label: "[COPY À VALIDER] All documents", href: "/legal" },
     helpTitle: "Help center",
+    helpPage: { label: "[COPY À VALIDER] All answers", href: "/support" },
     email: "contactez-nous@prelakay.com",
     support: { label: "WhatsApp support", url: "https://wa.me/50931341428", image: "/images/social/ws.png" },
     followTitle: "Follow",

@@ -11,13 +11,12 @@ import { LEGAL_DOCS } from "@/lib/legal";
 import type { LandingContent } from "@/content/landing.fr";
 import { Newsletter } from "./Newsletter";
 import { Icon } from "@/components/ui/Icon";
-import { SHORT_LINKS } from "@/lib/redirects";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import type { Locale } from "@/lib/i18n";
 import styles from "./Footer.module.css";
 
-/** Lien hors de l'appli Next : autre site, ou adresse courte redirigée (/acheter…), en <a> simple. */
-const isExternal = (href: string) => /^https?:\/\//.test(href) || href in SHORT_LINKS;
+/** Lien hors de l'appli Next (autre site), en <a> simple. */
+const isExternal = (href: string) => /^https?:\/\//.test(href);
 const noop = () => () => {};
 const currentYear = () => new Date().getFullYear();
 
@@ -106,6 +105,11 @@ export function Footer({ content, lang }: { content: LandingContent["footer"]; l
               {content.legalTitle}
             </p>
             <ul className={`${styles.links} hl-group`}>
+              <li>
+                <Link href={content.legalAll.href} className={`${styles.link} hl`}>
+                  {content.legalAll.label}
+                </Link>
+              </li>
               {LEGAL_DOCS.map((d) => (
                 <li key={d.slug}>
                   <Link href={`${content.legalBase}${d.slug}`} className={`${styles.link} hl`}>
@@ -123,6 +127,11 @@ export function Footer({ content, lang }: { content: LandingContent["footer"]; l
               {content.helpTitle}
             </p>
             <ul className={`${styles.links} hl-group`}>
+              <li>
+                <Link href={content.helpPage.href} className={`${styles.link} hl`}>
+                  {content.helpPage.label}
+                </Link>
+              </li>
               <li>
                 <a href={`mailto:${content.email}`} className={`${styles.link} ${styles.iconLink} hl`}>
                   <span className={styles.mailTile} aria-hidden="true">

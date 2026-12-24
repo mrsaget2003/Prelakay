@@ -1,0 +1,412 @@
+PRELAKAY - E-MAILS DE FACTURES, REÇUS ET RENOUVELLEMENTS
+Document de travail
+Les éléments entre [CROCHETS] sont à décider ou à remplir.
+Les éléments entre {{accolades}} sont remplis par la plateforme.
+
+
+============================================================
+1. OBJECTIF
+============================================================
+
+Après chaque paiement confirmé, la plateforme envoie seule un e-mail
+professionnel qui répond à quatre questions :
+
+- Combien ai-je payé ?
+- Pour quoi ?
+- Quand, et avec quel moyen de paiement ?
+- Qui contacter en cas de problème ?
+
+Le document complet est joint en PDF et reste disponible dans le compte
+du client.
+
+Dons et abonnements : deux choses séparées
+
+                 Don                         Abonnement
+---------------  --------------------------  --------------------------
+Pourquoi         Soutenir le projet          Débloquer des fonctions
+Qui              N'importe qui               Vendeurs
+Montant          Libre                       Prix fixe du plan
+Fréquence        Quand la personne le veut   Renouvelé à chaque période
+Ce qu'on reçoit  Lettre de merci et reçu     Outils du dashboard,
+                                             marketing, statistiques,
+                                             statut VIP et soutien
+                                             prioritaire
+Document         Reçu de don                 Facture payée
+
+- Un don ne débloque aucune fonctionnalité et ne donne pas le statut VIP.
+- L'argent des dons sert librement au projet.
+- Il n'y a pas de don mensuel.
+
+
+============================================================
+2. QUEL E-MAIL, À QUEL MOMENT
+============================================================
+
+E-mail                      Déclencheur                    Document joint
+--------------------------  -----------------------------  ----------------
+A. Don reçu                 Don confirmé                   Reçu de don
+B. Commande payée           Paiement confirmé              Reçu de commande
+C. Abonnement activé        Premier paiement confirmé      Facture payée
+D. Renouvellement à venir   [7] jours avant l'échéance     Aucun
+E. Renouvellement réussi    Paiement confirmé              Facture payée
+F. Renouvellement impayé    Échéance passée sans paiement  Aucun
+G. Remboursement            Remboursement effectué         Avoir / reçu
+H. Abonnement annulé        Annulation enregistrée         Aucun
+
+Facture ou reçu ?
+- Facture : le détail de ce qui est vendu et du montant dû.
+- Reçu : la preuve que l'argent a été reçu.
+- Pour un don, utiliser "Reçu de don" : rien n'est vendu.
+- Pour un abonnement déjà payé, une facture marquée "PAYÉE" suffit.
+
+
+============================================================
+3. CONTENU DU PDF
+============================================================
+
+En-tête
+- Logo Prelakay
+- Type de document : Facture / Reçu de commande / Reçu de don
+- Numéro : {{numero_document}}
+- Date d'émission : {{date_emission}}
+- Date de paiement : {{date_paiement}}
+- Statut : PAYÉ
+
+Émetteur
+- [NOM LÉGAL DE L'ENTREPRISE]
+- [ADRESSE]
+- [NIF / NUMÉRO D'ENREGISTREMENT]
+- [E-MAIL DE FACTURATION]
+
+Client
+- {{nom_client}}
+- {{email_client}}
+- {{adresse_client}} (si elle est connue)
+
+Détail
+- Description
+- Période couverte (abonnements)
+- Quantité, prix unitaire, montant
+
+Totaux
+- Sous-total
+- Réduction ou coupon
+- Livraison (commandes)
+- Taxe [À CONFIRMER AVEC UN COMPTABLE]
+- Total payé, avec la devise (HTG ou USD)
+- Taux de change utilisé, si le paiement a été converti
+
+Paiement
+- Moyen : PrelakayPay, MonCash, NatCash, Visa ou Mastercard
+- Carte : les 4 derniers chiffres seulement
+- Référence : {{reference_transaction}}
+
+Pied de page
+- Lien vers le compte, contact du support, conditions
+
+Cas des commandes : le reçu nomme aussi la boutique qui vend l'article
+({{nom_boutique}}). Prelakay encaisse, la boutique vend.
+[À CONFIRMER : qui émet la facture officielle, la boutique ou Prelakay]
+
+
+============================================================
+4. NUMÉROTATION
+============================================================
+
+Facture d'abonnement    PK-FAC-2026-000001
+Reçu de commande        PK-CMD-2026-000001
+Reçu de don             PK-DON-2026-000001
+Avoir                   PK-AVO-2026-000001
+
+- Un numéro n'est jamais réutilisé.
+- Un document émis n'est jamais modifié. Une erreur se corrige avec un
+  avoir, puis un nouveau document.
+
+
+============================================================
+5. TEXTES DES E-MAILS
+============================================================
+
+Expéditeur : Prelakay <[factures@prelakay.com]>
+Répondre à : [contactez-nous@prelakay.com]
+
+
+--- A. DON REÇU : LETTRE DE REMERCIEMENT --------------------
+
+Objet : Merci, {{prenom}}
+
+Bonjour {{prenom}},
+
+Vous venez de faire un don de {{montant}} HTG à Prelakay. Rien ne
+vous y obligeait, et c'est pour cela que ce geste nous touche.
+
+Prelakay est né aux Cayes, avec une idée simple : les bonnes boutiques
+de nos villes méritent d'être trouvées. Votre don nous aide à
+continuer, là où le projet en a le plus besoin.
+
+Merci d'y croire avec nous.
+
+Marc-Karlin
+Fondateur de Prelakay
+
+Votre reçu
+Montant :      {{montant}} HTG
+Date :         {{date_paiement}}
+Paiement :     MonCash
+Référence :    {{reference_transaction}}
+Reçu nº :      {{numero_document}}
+
+Le reçu complet est joint à cet e-mail.
+
+[BLOC FACULTATIF, voir la section 7]
+P.-S. Un petit merci de notre part : le code {{code_coupon}} vous
+donne {{valeur_coupon}} HTG de réduction sur Prelakay, jusqu'au
+{{expiration_coupon}}.
+
+
+--- B. COMMANDE PAYÉE --------------------------------------
+
+Objet : Votre reçu Prelakay - commande {{numero_commande}}
+
+Bonjour {{prenom}},
+
+Votre paiement de {{total}} {{devise}} est confirmé. {{nom_boutique}}
+prépare maintenant votre commande.
+
+{{liste_articles}}
+
+Sous-total :   {{sous_total}}
+Livraison :    {{livraison}}
+Réduction :    {{reduction}}
+Total payé :   {{total}} {{devise}}
+Paiement :     {{moyen_paiement}}
+Reçu nº :      {{numero_document}}
+
+Votre argent reste protégé jusqu'au retrait ou à la livraison.
+
+[Bouton : Suivre ma commande]
+
+L'équipe Prelakay
+
+Note : ne pas mettre le code de retrait dans cet e-mail. Un reçu se
+transfère facilement, et le code permet de retirer la commande.
+
+
+--- C. ABONNEMENT ACTIVÉ -----------------------------------
+
+Objet : Votre abonnement {{nom_plan}} est actif
+
+Bonjour {{prenom}},
+
+Votre paiement est confirmé. {{nom_boutique}} a maintenant accès à :
+
+{{liste_fonctionnalites}}
+
+Votre boutique a aussi le statut VIP : vos demandes de support sont
+traitées en priorité.
+
+Montant payé : {{total}} HTG
+Période :      du {{debut_periode}} au {{fin_periode}}
+Paiement :     {{moyen_paiement}}
+Facture nº :   {{numero_document}}
+
+Avant le {{fin_periode}}, nous vous enverrons un lien pour renouveler.
+Rien n'est prélevé automatiquement.
+
+[Bouton : Ouvrir mon dashboard]
+
+L'équipe Prelakay
+
+
+--- D. RENOUVELLEMENT À VENIR ------------------------------
+
+Objet : Votre abonnement se termine le {{fin_periode}}
+
+Bonjour {{prenom}},
+
+Votre abonnement {{nom_plan}} se termine le {{fin_periode}}. Pour
+garder vos outils et votre statut VIP, renouvelez-le avant cette date.
+
+Prix : {{prix_renouvellement}} HTG pour {{duree_periode}}.
+
+[Bouton : Renouveler avec MonCash]
+
+Si vous ne voulez pas continuer, vous n'avez rien à faire.
+
+L'équipe Prelakay
+
+
+--- E. RENOUVELLEMENT RÉUSSI -------------------------------
+
+Objet : Votre facture Prelakay {{numero_document}}
+
+Bonjour {{prenom}},
+
+Votre abonnement {{nom_plan}} est renouvelé.
+
+Montant payé : {{total}} {{devise}}
+Période :      du {{debut_periode}} au {{fin_periode}}
+Paiement :     {{moyen_paiement}}
+À renouveler avant le : {{fin_periode}}
+
+Votre facture est jointe à cet e-mail.
+
+[Bouton : Voir mes factures]
+
+L'équipe Prelakay
+
+
+--- F. RENOUVELLEMENT IMPAYÉ -------------------------------
+
+Objet : Gardez vos outils Prelakay jusqu'au {{fin_delai_grace}}
+
+Bonjour {{prenom}},
+
+Votre abonnement {{nom_plan}} est arrivé à échéance et nous n'avons
+pas reçu de paiement. Vos outils restent actifs jusqu'au
+{{fin_delai_grace}}.
+
+Ensuite, votre boutique reste en ligne et continue de vendre, mais les
+fonctions de l'abonnement seront désactivées.
+
+[Bouton : Renouveler avec MonCash]
+
+L'équipe Prelakay
+
+
+--- G. REMBOURSEMENT ---------------------------------------
+
+Objet : Votre remboursement de {{montant}} {{devise}}
+
+Bonjour {{prenom}},
+
+Nous vous avons remboursé {{montant}} {{devise}} sur
+{{destination_remboursement}}.
+
+Motif :              {{motif}}
+Paiement d'origine : {{numero_document_origine}}
+Date :               {{date_remboursement}}
+
+L'équipe Prelakay
+
+
+--- H. ABONNEMENT ANNULÉ -----------------------------------
+
+Objet : Votre abonnement {{nom_plan}} est annulé
+
+Bonjour {{prenom}},
+
+Votre abonnement est annulé. Vous y avez accès jusqu'au
+{{fin_periode}}, et nous ne vous enverrons plus de rappel.
+
+[Bouton : Reprendre mon abonnement]
+
+L'équipe Prelakay
+
+
+============================================================
+6. RÈGLES TECHNIQUES
+============================================================
+
+1. Envoyer seulement après la confirmation du prestataire de paiement
+   côté serveur, jamais d'après la page "merci" du navigateur
+   (voir la section 8).
+2. Une transaction = un document = un e-mail. Si la confirmation
+   arrive deux fois, la référence de transaction bloque le doublon.
+3. Enregistrer le document en base avant l'envoi. Si l'e-mail échoue,
+   le réessayer sans créer de nouveau numéro.
+4. Garder les PDF dans un stockage privé, avec des liens temporaires.
+5. Ne jamais afficher un numéro de carte complet.
+6. Ne pas mettre de publicité dans ces e-mails.
+7. Garder une copie figée des noms, prix et taxes au moment du
+   paiement. Un changement de prix ne doit pas modifier une ancienne
+   facture.
+8. DNS (Resend) : ajouter les enregistrements demandés par Resend. Ne
+   jamais créer un deuxième enregistrement "v=spf1" sur le même nom :
+   compléter celui qui existe.
+
+Table suggérée : billing_documents
+- id, numero (unique), type, user_id (peut être vide pour un don)
+- email, transaction_ref (unique avec type), montant, devise, statut
+- details (json figé), pdf_path, email_envoye_le, cree_le
+
+
+============================================================
+7. COUPON DE DON
+============================================================
+
+- Valeur : 1 % du don.
+- C'est un merci, jamais une raison de donner : on ne l'annonce ni dans
+  l'article, ni sur la page de don. Il apparaît seulement en
+  post-scriptum de la lettre.
+- Pour s'en passer, il suffit de retirer le bloc facultatif de
+  l'e-mail A. La lettre et le reçu ne changent pas.
+
+Proposé, à confirmer
+- Usage unique, non échangeable contre de l'argent, valable [6 mois].
+- Pas de coupon sous [1 000 HTG] de don (il vaudrait moins de 10 HTG).
+- Prelakay paie la réduction, jamais la boutique.
+
+
+============================================================
+8. DONS AVEC L'API MONCASH
+============================================================
+
+Parcours du donateur
+1. Page /don : montants suggérés [250, 500, 1 000, 2 500 HTG], montant
+   libre, nom, e-mail, message facultatif, case "rester anonyme".
+   Aucun compte Prelakay requis.
+2. Le serveur crée la ligne "donations" (statut : en_attente) avec un
+   orderId unique, par exemple DON-<uuid>.
+3. Le serveur demande un token : POST /oauth/token.
+4. Le serveur crée le paiement : POST /v1/CreatePayment
+   (amount, orderId).
+5. Le donateur est redirigé vers la page MonCash :
+   {GATEWAY_BASE}/Payment/Redirect?token={payment_token}
+6. MonCash le renvoie vers votre URL de retour.
+7. Le serveur vérifie : POST /v1/RetrieveTransactionPayment ou
+   POST /v1/RetrieveOrderPayment.
+8. Si le montant et la référence correspondent, le don passe à
+   "confirme", le reçu est créé et la lettre part.
+
+Points importants
+- La documentation officielle ne mentionne pas de webhook. Si le
+  donateur ferme la page après avoir payé, personne ne prévient votre
+  serveur. Une tâche planifiée (toutes les 5 à 10 minutes) doit donc
+  vérifier les dons "en_attente" avec RetrieveOrderPayment.
+- Comparer toujours "cost" au montant enregistré. Ne jamais croire le
+  montant ou le statut présents dans l'URL.
+- Le token d'accès expire très vite (expires_in : 59) : en demander un
+  nouveau quand il le faut.
+- client_id et client_secret restent côté serveur, en variables
+  d'environnement.
+- Tester d'abord dans le sandbox, y compris : paiement annulé, page
+  fermée, double retour, montant différent.
+- Un seul module MonCash pour tout le site. Le préfixe de l'orderId
+  dit de quoi il s'agit : DON-, CMD- ou ABO-.
+- Compter les dons à part de l'argent des commandes, qui appartient aux
+  acheteurs et aux boutiques jusqu'au retrait.
+
+Table suggérée : donations
+- id, order_id (unique), transaction_id (unique), montant_htg
+- nom, email, message, anonyme
+- statut : en_attente / confirme / echoue / expire
+- cree_le, confirme_le, document_id
+
+Abonnements avec MonCash
+- La documentation ne décrit aucun prélèvement automatique. Le vendeur
+  paie donc chaque période avec un lien. Les e-mails C, D et F sont
+  écrits pour ce fonctionnement.
+
+
+============================================================
+9. À DÉCIDER AVANT DE CONSTRUIRE
+============================================================
+
+[ ] Nom légal, adresse et NIF à afficher
+[ ] Plans vendeurs : fonctions débloquées, prix et durée
+[ ] Ce que le statut VIP garantit exactement
+[ ] Frais marchands MonCash, à confirmer par écrit avec Digicel
+[ ] Taxes, et qui facture une commande (avec un comptable)
+[ ] Délai de grâce après une échéance impayée
+[ ] Règle de remboursement des dons

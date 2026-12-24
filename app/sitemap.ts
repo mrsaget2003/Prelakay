@@ -21,8 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const latest = posts.map((p) => p.date).sort().at(-1);
   return [
     ...LOCALES.map((l) => ({ url: url(pageUrl(l, "/")), changeFrequency: "weekly" as const, priority: l === "fr" ? 1 : 0.8, alternates: languages("/") })),
-    // Acheter, Vendre, Livrer, Support, Légal (docs/PLAN.md §2 bis) : pas reliées dans l'interface, le plan
-    // du site est la façon dont Google les trouve.
+    // Acheter, Vendre, Livrer, Support, Légal (docs/PLAN.md §2 bis), aussi reliées par le pied de page.
     ...INFO_PAGES.flatMap((id) =>
       LOCALES.map((l) => ({ url: url(localePath(l, `/${id}`)), changeFrequency: "monthly" as const, priority: l === "fr" ? 0.7 : 0.5, alternates: languages(`/${id}`) })),
     ),

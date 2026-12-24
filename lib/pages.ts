@@ -1,7 +1,7 @@
 /**
  * Pages pour les liens de Google (docs/PLAN.md §2 bis) : /acheter, /vendre, /livrer, /support, /legal,
- * dans chaque langue. Elles ne sont reliées ni par la barre ni par le pied de page (demande de SAGA,
- * 24 déc. 2026) : Google les trouve par le plan du site. Rien n'est écrit ici : le texte est assemblé à
+ * dans chaque langue. Hors de la barre, reliées par le pied de page (Acheter, Vendre, Livrer, « Tous les
+ * documents », « Toutes les réponses ») et par le plan du site (SAGA, 24 déc. 2026). Rien n'est écrit ici : le texte est assemblé à
  * partir de « Comment ça marche » (content › work.roles), de la FAQ (data/faq/) et des documents légaux.
  */
 import { getLanding } from "@/content";
