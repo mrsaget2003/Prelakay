@@ -86,6 +86,9 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  /* Pas de bloc bleu du navigateur (Android/iOS) au toucher d'un lien, d'un bouton ou d'une case.
+     L'anneau de focus clavier (:focus-visible, plus bas) reste en place. */
+  -webkit-tap-highlight-color: transparent;
 }
 
 html,
