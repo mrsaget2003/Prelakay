@@ -100,7 +100,8 @@ export function siteJsonLd() {
         "@id": orgId,
         name: SITE_NAME,
         url: SITE_URL,
-        logo: { "@type": "ImageObject", url: absoluteUrl("/icons/icon-512.png"), width: 512, height: 512 },
+        // Logo lagon sur fond transparent : Google l'affiche sur fond blanc (le favicon blanc y serait invisible).
+        logo: { "@type": "ImageObject", url: absoluteUrl("/icons/logo-lagon-512.png"), width: 512, height: 512 },
         slogan: "Cherchez-vous encore votre produit ?",
         email: landing.footer.email,
         areaServed: { "@type": "Country", name: "Haïti" },

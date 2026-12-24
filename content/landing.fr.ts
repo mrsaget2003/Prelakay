@@ -218,11 +218,8 @@ const raw = {
     soon: "bientôt",
     legalTitle: "Légal",
     legalBase: "/legal/",
-    /** Pages /legal et /support (docs/PLAN.md §2 bis), en tête de leur colonne. */
-    legalAll: { label: "[COPY À VALIDER] Tous les documents", href: "/legal" },
     // Centre d'aide (SAGA, 22 déc. 2026) : l'e-mail de contact et le support WhatsApp de l'application.
     helpTitle: "Centre d’aide",
-    helpPage: { label: "[COPY À VALIDER] Toutes les réponses", href: "/support" },
     email: "contactez-nous@prelakay.com",
     support: { label: "Support WhatsApp", url: "https://wa.me/50931341428", image: "/images/social/ws.png" },
     followTitle: "Suivre",
@@ -258,17 +255,6 @@ const raw = {
     },
   },
   /** Pages de lecture (légal, articles) : components/docs/. */
-  /** Pages pour les liens de Google (docs/PLAN.md §2 bis, demande de SAGA du 24 déc. 2026) : /acheter,
-   *  /vendre, /livrer, /support, /legal. Hors de la barre, reliées par le pied de page ; le texte reprend les étapes
-   *  de « Comment ça marche » et la FAQ (lib/pages.ts). */
-  pages: {
-    labels: { how: "Comment ça marche", faq: "Questions fréquentes", contact: "Nous écrire", email: "Par e-mail", docs: "Documents", read: "À lire aussi" },
-    acheter: { title: "Acheter", description: "[COPY À VALIDER] Trouvez votre produit dans les boutiques de votre ville, payez avec les moyens de paiement locaux ou par carte, puis retirez au comptoir ou faites-vous livrer." },
-    vendre: { title: "Vendre", description: "[COPY À VALIDER] Mettez votre commerce en ligne sur Prelakay : enregistrez-vous, publiez vos produits et recevez l'argent sur votre PrelakayPay après le retrait ou la livraison." },
-    livrer: { title: "Livrer", description: "[COPY À VALIDER] Devenez livreur partenaire de Prelakay : 18 ans et plus, à moto, à vélo ou en voiture, payé à la course." },
-    support: { title: "Support", description: "[COPY À VALIDER] Les réponses aux questions sur Prelakay, et comment nous écrire par e-mail ou sur WhatsApp." },
-    legal: { title: "Légal", description: "[COPY À VALIDER] Les documents légaux de Prelakay : conditions d'utilisation, conditions des vendeurs, retours, confidentialité, moyens de paiement et mentions légales." },
-  },
   doc: { toc: "Sommaire", anchor: "Copier le lien de cette section", copied: "Lien copié", minutes: "min de lecture" },
   legal: {
     updated: "Mis à jour le",

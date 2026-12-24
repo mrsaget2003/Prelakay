@@ -65,9 +65,14 @@ const nextConfig: NextConfig = {
   env: {
     MEDIA_FILES: JSON.stringify(assetFiles(join(process.cwd(), "public", "images", "assets"))),
   },
-  // /acheter, /vendre, /livrer → les espaces de Prelakay (lib/redirects.ts), puis les langues.
+  // /acheter, /vendre, /livrer (et /fr/acheter…, pages retirées le 24 déc.) → les espaces de Prelakay
+  // (lib/redirects.ts), puis les langues.
   async redirects() {
-    return [...Object.entries(SHORT_LINKS).map(([source, destination]) => ({ source, destination, permanent: false })), ...localeRedirects];
+    const short = Object.entries(SHORT_LINKS).flatMap(([source, destination]) => [
+      { source, destination, permanent: false },
+      { source: `/:lang(${LOCALES.join("|")})${source}`, destination, permanent: false },
+    ]);
+    return [...short, ...localeRedirects];
   },
   // / affiche l'accueil français (son adresse canonique est /, voir lib/seo.ts › pageUrl).
   async rewrites() {

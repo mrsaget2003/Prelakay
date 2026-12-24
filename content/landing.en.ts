@@ -181,10 +181,7 @@ export const en: LandingRaw = {
     soon: "soon",
     legalTitle: "Legal",
     legalBase: "/legal/",
-    /** Pages /legal et /support (docs/PLAN.md §2 bis), en tête de leur colonne. */
-    legalAll: { label: "[COPY À VALIDER] All documents", href: "/legal" },
     helpTitle: "Help center",
-    helpPage: { label: "[COPY À VALIDER] All answers", href: "/support" },
     email: "contactez-nous@prelakay.com",
     support: { label: "WhatsApp support", url: "https://wa.me/50931341428", image: "/images/social/ws.png" },
     followTitle: "Follow",
@@ -213,14 +210,6 @@ export const en: LandingRaw = {
       title: "[COPY À VALIDER] Blog: buy well, sell well",
       description: "[COPY À VALIDER] Tips to shop with peace of mind, sell more and follow all the news from Prelakay shops.",
     },
-  },
-  pages: {
-    labels: { how: "How it works", faq: "Frequently asked questions", contact: "Write to us", email: "By email", docs: "Documents", read: "Read also" },
-    acheter: { title: "Buy", description: "[COPY À VALIDER] Find your product in the shops of your city, pay with local payment methods or by card, then pick up at the counter or get it delivered." },
-    vendre: { title: "Sell", description: "[COPY À VALIDER] Put your business online on Prelakay: register, publish your products and receive the money on your PrelakayPay after pickup or delivery." },
-    livrer: { title: "Deliver", description: "[COPY À VALIDER] Become a Prelakay delivery partner: 18 and over, by motorbike, bicycle or car, paid per run." },
-    support: { title: "Support", description: "[COPY À VALIDER] Answers to questions about Prelakay, and how to write to us by email or on WhatsApp." },
-    legal: { title: "Legal", description: "[COPY À VALIDER] Prelakay's legal documents: terms of use, seller terms, returns, privacy, payment methods and legal notice." },
   },
   doc: { toc: "Contents", anchor: "Copy the link to this section", copied: "Link copied", minutes: "min read" },
   legal: {

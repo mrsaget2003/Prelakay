@@ -56,17 +56,12 @@ export async function generateMetadata({ params }: Omit<Props, "children">): Pro
   ...pageMetadata({ absoluteTitle: landing.meta.title, description: landing.meta.description, path: "/", lang }),
   title: { default: landing.meta.title, template: "%s | Prelakay" },
   manifest: "/manifest.json",
-  /* Icône du site (Google l'affiche à côté du nom dans les résultats) : logo blanc sur lagon,
-     public/icons/, tirée de public/logo/JPG/logo-secondary-whitelogo-on-lagonbg.svg. Google demande
-     un carré multiple de 48 px. */
+  /* Favicon (onglet, et icône que Google met à côté du nom) : logo lagon sur fond transparent, tiré de
+     public/logo/PNG/logo-secondary-lagonlogo-on-TRANSPARENT.png (SAGA, 24 déc. 2026). Seul déclaré en
+     « icon » : sinon le navigateur préfère /icons/icon.svg. Les autres icônes de public/icons/ (écran
+     d'accueil, Apple, manifest) restent les anciennes. */
   icons: {
-    icon: [
-      { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
-      { url: "/icons/icon.svg", type: "image/svg+xml" },
-      { url: "/icons/icon-48.png", sizes: "48x48", type: "image/png" },
-      { url: "/icons/icon-96.png", sizes: "96x96", type: "image/png" },
-      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
-    ],
+    icon: [{ url: "/favicon.ico", sizes: "16x16 32x32 48x48" }],
     apple: { url: "/icons/icon-180.png", sizes: "180x180" },
   },
   formatDetection: { telephone: false, email: false, address: false },

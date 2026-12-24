@@ -37,28 +37,34 @@ Un seul design system (tokens de `design-prelakay.md` v1.1), un hero avec entré
 
 Pied de page commun à toutes les pages : liens légaux, réseaux (`data/social.json`), lien Documentation, lien Marque, copyright.
 
-### 2 bis. Pages pour les liens de Google — **validé par SAGA et construit le 24 déc. 2026**
+### 2 bis. Pages dans Google — **revu par SAGA le 24 déc. 2026 (soir)**
 
-SAGA veut, sous le résultat Google de `www.prelakay.com` (comme Supabase) : Accueil, Acheter, Vendre,
-Livrer, Blog, Support, Légal. Google choisit seul ces liens (« sitelinks ») parmi les pages **du même
-site** : `app.`, `vendeurs.` et `partenaires.prelakay.com` n'y entrent presque jamais. Il faut donc une
-page sur `www` pour chacun, avec son propre titre, reliée depuis la barre et le pied de page.
+Les pages `/acheter`, `/vendre`, `/livrer`, `/support` et `/legal` construites le 24 déc. ont été
+**retirées le soir même** (SAGA). Restent des **redirections brutes** (307, `lib/redirects.ts`) :
+`/acheter` → `app.prelakay.com`, `/vendre` → `vendeurs.prelakay.com`, `/livrer` →
+`partenaires.prelakay.com`, avec ou sans langue (`/fr/vendre` aussi, pour les liens déjà partagés).
 
-| Route (× fr, en, kr) | Titre Google | Contenu (rien d'inventé) | Bouton |
-| --- | --- | --- | --- |
-| `/acheter` | Acheter \| Prelakay | Les 3 étapes acheteur de « Comment ça marche », FAQ application, proche, argent protégé, paiement, retrait, livraison | `app.prelakay.com` |
-| `/vendre` | Vendre \| Prelakay | Les 3 étapes vendeur, FAQ « Qui peut vendre », article « Devenir store partenaire » | `vendeurs.prelakay.com` |
-| `/livrer` | Livrer \| Prelakay | Les 3 étapes livreur, FAQ « Qui peut devenir livreur » | `partenaires.prelakay.com` |
-| `/support` | Support \| Prelakay | Toute la FAQ, `contactez-nous@prelakay.com`, Support WhatsApp | e-mail / WhatsApp |
-| `/legal` | Légal \| Prelakay | Liste des documents de `data/legal/` (les textes restent sur `/legal/<slug>`) | — |
+Pages que SAGA veut voir dans Google, donc seules dans le plan du site (`app/sitemap.ts`) :
 
-Gabarit commun : celui des pages légales (titre et sommaire à gauche, texte à droite), sans nouvelle
-dépendance (lib/pages.ts, components/docs/InfoPage.tsx). Hors de la barre ; **reliées par le pied de page** (SAGA, 24 déc. 2026, après un premier essai en pages
-cachées) : Acheter, Vendre et Livrer y mènent aux pages, « Tous les documents » à /legal, « Toutes les
-réponses » à /support. À la racine, /acheter, /vendre, /livrer restent des adresses courtes vers les
-espaces de Prelakay, à partager. Une page qui montrerait un texte à Google et redirigerait les visiteurs
-serait du « cloaking », sanctionné par Google : écarté. Google met plusieurs semaines à afficher les
-liens, et ne promet rien : ces pages lui donnent seulement les bons candidats.
+| Page | Adresse |
+| --- | --- |
+| Accueil | `/`, `/en`, `/kr` |
+| Blog | `/fr/blog`, `/en/blog`, `/kr/blog` |
+| Documentation | **pas encore de page** (« bientôt » dans le pied de page) : à ajouter quand elle existera |
+| Conditions d'utilisation | `/fr/legal/conditions` |
+| Conditions des vendeurs | `/fr/legal/vendeurs` |
+| Moyens de paiement | `/fr/legal/paiement` |
+| Politique de confidentialité | `/fr/legal/confidentialite` |
+
+Les articles, les retours et les mentions restent en ligne et dans le pied de page, mais hors du plan du
+site. Le plan du site oriente Google sans rien lui interdire : il peut encore montrer une autre page
+qu'il trouve par un lien. Seul un `noindex` l'en empêcherait (non posé, à décider par SAGA). Google
+choisit seul les liens sous le résultat (« sitelinks ») et met plusieurs semaines à les afficher.
+
+Favicon (24 déc.) : `public/favicon.ico` (16, 32, 48 px) tiré de
+`public/logo/PNG/logo-secondary-lagonlogo-on-TRANSPARENT.png`, seul déclaré comme icône d'onglet.
+Les autres icônes de `public/icons/` (écran d'accueil, Apple, manifest) restent les anciennes. Le logo
+d'organisation lu par Google (`lib/seo.ts`) est le même logo lagon (`public/icons/logo-lagon-512.png`).
 
 ## 3. SEO, robots et analytics
 
