@@ -91,6 +91,20 @@ html {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Pas de sélection (fond et poignées bleus du téléphone) quand on touche deux fois un bouton, un lien du
+   menu ou du pied de page, ou une carte à image (articles, logos). Le texte des pages reste sélectionnable. */
+button,
+[role="button"],
+summary,
+label,
+nav a,
+footer a,
+a:has(img) {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
 html,
 body {
   max-width: 100vw;
