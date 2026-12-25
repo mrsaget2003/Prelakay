@@ -50,13 +50,14 @@ Pages que SAGA veut voir dans Google, donc seules dans le plan du site (`app/sit
 | --- | --- |
 | Accueil | `/`, `/en`, `/kr` |
 | Blog | `/fr/blog`, `/en/blog`, `/kr/blog` |
+| Articles publiés | `/fr/blog/<slug>` (remis le 25 déc. 2026) |
 | Documentation | **pas encore de page** (« bientôt » dans le pied de page) : à ajouter quand elle existera |
 | Conditions d'utilisation | `/fr/legal/conditions` |
 | Conditions des vendeurs | `/fr/legal/vendeurs` |
 | Moyens de paiement | `/fr/legal/paiement` |
 | Politique de confidentialité | `/fr/legal/confidentialite` |
 
-Les articles, les retours et les mentions restent en ligne et dans le pied de page, mais hors du plan du
+Les retours et les mentions restent en ligne et dans le pied de page, mais hors du plan du
 site. Le plan du site oriente Google sans rien lui interdire : il peut encore montrer une autre page
 qu'il trouve par un lien. Seul un `noindex` l'en empêcherait (non posé, à décider par SAGA). Google
 choisit seul les liens sous le résultat (« sitelinks ») et met plusieurs semaines à les afficher.

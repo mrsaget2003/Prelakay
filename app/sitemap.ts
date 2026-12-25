@@ -7,8 +7,9 @@ import { SITE_URL, pageUrl } from "@/lib/seo";
 
 /**
  * Plan du site, réduit aux pages que SAGA veut voir dans Google (24 déc. 2026) : l'accueil et le blog
- * (une adresse par langue, avec leurs versions sœurs), puis quatre textes légaux en français
- * (SITEMAP_LEGAL). Les articles, les retours et les mentions restent en ligne, hors du plan du site.
+ * (une adresse par langue, avec leurs versions sœurs), les articles publiés (remis le 25 déc. 2026,
+ * en français seulement : c'est leur adresse canonique), puis quatre textes légaux en français
+ * (SITEMAP_LEGAL). Les retours et les mentions restent en ligne, hors du plan du site.
  * La documentation s'ajoutera ici quand sa page existera.
  */
 const SITEMAP_LEGAL = ["conditions", "vendeurs", "paiement", "confidentialite"];
@@ -29,6 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
       alternates: languages("/blog"),
     })),
+    ...posts.map((p) => ({ url: url(localePath("fr", `/blog/${p.slug}`)), lastModified: p.date, changeFrequency: "monthly" as const, priority: 0.5 })),
     ...LEGAL_DOCS.filter((d) => SITEMAP_LEGAL.includes(d.slug)).map((d) => {
       const updated = getLegalDoc(d.slug)?.updated;
       return { url: url(localePath("fr", `/legal/${d.slug}`)), ...(updated ? { lastModified: updated } : {}), priority: 0.2 };

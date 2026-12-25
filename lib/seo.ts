@@ -99,7 +99,11 @@ export function siteJsonLd() {
         "@type": "Organization",
         "@id": orgId,
         name: SITE_NAME,
+        // Avec accent seulement ici, champ invisible : les gens qui tapent « Prélakay » trouvent le site (SAGA, 25 déc. 2026).
+        alternateName: ["prelakay", "Prélakay"],
         url: SITE_URL,
+        // Société créée en décembre 2025 (SAGA, 25 déc. 2026) ; le lancement public est prévu en 2027.
+        foundingDate: "2025-12",
         // Logo lagon sur fond transparent : Google l'affiche sur fond blanc (le favicon blanc y serait invisible).
         logo: { "@type": "ImageObject", url: absoluteUrl("/icons/logo-lagon-512.png"), width: 512, height: 512 },
         slogan: "Cherchez-vous encore votre produit ?",
@@ -121,7 +125,7 @@ export function siteJsonLd() {
         "@id": `${SITE_URL}/#website`,
         // Nom affiché par Google au-dessus de l'adresse dans les résultats (« nom du site »).
         name: SITE_NAME,
-        alternateName: ["prelakay"],
+        alternateName: ["prelakay", "Prélakay"],
         url: `${SITE_URL}/`,
         inLanguage: ["fr", "ht", "en"],
         publisher: { "@id": orgId },
