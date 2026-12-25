@@ -1,7 +1,7 @@
 {
   "_lisezmoi": "Bande « passez à l'action » (la grande carte avant le pied de page, avec « Votre ville vous attend sur Prelakay »). image : chemin de la photo de fond dans public/images/assets/ (déjà écrit : \"take-action/take-action.webp\") ; tant que le fichier n'est pas dans le dossier, ou avec null, la carte garde son fond Lagon dégradé. alt : description de la photo (une phrase). couleurTexte : couleur du titre et des textes, à choisir pour qu'ils restent lisibles sur la photo (\"#fffaf7\" blanc cassé, \"#0b0c10\" noir, ou toute couleur #rrggbb). voile : assombrit (nombre positif) ou éclaircit (nombre négatif) la photo pour aider la lecture, de -0.8 à 0.8 ; 0 = photo telle quelle. couleurVoile : la couleur de ce voile quand il assombrit (\"#0b0c10\" par défaut). Mode d'emploi : data/images/LISEZMOI.md.",
   "image": "take-action/take-action.avif",
-  "alt": "[COPY À VALIDER] texte alternatif",
+  "alt": "Votre ville vous attend sur Prelakay",
   "couleurTexte": "#fffaf7",
   "voile": 0.35,
   "couleurVoile": "#052a2e"

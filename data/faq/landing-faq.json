@@ -1,6 +1,6 @@
 {
   "_lisezmoi": "FAQ de la landing (section #faq de www.prelakay.com). titre = le petit titre à gauche ; questions = liste de { id, q, r } dans l'ordre d'affichage : id (unique, sans espace ni accent : il sert d'ancre, ex. /#faq-retrait), q (la question), r (la réponse, 2 à 4 lignes). Les réponses sans marqueur reprennent mot pour mot la FAQ de l'application ; celles marquées [COPY À VALIDER] ont été réécrites pour la landing à partir des règles décidées. Un marqueur ne s'affiche jamais ; tant qu'une question ou sa réponse en porte un, elle n'est pas envoyée à Google (données FAQPage). Gardez une réponse courte : les détails vont dans le Centre d'aide de l'application. Une adresse écrite en clair dans une réponse devient un lien tout seul : un domaine prelakay.com (app.prelakay.com, vendeurs.prelakay.com, partenaires.prelakay.com), une adresse https://… ou un e-mail.",
-  "titre": "[COPY À VALIDER] des questions ?",
+  "titre": "des questions ?",
   "questions": [
     {
       "id": "application",

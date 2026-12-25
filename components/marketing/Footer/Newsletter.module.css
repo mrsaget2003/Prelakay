@@ -145,9 +145,10 @@
   transition: transform 0.15s var(--ease-soft);
 }
 
+/* Cochée : blanc cassé et coche noire (SAGA, 25 déc. 2026 : le lagon clair paraissait bleu sur le fond sombre). */
 .check:checked {
-  border-color: var(--color-lagon-300);
-  background: var(--color-lagon-300);
+  border-color: var(--color-white);
+  background: var(--color-white);
 }
 
 .check:checked::after {

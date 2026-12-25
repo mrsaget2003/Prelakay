@@ -4,11 +4,11 @@
     {
       "slug": "ce-qu-est-prelakay",
       "fichier": "ce-qu-est-prelakay.mdx",
-      "titre": "[COPY À VALIDER] Prelakay, c’est quoi ? Les boutiques de votre ville, en ligne",
-      "extrait": "[COPY À VALIDER] Trouver un produit près de chez vous, payer sans crainte de ne rien recevoir, retirer au comptoir ou se faire livrer : voici comment marche Prelakay.",
+      "titre": "Prelakay, c’est quoi ?",
+      "extrait": "Trouver un produit près de chez vous, payer sans crainte de ne rien recevoir, retirer au comptoir ou se faire livrer : voici comment marche Prelakay.",
       "date": "2026-12-23",
       "categorie": "actualites",
-      "sujet": "[COPY À VALIDER] Découvrir Prelakay",
+      "sujet": "Découvrir Prelakay",
       "image": "blog/prelakay.webp",
       "alt": "[COPY À VALIDER] L’icône de Prelakay sur l’écran d’accueil d’un téléphone",
       "publie": true
@@ -16,25 +16,25 @@
     {
       "slug": "soutenir-prelakay",
       "fichier": "soutenir-prelakay.mdx",
-      "titre": "[COPY À VALIDER] Comment soutenir Prelakay : 7 gestes simples",
-      "extrait": "[COPY À VALIDER] Suivre, partager, parler de Prelakay à votre boutique préférée, laisser un avis : de petits gestes qui aident les commerces de votre ville à être trouvés.",
+      "titre": "Comment soutenir Prelakay : 7 gestes simples",
+      "extrait": "Suivre, partager, parler de Prelakay à votre boutique préférée, laisser un avis : de petits gestes qui aident les commerces de votre ville à être trouvés.",
       "date": "2026-12-23",
       "categorie": "actualites",
-      "sujet": "[COPY À VALIDER] Communauté",
+      "sujet": "Communauté",
       "image": "blog/supporter-prelakay.webp",
-      "alt": "[COPY À VALIDER] Deux sacs de livraison aux couleurs de Prelakay",
+      "alt": "Deux sacs de livraison aux couleurs de Prelakay",
       "publie": true
     },
     {
       "slug": "devenir-store-partenaire",
       "fichier": "devenir-store-partenaire.mdx",
-      "titre": "[COPY À VALIDER] Devenir store partenaire de Prelakay, étape par étape",
-      "extrait": "[COPY À VALIDER] Inscription gratuite, aucune commission les 3 premiers mois, commandes payées d’avance : tout ce qu’il faut pour ouvrir votre boutique sur Prelakay.",
+      "titre": "Devenir store partenaire de Prelakay, étape par étape",
+      "extrait": "Inscription gratuite, aucune commission les 3 premiers mois, commandes payées d’avance : tout ce qu’il faut pour ouvrir votre boutique sur Prelakay.",
       "date": "2026-12-23",
       "categorie": "vendeurs",
-      "sujet": "[COPY À VALIDER] Devenir store",
+      "sujet": "Devenir store",
       "image": "blog/store-de-confiance.webp",
-      "alt": "[COPY À VALIDER] Un téléphone ouvert sur Prelakay : offres flash, catégories et stores",
+      "alt": "Un téléphone ouvert sur Prelakay : offres flash, catégories et stores",
       "publie": true
     }
   ]
