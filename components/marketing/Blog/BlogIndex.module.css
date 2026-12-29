@@ -13,66 +13,6 @@
   gap: 16px;
 }
 
-/* Champ de docs/DESIGN-PRELAKAY.md §8.4 : 48 px, bordure neutre, halo lagon au focus. */
-.search {
-  position: relative;
-  flex: 1 1 280px;
-  max-width: 440px;
-}
-
-.searchIcon {
-  --icon-fill: var(--color-lagon-500);
-
-  position: absolute;
-  top: 15px;
-  left: 16px;
-  width: 18px;
-  height: 18px;
-  pointer-events: none;
-}
-
-.input {
-  width: 100%;
-  height: 48px;
-  padding: 0 48px 0 44px;
-  border: 1px solid var(--color-neutral-300);
-  border-radius: var(--radius-sm);
-  corner-shape: squircle;
-  background: transparent;
-  font-size: 1rem;
-  text-overflow: ellipsis;
-  appearance: none;
-}
-
-.input::placeholder {
-  color: var(--color-neutral-700);
-  opacity: 1;
-}
-
-.input::-webkit-search-cancel-button {
-  appearance: none;
-}
-
-.input:focus {
-  border-color: var(--color-lagon-500);
-  outline: none;
-  box-shadow:
-    inset 0 0 0 1px var(--color-lagon-500),
-    0 0 0 4px color-mix(in srgb, var(--color-lagon-300) 40%, transparent);
-}
-
-.clear {
-  position: absolute;
-  top: 2px;
-  right: 2px;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  color: var(--color-neutral-700);
-  font-size: 18px;
-}
-
 .sort {
   display: flex;
   gap: 2px;
@@ -159,6 +99,11 @@
   margin-bottom: 8px;
 }
 
+.close {
+  margin-top: 8px;
+  color: var(--color-neutral-700);
+}
+
 .none {
   display: grid;
   justify-items: start;
@@ -209,11 +154,6 @@
   .grid,
   .grid[data-count="2"] {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .search {
-    flex-basis: 100%;
-    max-width: none;
   }
 
   /* Téléphone : tri et abonnement prennent chacun leur ligne, à pleine largeur. */

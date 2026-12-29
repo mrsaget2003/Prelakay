@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Nav } from "@/components/marketing/Nav/Nav";
 import { Footer } from "@/components/marketing/Footer/Footer";
 import { BlogIndex } from "@/components/marketing/Blog/BlogIndex";
-import { getPosts, toCard } from "@/lib/blog";
+import { getPosts, toSearchCard } from "@/lib/blog";
 import { Icon } from "@/components/ui/Icon";
 import { hasLocale } from "@/lib/i18n";
 import { getLanding } from "@/content";
@@ -28,7 +28,7 @@ export default async function BlogPage({ params }: Params) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const landing = getLanding(lang);
-  const posts = getPosts(lang).map(toCard);
+  const posts = getPosts(lang).map(toSearchCard);
   const labels = { read: landing.blog.read, draft: landing.blog.draft, views: landing.blog.views, lang };
   return (
     <>
@@ -38,7 +38,7 @@ export default async function BlogPage({ params }: Params) {
         <p className={styles.intro}>{landing.blog.intro}</p>
         {landing.blog.frenchOnly && <p className={styles.notice}>{landing.blog.frenchOnly}</p>}
         {posts.length > 0 ? (
-          <BlogIndex posts={posts} labels={labels} text={landing.blog.index} />
+          <BlogIndex posts={posts} labels={labels} text={landing.blog.index} nav={{ prev: landing.blog.prev, next: landing.blog.next }} />
         ) : (
           <>
             <p className={styles.empty}>

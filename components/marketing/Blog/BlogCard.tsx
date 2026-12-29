@@ -15,6 +15,8 @@ type Props = {
   variant?: "plain" | "framed" | "wide" | "feature";
   /** Mention « Épinglé » (article à la une choisi dans blog.json). */
   pinnedLabel?: string;
+  /** Image chargée en priorité (la première à l’écran). */
+  preload?: boolean;
 };
 
 /**
@@ -23,13 +25,13 @@ type Props = {
  * Survol souris (et focus clavier) : l'image se floute et s'assombrit, « Lire l'article ↗ » monte au
  * centre ; les puces restent nettes. Sans couverture : matière mesh Lagon.
  */
-export function BlogCard({ post, labels, heading: H = "h3", sizes = "(max-width: 767px) 87vw, 25vw", variant = "plain", pinnedLabel }: Props) {
+export function BlogCard({ post, labels, heading: H = "h3", sizes = "(max-width: 767px) 87vw, 25vw", variant = "plain", pinnedLabel, preload }: Props) {
   return (
     <article className={variant === "plain" ? styles.card : `${styles.card} ${styles[variant]}`}>
       <Link href={post.href} className={styles.link} data-cursor="link" draggable={false}>
         <div className={styles.media}>
           {post.cover ? (
-            <Image src={post.cover} alt={post.coverAlt} fill sizes={sizes} className={styles.photo} draggable={false} preload={variant === "feature"} />
+            <Image src={post.cover} alt={post.coverAlt} fill sizes={sizes} className={styles.photo} draggable={false} preload={preload} />
           ) : (
             <span className={`${styles.photo} ${styles.mesh}`} aria-hidden="true" />
           )}

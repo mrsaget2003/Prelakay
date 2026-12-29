@@ -3,103 +3,103 @@
   "photos": {
     "hero-main": {
       "fichier": "hero/hero-main.webp",
-      "alt": null
+      "alt": "Deux amies en shopping"
     },
     "hero-left": {
       "fichier": "hero/hero-left.webp",
-      "alt": null 
+      "alt": "Deux amies qui rient" 
     },
     "hero-right": {
       "fichier": "hero/hero-right.webp",
-      "alt": null
+      "alt": "Cliente avec ses achats"
     },
     "content-sticky": {
       "fichier": "a-propos/content-sticky.webp",
-      "alt": null
+      "alt": "Fleuriste et son client"
     },
     "service-chercher-a": {
       "fichier": "services/service-chercher-a.webp",
-      "alt": null
+      "alt": "Femme tenant une tablette"
     },
     "service-chercher-b": {
       "fichier": "services/service-chercher-b.webp",
-      "alt": null
+      "alt": "Recherche sur un téléphone"
     },
     "service-comparer-a": {
       "fichier": "services/service-comparer-a.webp",
-      "alt": null
+      "alt": "Robe fleurie en boutique"
     },
     "service-comparer-b": {
       "fichier": "services/service-comparer-b.webp",
-      "alt": null
+      "alt": "Choix de chaussures jaunes"
     },
     "service-commander-a": {
       "fichier": "services/service-commander-a.webp",
-      "alt": null
+      "alt": "Femme sur un canapé"
     },
     "service-commander-b": {
       "fichier": "services/service-commander-b.webp",
-      "alt": null
+      "alt": "Achat sur un ordinateur"
     },
     "service-payer-a": {
       "fichier": "services/service-payer-a.webp",
-      "alt": null
+      "alt": "Paiement par téléphone"
     },
     "service-payer-b": {
       "fichier": "services/service-payer-b.webp",
-      "alt": null
+      "alt": "Paiement par carte"
     },
     "service-retirer-a": {
       "fichier": "services/service-retirer-a.webp",
-      "alt": null
+      "alt": "Bouquet remis au client"
     },
     "service-retirer-b": {
       "fichier": "services/service-retirer-b.webp",
-      "alt": null
+      "alt": "Sacs remis en boutique"
     },
     "service-recevoir-a": {
       "fichier": "services/service-recevoir-a.webp",
-      "alt": null
+      "alt": "Cliente ouvrant son colis"
     },
     "service-recevoir-b": {
       "fichier": "services/service-recevoir-b.webp",
-      "alt": null
+      "alt": "Livraison à la porte"
     },
     "service-offrir-a": {
       "fichier": "services/service-offrir-a.webp",
-      "alt": null
+      "alt": "Dîner romantique en couple"
     },
     "service-offrir-b": {
       "fichier": "services/service-offrir-b.webp",
-      "alt": null
+      "alt": "Petit cadeau, ruban doré"
     },
     "work-1": {
       "fichier": "boutiques/work-1.webp",
-      "alt": null
+      "alt": "Costumes sur des mannequins"
     },
     "work-2": {
       "fichier": "boutiques/work-2.webp",
-      "alt": null
+      "alt": "Baskets sur des étagères"
     },
     "work-3": {
       "fichier": "boutiques/work-3.webp",
-      "alt": null
+      "alt": "Homme au rayon beauté"
     },
     "work-4": {
       "fichier": "boutiques/work-4.webp",
-      "alt": null
+      "alt": "Barista préparant un café"
     },
     "work-5": {
       "fichier": "boutiques/work-5.webp",
-      "alt": null
+      "alt": "Pains dans une boulangerie"
     },
     "work-6": {
       "fichier": "boutiques/work-6.webp",
-      "alt": null
+      "alt": "Tenue noire brodée"
     },
     "faq-photo": {
       "fichier": "faq/faq-photo.webp",
-      "alt": null
+      "alt": "Conseillère avec un casque"
     }
   }
 }

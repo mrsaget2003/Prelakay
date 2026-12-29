@@ -12,10 +12,11 @@ Mis à jour le 29 déc. 2026.
 
 ## La page /blog (29 déc. 2026)
 
-- **Article à la une** : mettez `"epingle": true` sur un article de `blog.json` et `false` sur les autres. Sans article épinglé, c'est le plus récent.
+- **Article à la une** : mettez `"epingle": true` sur un article de `blog.json` et `false` sur les autres. Plusieurs articles épinglés forment un carrousel. Sans article épinglé, c'est le plus récent.
 - **Tags** : ce sont les catégories (`categorie`). Seules celles qui ont un article publié s'affichent, chacune avec son icône.
 - **Tri** : plus récents ou plus anciens. L'article épinglé reste en tête.
-- **Recherche** : dans le titre, l'extrait, la catégorie et le sujet, sans tenir compte des accents.
+- **Recherche** (`lib/blog-search.ts`) : dans tout l'article (titre, sujet, catégorie, intertitres, extrait, texte), les plus pertinents d'abord. Elle accepte les fautes de frappe, les mots incomplets et les mots proches (« payer » trouve « argent »), même tapés en anglais ou en créole. La liste des mots proches est `GROUPS`, en haut du fichier.
+- **Suggestions** : la fin du mot, les tags, les articles et les passages d'articles s'affichent sous le champ. Flèches et Entrée pour choisir, Échap pour fermer.
 - « Recevoir les nouveautés » mène au formulaire de la lettre d'information, dans le pied de page.
 
 ## Compteur de vues

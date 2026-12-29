@@ -5,6 +5,7 @@ import { stripMarkers } from "@/content/markers";
 import { assetUrl } from "@/lib/media";
 import { tocFromMarkdown, type TocItem } from "@/lib/toc";
 import { localePath, type Locale } from "@/lib/i18n";
+import { indexWords } from "@/lib/blog-search";
 
 /**
  * Articles du blog (Sprint 4 #10), pilotés par `data/blog/blog.json` (demande de SAGA, 22 déc.) : une
@@ -48,11 +49,14 @@ export type BlogCardData = {
   cover?: string;
   coverAlt: string;
   draft: boolean;
-  /** `epingle: true` dans blog.json : article mis en grand sur /blog. */
+  /** `epingle: true` dans blog.json : article mis en grand sur /blog (plusieurs : carrousel). */
   pinned: boolean;
   /** Minutes de lecture (≈ 200 mots par minute). */
   minutes: number;
 };
+
+/** Carte de /blog avec de quoi chercher dedans : intertitres et mots du texte (lib/blog-search.ts). */
+export type BlogSearchData = BlogCardData & { headings: TocItem[]; words: string };
 
 export type BlogPost = BlogCardData & { body: string; toc: TocItem[] };
 
@@ -139,3 +143,6 @@ export function toCard(post: BlogPost): BlogCardData {
   void toc;
   return card;
 }
+
+/** Carte de la page /blog, avec l’index de recherche. */
+export const toSearchCard = (post: BlogPost): BlogSearchData => ({ ...toCard(post), headings: post.toc, words: indexWords(post.body) });

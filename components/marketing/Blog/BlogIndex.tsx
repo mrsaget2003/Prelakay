@@ -1,59 +1,59 @@
 "use client";
 
-import { useRef, useState, type MouseEvent } from "react";
-import type { BlogCardData, BlogCategory } from "@/lib/blog";
+import { useDeferredValue, useMemo, useRef, useState, type MouseEvent } from "react";
+import type { BlogCategory, BlogSearchData } from "@/lib/blog";
+import { buildIndex, queryWords, searchPosts } from "@/lib/blog-search";
 import type { LandingContent } from "@/content/landing.fr";
-import type { UiIconName } from "@/lib/iconly";
 import { useSmoothScroll } from "@/components/motion/SmoothScroll";
 import { Icon } from "@/components/ui/Icon";
 import { BlogCard } from "./BlogCard";
+import { BlogSearch } from "./BlogSearch";
+import { FeaturedCarousel } from "./FeaturedCarousel";
+import { TAG_ICONS } from "./tagIcons";
 import styles from "./BlogIndex.module.css";
 
 type Props = {
   /** Du plus récent au plus ancien (getPosts). */
-  posts: BlogCardData[];
+  posts: BlogSearchData[];
   labels: { read: string; draft: string; views: { one: string; other: string }; lang: string };
   text: LandingContent["blog"]["index"];
+  nav: { prev: string; next: string };
 };
 
-const TAG_ICONS: Record<BlogCategory, UiIconName> = { guide: "guide", actualites: "newspaper", boutiques: "store", vendeurs: "seller" };
-
-/** Compare sans majuscules, accents ni espaces insécables. */
-const plain = (s: string) =>
-  s
-    .normalize("NFD")
-    .replace(/\p{M}/gu, "")
-    .replace(/’/g, "'")
-    .replace(/\s+/g, " ")
-    .toLowerCase()
-    .trim();
-
 /**
- * Page /blog (réf. blogs.bing.com, 29 déc. 2026) : recherche, tri par date, tags (les catégories qui ont
- * un article) et bouton d'abonnement ; puis l'article épinglé (`epingle` dans blog.json, sinon le premier
- * du tri) à la une et les autres en cartes encadrées. Sans JavaScript : tous les articles, et le bouton
- * mène quand même au formulaire de la lettre (#lettre, pied de page).
+ * Page /blog (réf. blogs.bing.com, 29 déc. 2026) : recherche avec suggestions, tri par date, tags (les
+ * catégories qui ont un article) et bouton d'abonnement ; puis la une et les autres articles en cartes.
+ * À la une : l'article épinglé (`epingle` dans blog.json), un carrousel s'il y en a plusieurs, sinon le
+ * premier du tri. Pendant une recherche, c'est le plus pertinent ; choisir un tri reclasse par date.
+ * Sans JavaScript : tous les articles, et le bouton mène quand même au formulaire de la lettre (#lettre).
  */
-export function BlogIndex({ posts, labels, text }: Props) {
+export function BlogIndex({ posts, labels, text, nav }: Props) {
   const [tag, setTag] = useState<BlogCategory | null>(null);
-  const [oldest, setOldest] = useState(false);
+  /** null : par pertinence pendant une recherche, sinon du plus récent au plus ancien. */
+  const [sort, setSort] = useState<"newest" | "oldest" | null>(null);
   const [query, setQuery] = useState("");
   const input = useRef<HTMLInputElement>(null);
   const { scrollTo } = useSmoothScroll();
 
   const tags = [...new Map(posts.map((p) => [p.category, p.categoryLabel]))];
-  const words = plain(query).split(" ").filter(Boolean);
-  const found = posts.filter((p) => {
-    if (tag && p.category !== tag) return false;
-    const haystack = plain(`${p.title} ${p.excerpt} ${p.categoryLabel} ${p.topic}`);
-    return words.every((w) => haystack.includes(w));
-  });
-  if (oldest) found.reverse();
-  const first = found.find((p) => p.pinned) ?? found[0];
-  const rest = found.filter((p) => p !== first);
+  const index = useMemo(() => buildIndex(posts), [posts]);
+  const deferred = useDeferredValue(query);
+  const searching = queryWords(deferred).length > 0;
+  const result = useMemo(() => searchPosts(index, deferred), [index, deferred]);
+  let found = result.posts.filter((p) => !tag || p.category === tag);
+  if (sort) found = posts.filter((p) => found.includes(p));
+  if (sort === "oldest") found.reverse();
+  const pinned = searching ? [] : found.filter((p) => p.pinned);
+  const featured = pinned.length ? pinned : found.slice(0, 1);
+  const rest = found.filter((p) => !featured.includes(p));
+
+  const search = (text: string) => {
+    setQuery(text);
+    if (!text) setSort(null);
+  };
 
   const clear = () => {
-    setQuery("");
+    search("");
     input.current?.focus();
   };
 
@@ -68,31 +68,25 @@ export function BlogIndex({ posts, labels, text }: Props) {
   return (
     <div className={styles.index}>
       <div className={styles.bar}>
-        <div className={styles.search} role="search">
-          <Icon name="search" className={styles.searchIcon} />
-          <input
-            ref={input}
-            type="search"
-            className={styles.input}
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={text.search}
-            aria-label={text.search}
-            autoComplete="off"
-            enterKeyHint="search"
-          />
-          {query && (
-            <button type="button" className={styles.clear} onClick={clear} aria-label={text.clear}>
-              <Icon name="xmark" />
-            </button>
-          )}
-        </div>
+        <BlogSearch
+          input={input}
+          index={index}
+          query={query}
+          onQuery={search}
+          onTag={(id) => {
+            setTag(id);
+            search("");
+          }}
+          onClear={clear}
+          text={text}
+          french={labels.lang === "fr"}
+        />
         <div className={styles.sort} role="group" aria-label={text.sort}>
-          <button type="button" className={styles.option} aria-pressed={!oldest} onClick={() => setOldest(false)}>
+          <button type="button" className={styles.option} aria-pressed={sort === "newest" || (!sort && !searching)} onClick={() => setSort("newest")}>
             <Icon name="sortNewest" />
             {text.newest}
           </button>
-          <button type="button" className={styles.option} aria-pressed={oldest} onClick={() => setOldest(true)}>
+          <button type="button" className={styles.option} aria-pressed={sort === "oldest"} onClick={() => setSort("oldest")}>
             <Icon name="sortOldest" />
             {text.oldest}
           </button>
@@ -122,18 +116,23 @@ export function BlogIndex({ posts, labels, text }: Props) {
 
       {/* Lecteurs d'écran : le nombre d'articles après une recherche ou un tag. */}
       <p className="sr-only" role="status">
-        {(query || tag) && (first ? `${found.length} ${found.length > 1 ? text.count.other : text.count.one}` : text.none)}
+        {(searching || tag) && (found.length ? `${found.length} ${found.length > 1 ? text.count.other : text.count.one}` : text.none)}
       </p>
 
-      {first ? (
+      {result.close && found.length > 0 && <p className={styles.close}>{text.close}</p>}
+
+      {featured.length > 1 ? (
+        <FeaturedCarousel key={featured.map((p) => p.slug).join()} posts={featured} labels={labels} pinnedLabel={text.pinned} title={text.featured} nav={nav} />
+      ) : featured.length === 1 ? (
         <BlogCard
-          key={first.slug}
-          post={first}
+          key={featured[0].slug}
+          post={featured[0]}
           labels={labels}
           heading="h2"
           variant="feature"
-          pinnedLabel={first.pinned ? text.pinned : undefined}
+          pinnedLabel={featured[0].pinned ? text.pinned : undefined}
           sizes="(max-width: 1023px) 100vw, 62vw"
+          preload
         />
       ) : (
         <div className={styles.none}>

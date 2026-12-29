@@ -185,6 +185,10 @@ const raw = {
       pinned: "Épinglé",
       none: "Aucun article ne correspond.",
       reset: "Voir tous les articles",
+      suggestions: "Suggestions",
+      kinds: { article: "Article", section: "Passage", tag: "Tag" },
+      close: "Aucun article ne correspond exactement. Voici les plus proches.",
+      featured: "Articles à la une",
       count: { one: "article", other: "articles" },
     },
     /** Articles écrits en français : ce bandeau s’affiche sur /en et /kr (vide en français). */

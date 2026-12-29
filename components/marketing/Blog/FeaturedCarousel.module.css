@@ -1,0 +1,97 @@
+/* Carrousel des articles épinglés : une carte par vue, défilement natif aimanté. */
+.carousel {
+  min-width: 0;
+}
+
+.track {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: var(--radius-lg);
+  corner-shape: squircle;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* La piste coupe ce qui dépasse : l'anneau de focus passe à l'intérieur de la carte. */
+.carousel .track .slide a:focus-visible {
+  outline-color: var(--color-lagon-300);
+  outline-offset: -5px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.dots {
+  display: flex;
+  gap: 8px;
+  margin-right: auto;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 3px;
+  corner-shape: squircle;
+  background: var(--color-neutral-300);
+  transition: width 0.25s var(--ease-soft);
+}
+
+.dot[data-on] {
+  width: 24px;
+  background: var(--color-lagon-500);
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  corner-shape: squircle;
+  background: var(--color-lagon-100);
+  color: var(--color-lagon-900);
+}
+
+.arrow :global(.icon) {
+  width: 18px;
+  height: 18px;
+}
+
+.arrow[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.arrow:active:not([aria-disabled="true"]) {
+  scale: 0.96;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .arrow:not([aria-disabled="true"]):hover {
+    background: color-mix(in srgb, var(--color-lagon-300) 45%, var(--color-lagon-100));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot {
+    transition: none;
+  }
+}
