@@ -59,7 +59,7 @@ export function Newsletter({ content, lang }: { content: LandingContent["footer"
   const message = { idle: "", sending: "", ok: "", error: content.error, soon: content.soon, invalid: content.invalid, consent: content.consentMissing, captcha: box ? content.captchaBox : content.captcha }[state];
 
   return (
-    <div className={styles.newsletter}>
+    <div id="lettre" className={styles.newsletter}>
       <p className={styles.title}>{content.title}</p>
       <p className={styles.text}>{content.text}</p>
       {state === "ok" ? (

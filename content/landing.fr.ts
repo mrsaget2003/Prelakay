@@ -172,6 +172,21 @@ const raw = {
       text: "À lire sur Prelakay :",
       newTab: "(nouvel onglet)",
     },
+    /** Page /blog : recherche, tri, tags (catégories) et bouton qui mène à la lettre d’information. */
+    index: {
+      all: "Tous",
+      filter: "Filtrer par tag",
+      subscribe: "Recevoir les nouveautés",
+      search: "Rechercher un article",
+      clear: "Effacer la recherche",
+      sort: "Trier par date",
+      newest: "Plus récents",
+      oldest: "Plus anciens",
+      pinned: "Épinglé",
+      none: "Aucun article ne correspond.",
+      reset: "Voir tous les articles",
+      count: { one: "article", other: "articles" },
+    },
     /** Articles écrits en français : ce bandeau s’affiche sur /en et /kr (vide en français). */
     frenchOnly: "",
   },

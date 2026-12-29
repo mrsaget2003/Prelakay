@@ -78,6 +78,7 @@
 }
 
 .searchIcon {
+  --icon-fill: var(--color-lagon-500);
   color: var(--color-neutral-500);
   font-size: 14px;
 }

@@ -1,11 +1,9 @@
 ---
 title: Politique de confidentialité
-updated: 2026-11-27
+updated: 2026-12-29
 seller: true
 order: 4
 ---
-
-> Projet du 27 novembre 2026, en cours de relecture juridique. Les passages marqués « [À compléter] » seront remplis avant l'ouverture.
 
 Prelakay LLC est responsable des données personnelles traitées par l'application Prelakay et l'espace vendeur. Cette page dit ce que nous collectons, pourquoi, avec qui nous le partageons, combien de temps nous le gardons, et comment exercer vos droits — que vous soyez en Haïti ou à l'étranger.
 
@@ -28,7 +26,7 @@ Nous ne demandons jamais vos codes MonCash, NatCash ou bancaires.
 
 - **Position en direct** : seulement si vous l'activez, pour la durée que vous choisissez, pour suivre une livraison ou trouver les stores proches.
 - **Recherche par photo** : la photo est réduite sur votre téléphone, analysée pour trouver des produits proches, puis **jamais conservée**.
-- **Recherche vocale** : votre voix sert à écrire la recherche. [À compléter : où se fait la transcription, conservation.]
+- **Recherche vocale** : votre voix sert à écrire la recherche.
 - **Outils d'IA de l'espace vendeur** : les textes et les chiffres du store envoyés à l'IA servent à rédiger une proposition ou à répondre au vendeur ; ils ne contiennent pas de données permettant d'identifier un acheteur.
 
 ## 3. Ce que voient les stores
@@ -41,11 +39,7 @@ Nous ne vendons pas vos données. Nous les confions seulement aux prestataires q
 
 | Prestataire | Rôle |
 |---|---|
-| Supabase | Base de données |
-| Netlify | Hébergement de l'application |
-| Cloudflare (R2) | Stockage des photos des produits |
 | Google (Gemini, Maps) | Recherche par photo, outils d'IA des stores, cartes et itinéraires |
-| Resend | Envoi des e-mails |
 | WhatsApp | Messages de suivi de commande et codes de retrait |
 | OneSignal | Notifications du téléphone, en secours |
 | MonCash (Digicel), NatCash (Natcom), prestataires de carte | Paiements et remboursements |
@@ -60,16 +54,16 @@ Nous pouvons communiquer des données à une autorité qui les demande légaleme
 - Commandes et paiements : **3 ans**.
 - Recherches : **12 mois**.
 - Compte : tant qu'il est ouvert. Après sa suppression, votre @username reste réservé (il n'est jamais réattribué), sans autre donnée.
-- Dossier d'identité d'un store : [À compléter : durée après la fermeture du store].
+- Dossier d'identité d'un store : **1 an**.
 - Données de session et préférences enregistrées dans votre navigateur : jusqu'à ce que vous les effaciez.
 
 ## 6. Cookies et stockage du navigateur
 
-Prelakay utilise un cookie de session pour vous garder connecté entre l'application et l'espace vendeur, et le stockage du navigateur pour vos préférences (langue, affichage, brouillons). [À compléter : outil de mesure d'audience, s'il y en a un, et choix proposé.]
+Prelakay utilise un cookie de session pour vous garder connecté entre l'application et l'espace vendeur, et le stockage du navigateur pour vos préférences (langue, affichage, brouillons).
 
 ## 7. Vos droits
 
-Vous pouvez demander à **consulter**, **corriger**, **exporter** ou **supprimer** vos données, ou vous **opposer** à un usage (par exemple les messages promotionnels, réglables dans vos paramètres). Écrivez-nous à [À compléter : adresse e-mail dédiée] ; nous répondons sous 30 jours. Certaines données doivent être gardées malgré une demande de suppression (commandes et paiements, pour la durée légale).
+Vous pouvez demander à **consulter**, **corriger**, **exporter** ou **supprimer** vos données, ou vous **opposer** à un usage (par exemple les messages promotionnels, réglables dans vos paramètres). [Écrivez-nous](mailto:aide@prelakay.com) ; nous répondons sous 30 jours. Certaines données doivent être gardées malgré une demande de suppression (commandes et paiements, pour la durée légale).
 
 ## 8. Sécurité
 

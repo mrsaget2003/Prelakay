@@ -1,10 +1,9 @@
 ---
 title: Moyens de paiement
-updated: 2026-11-27
+updated: 2026-12-29
 order: 5
 ---
 
-> Projet du 27 novembre 2026, en cours de relecture juridique.
 
 ## Comment payer
 

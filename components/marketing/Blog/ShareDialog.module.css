@@ -237,6 +237,7 @@
   box-shadow: 0 0 0 3px rgb(14 107 116 / 0.15);
 }
 .linkIcon {
+  --icon-fill: var(--color-lagon-500);
   flex: none;
   width: 16px;
   height: 16px;

@@ -48,6 +48,8 @@ export type BlogCardData = {
   cover?: string;
   coverAlt: string;
   draft: boolean;
+  /** `epingle: true` dans blog.json : article mis en grand sur /blog. */
+  pinned: boolean;
   /** Minutes de lecture (≈ 200 mots par minute). */
   minutes: number;
 };
@@ -65,6 +67,7 @@ type Row = {
   image?: string | null;
   alt?: string;
   publie?: boolean;
+  epingle?: boolean;
 };
 
 const SHOW_DRAFTS = process.env.NODE_ENV !== "production";
@@ -83,6 +86,9 @@ export function formatDate(date: string, lang: Locale = "fr"): string {
   return FMT[lang].format(d);
 }
 
+/** « Prelakay : 7 gestes » : le signe reste collé au mot d’avant (espace insécable). */
+const glue = (text: string) => text.replace(/ ([:;?!»])/g, "\u00a0$1").replace(/« /g, "«\u00a0");
+
 function readPost(row: Row, lang: Locale): BlogPost | null {
   const slug = (row.slug ?? "").trim();
   const file = (row.fichier ?? "").trim();
@@ -96,8 +102,8 @@ function readPost(row: Row, lang: Locale): BlogPost | null {
   return {
     slug,
     href: localePath(lang, `/blog/${slug}`),
-    title: stripMarkers(row.titre),
-    excerpt: stripMarkers(row.extrait ?? ""),
+    title: glue(stripMarkers(row.titre)),
+    excerpt: glue(stripMarkers(row.extrait ?? "")),
     date,
     dateLabel: formatDate(date, lang),
     category,
@@ -107,6 +113,7 @@ function readPost(row: Row, lang: Locale): BlogPost | null {
     cover: image && existsSync(join(process.cwd(), "public", "images", "assets", image)) ? assetUrl(image) : undefined,
     coverAlt: stripMarkers(row.alt ?? ""),
     draft: row.publie !== true,
+    pinned: row.epingle === true,
     minutes: Math.max(1, Math.round(body.split(/\s+/).filter(Boolean).length / 200)),
     body,
     toc: tocFromMarkdown(body),

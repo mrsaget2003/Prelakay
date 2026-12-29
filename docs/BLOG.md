@@ -1,6 +1,6 @@
 # Blog : articles, vues, partage, langues
 
-Mis à jour le 23 déc. 2026.
+Mis à jour le 29 déc. 2026.
 
 ## Publier un article
 
@@ -9,6 +9,14 @@ Mis à jour le 23 déc. 2026.
 3. L'image va dans `public/images/assets/blog/` en `.webp`. Après avoir ajouté une image, relancez `npm run dev` : la liste des images est relue au démarrage seulement.
 4. Un article avec `"publie": false` est un brouillon. On le voit en local, avec un badge « Brouillon ». Le site publié ne l'affiche pas. Passez à `true` quand le texte est relu.
 5. Retirez les `[COPY À VALIDER]` une fois le texte validé. `npm run a-fournir` liste ceux qui restent.
+
+## La page /blog (29 déc. 2026)
+
+- **Article à la une** : mettez `"epingle": true` sur un article de `blog.json` et `false` sur les autres. Sans article épinglé, c'est le plus récent.
+- **Tags** : ce sont les catégories (`categorie`). Seules celles qui ont un article publié s'affichent, chacune avec son icône.
+- **Tri** : plus récents ou plus anciens. L'article épinglé reste en tête.
+- **Recherche** : dans le titre, l'extrait, la catégorie et le sujet, sans tenir compte des accents.
+- « Recevoir les nouveautés » mène au formulaire de la lettre d'information, dans le pied de page.
 
 ## Compteur de vues
 

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Nav } from "@/components/marketing/Nav/Nav";
 import { Footer } from "@/components/marketing/Footer/Footer";
-import { BlogCard } from "@/components/marketing/Blog/BlogCard";
+import { BlogIndex } from "@/components/marketing/Blog/BlogIndex";
 import { getPosts, toCard } from "@/lib/blog";
 import { Icon } from "@/components/ui/Icon";
 import { hasLocale } from "@/lib/i18n";
@@ -21,8 +21,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 }
 
 /**
- * Page /blog (lien « Blog » de la barre). Mêmes cartes que le carrousel de la home, en grille
- * (3 colonnes sur bureau, 2 sur tablette, 1 sur mobile). Sans article publié : état vide.
+ * Page /blog (lien « Blog » de la barre) : article à la une, filtres et cartes (BlogIndex).
+ * Sans article publié : état vide.
  */
 export default async function BlogPage({ params }: Params) {
   const { lang } = await params;
@@ -38,13 +38,7 @@ export default async function BlogPage({ params }: Params) {
         <p className={styles.intro}>{landing.blog.intro}</p>
         {landing.blog.frenchOnly && <p className={styles.notice}>{landing.blog.frenchOnly}</p>}
         {posts.length > 0 ? (
-          <ul className={styles.grid}>
-            {posts.map((post) => (
-              <li key={post.slug}>
-                <BlogCard post={post} labels={labels} heading="h2" sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw" />
-              </li>
-            ))}
-          </ul>
+          <BlogIndex posts={posts} labels={labels} text={landing.blog.index} />
         ) : (
           <>
             <p className={styles.empty}>

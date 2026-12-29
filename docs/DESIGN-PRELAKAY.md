@@ -117,6 +117,8 @@ Poids à charger : Onest Regular/Medium/SemiBold, Fraunces Medium/SemiBold — r
 - États actifs : duotone lorsque disponible ; état inactif : outline avec la couleur/opacité prévue par le composant.
 - Ne pas ajouter une dépendance complète pour un seul pictogramme ; les formes simples de navigation peuvent rester dessinées en CSS.
 
+**Landing, 29 déc. 2026 (SAGA) :** les icônes d'interface sont Iconly en duotone, posées en masque aux couleurs de la marque (`lib/iconly.ts`, `public/icons/ui/`). Font Awesome reste dans le code (logos de marques et repli).
+
 **Mise à jour du 12 déc. 2026 :** cette décision remplace l'ancien fallback BoxIcon pour les nouveaux écrans. Les icônes Iconly déjà présentes restent utilisables ; ne pas recolorer ni redessiner les assets du logo.
 
 ---

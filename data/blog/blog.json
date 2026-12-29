@@ -1,5 +1,5 @@
 {
-  "_lisezmoi": "Articles du blog. Un article = une ligne dans « articles » + son texte dans data/blog/md/<fichier>.mdx. slug : l'adresse (prelakay.com/blog/<slug>, minuscules, sans accent, tirets). fichier : le nom du texte dans md/. titre, extrait (2 phrases au plus : sous le titre et dans Google), date (AAAA-MM-JJ), categorie (guide, actualites, boutiques ou vendeurs : couleur de la puce), sujet (seconde puce, 1 à 3 mots), image (photo 16:10 d'au moins 1600 × 1000 px déposée dans public/images/assets/blog/, ex. « blog/argent-protege.jpg » ; null = fond Lagon sur la carte, pas d'image dans l'article), alt (description de la photo), publie (false = brouillon visible seulement en développement ; true = en ligne). Mode d'emploi complet : data/images/LISEZMOI.md §4.",
+  "_lisezmoi": "Articles du blog. Un article = une ligne dans « articles » + son texte dans data/blog/md/<fichier>.mdx. slug : l'adresse (prelakay.com/blog/<slug>, minuscules, sans accent, tirets). fichier : le nom du texte dans md/. titre, extrait (2 phrases au plus : sous le titre et dans Google), date (AAAA-MM-JJ), categorie (guide, actualites, boutiques ou vendeurs : couleur de la puce), sujet (seconde puce, 1 à 3 mots), image (photo 16:10 d'au moins 1600 × 1000 px déposée dans public/images/assets/blog/, ex. « blog/argent-protege.jpg » ; null = fond Lagon sur la carte, pas d'image dans l'article), alt (description de la photo), publie (false = brouillon visible seulement en développement ; true = en ligne), epingle (true = l’article affiché en grand, en haut de la page Blog ; un seul à la fois, sinon le premier de la liste gagne ; aucun = le plus récent). Mode d'emploi complet : data/images/LISEZMOI.md §4.",
   "articles": [
     {
       "slug": "ce-qu-est-prelakay",
@@ -11,7 +11,8 @@
       "sujet": "Découvrir Prelakay",
       "image": "blog/prelakay.webp",
       "alt": "L’icône de Prelakay sur l’écran d’accueil d’un téléphone",
-      "publie": true
+      "publie": true,
+      "epingle": true
     },
     {
       "slug": "soutenir-prelakay",
@@ -23,7 +24,8 @@
       "sujet": "Communauté",
       "image": "blog/supporter-prelakay.webp",
       "alt": "Deux sacs de livraison aux couleurs de Prelakay",
-      "publie": true
+      "publie": true,
+      "epingle": false
     },
     {
       "slug": "devenir-store-partenaire",
@@ -35,7 +37,8 @@
       "sujet": "Devenir store",
       "image": "blog/store-de-confiance.webp",
       "alt": "Un téléphone ouvert sur Prelakay : offres flash, catégories et stores",
-      "publie": true
+      "publie": true,
+      "epingle": false
     }
   ]
 }

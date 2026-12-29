@@ -1,6 +1,6 @@
 ---
 title: Mentions légales
-updated: 2026-11-27
+updated: 2026-12-29
 order: 6
 ---
 
@@ -11,7 +11,7 @@ order: 6
 **Prelakay LLC**
 [À compléter : forme juridique, numéro d'immatriculation, NIF de la société]
 [À compléter : adresse du siège], Haïti
-Contact : [À compléter : adresse e-mail]
+Contact : [Email](mailto:contactez-nous@prelakay.com)
 
 Directeur ou directrice de la publication : [À compléter]
 
@@ -23,7 +23,7 @@ Directeur ou directrice de la publication : [À compléter]
 
 ## Propriété intellectuelle
 
-Le nom Prelakay, ses logos, sa charte graphique et les textes de l'application appartiennent à Prelakay LLC. La police Surgena est utilisée sous licence. Les photos et fiches publiées par les stores restent leur propriété ; ils accordent à Prelakay le droit de les afficher pour vendre leurs produits. Les ressources de tiers sont listées dans les [Crédits](/credits).
+Le nom Prelakay, ses logos, sa charte graphique et les textes de l'application appartiennent à Prelakay LLC. La police Surgena est utilisée sous licence. Les photos et fiches publiées par les stores restent leur propriété ; ils accordent à Prelakay le droit de les afficher pour vendre leurs produits.
 
 ## Signaler un contenu
 

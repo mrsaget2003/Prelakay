@@ -198,13 +198,22 @@ ol {
   font-variant-numeric: tabular-nums;
 }
 
-/* Icônes Font Awesome (components/ui/Icon.tsx) : hauteur du texte, couleur du texte. */
+/* Icônes (components/ui/Icon.tsx) : hauteur du texte, couleur du texte. */
 .icon {
   display: inline-block;
   flex: none;
   width: auto;
   height: 1em;
   vertical-align: -0.125em;
+}
+
+/* Iconly en masque : le fichier donne la forme (et son second ton à 50 %), --icon-fill la couleur.
+   Sur fond clair, les icônes d'information prennent le lagon de la marque ; dans un bouton, celle du texte. */
+.icon-mask {
+  aspect-ratio: 1;
+  background: var(--icon-fill, currentColor);
+  -webkit-mask: center / contain no-repeat;
+  mask: center / contain no-repeat;
 }
 
 /* ── Survol unifié (SAGA, 22 déc. 2026 : « garde celui du nav pour tout l'UI ») ──────────────

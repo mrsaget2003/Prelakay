@@ -72,7 +72,12 @@ const nextConfig: NextConfig = {
       { source, destination, permanent: false },
       { source: `/:lang(${LOCALES.join("|")})${source}`, destination, permanent: false },
     ]);
-    return [...short, ...localeRedirects];
+    // Anciennes adresses signalées en 404 par Google (29 déc. 2026). Avec ou sans langue.
+    const old = Object.entries({ "/legal": "/legal/conditions", "/about/blog": "/blog", "/credits": "/legal/mentions" }).flatMap(([source, destination]) => [
+      { source, destination, permanent: true },
+      { source: `/:lang(${LOCALES.join("|")})${source}`, destination: `/:lang${destination}`, permanent: true },
+    ]);
+    return [...short, ...old, ...localeRedirects];
   },
   // / affiche l'accueil français (son adresse canonique est /, voir lib/seo.ts › pageUrl).
   async rewrites() {

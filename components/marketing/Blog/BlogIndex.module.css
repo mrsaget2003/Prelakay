@@ -1,0 +1,233 @@
+/* Liste de /blog : recherche, tri, tags, article à la une, cartes encadrées. */
+.index {
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  margin-top: 24px;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Champ de docs/DESIGN-PRELAKAY.md §8.4 : 48 px, bordure neutre, halo lagon au focus. */
+.search {
+  position: relative;
+  flex: 1 1 280px;
+  max-width: 440px;
+}
+
+.searchIcon {
+  --icon-fill: var(--color-lagon-500);
+
+  position: absolute;
+  top: 15px;
+  left: 16px;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+
+.input {
+  width: 100%;
+  height: 48px;
+  padding: 0 48px 0 44px;
+  border: 1px solid var(--color-neutral-300);
+  border-radius: var(--radius-sm);
+  corner-shape: squircle;
+  background: transparent;
+  font-size: 1rem;
+  text-overflow: ellipsis;
+  appearance: none;
+}
+
+.input::placeholder {
+  color: var(--color-neutral-700);
+  opacity: 1;
+}
+
+.input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.input:focus {
+  border-color: var(--color-lagon-500);
+  outline: none;
+  box-shadow:
+    inset 0 0 0 1px var(--color-lagon-500),
+    0 0 0 4px color-mix(in srgb, var(--color-lagon-300) 40%, transparent);
+}
+
+.clear {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--color-neutral-700);
+  font-size: 18px;
+}
+
+.sort {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 12px;
+  corner-shape: squircle;
+  background: var(--color-lagon-100);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.option,
+.tag,
+.subscribe {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  corner-shape: squircle;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.option :global(.icon),
+.tag :global(.icon),
+.subscribe :global(.icon) {
+  width: 16px;
+  height: 16px;
+}
+
+/* Choix en cours : par la couleur, jamais par la graisse (la rangée ne bouge pas). */
+.option,
+.tag {
+  color: var(--color-lagon-900);
+}
+
+.tag {
+  background: var(--color-lagon-100);
+}
+
+.option[aria-pressed="true"],
+.tag[aria-pressed="true"] {
+  background: var(--color-lagon-700);
+  color: var(--color-white);
+}
+
+.subscribe {
+  margin-left: auto;
+  border: 1px solid var(--color-neutral-300);
+}
+
+.subscribe :global(.icon) {
+  --icon-fill: var(--color-lagon-500);
+}
+
+.option:active,
+.tag:active,
+.subscribe:active {
+  scale: 0.97;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .option[aria-pressed="false"]:hover,
+  .tag[aria-pressed="false"]:hover {
+    background: color-mix(in srgb, var(--color-lagon-300) 45%, var(--color-lagon-100));
+  }
+
+  .subscribe:hover {
+    border-color: var(--color-lagon-500);
+  }
+}
+
+/* Un peu plus d'air entre les commandes et les articles qu'entre les deux rangées. */
+.bar + .bar {
+  margin-bottom: 8px;
+}
+
+.none {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  padding: 48px 0;
+  font-size: 1.125rem;
+}
+
+.none .subscribe {
+  margin-left: 0;
+}
+
+.grid {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.grid[data-count="1"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.grid[data-count="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 1023px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .index,
+  .bar {
+    gap: 8px;
+  }
+
+  .grid {
+    gap: 16px;
+  }
+
+  .tag {
+    padding: 0 12px;
+  }
+
+  .grid,
+  .grid[data-count="2"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .search {
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  /* Téléphone : tri et abonnement prennent chacun leur ligne, à pleine largeur. */
+  .sort,
+  .subscribe {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .option {
+    flex: 1;
+  }
+
+  .none .subscribe {
+    width: auto;
+  }
+}
