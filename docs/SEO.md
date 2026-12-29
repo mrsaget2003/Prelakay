@@ -38,7 +38,7 @@ choisit.
 - Adresse canonique `https://www.prelakay.com` (`lib/seo.ts`), titres, descriptions, Open Graph et
   carte X sur chaque page (`pageMetadata()`).
 - Icône : `public/icons/` + `public/favicon.ico` (logo blanc sur lagon).
-- Image de partage : `public/og-images/og-default.jpg` (version allégée de `og-images.jpg`).
+- Image de partage : `public/og-images/og-default.jpg` (version allégée de `og-images.jpg`, rangé dans `../_retires-2026-12-29/Prelakay/`).
 - Données structurées : `Organization` + `WebSite` partout, `FAQPage` sur l'accueil, `Article` sur le blog.
 - `robots.txt` ouvert, `sitemap.xml`, `public/llms.txt`.
 

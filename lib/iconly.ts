@@ -1,6 +1,6 @@
 /**
  * Jeu Iconly duotone (29 déc. 2026) : nom de l'icône → fichier de public/icons/ui/ (copie des seuls
- * dessins utilisés, pris dans public/illustrations/iconly/, variante bold-duotone). Le dessin sert de
+ * dessins utilisés, pris dans le pack, rangé hors du dépôt : ../_retires-2026-12-29/Prelakay/public/illustrations/iconly/, variante bold-duotone). Le dessin sert de
  * masque : la couleur vient de la marque (--icon-fill), pas du fichier. Une icône absente d'ici
  * retombe sur Font Awesome (lib/icons.ts), gardé entier.
  */

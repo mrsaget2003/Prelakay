@@ -16,7 +16,7 @@ export const SITE_NAME = "Prelakay";
 
 /**
  * Image de partage par défaut : public/og-images/og-default.jpg, version allégée (≈ 220 Ko) de
- * og-images.jpg, l'original fourni par SAGA. WhatsApp n'affiche pas l'aperçu au-delà d'environ 300 Ko.
+ * og-images.jpg, l'original fourni par SAGA (rangé hors du dépôt, ../_retires-2026-12-29/Prelakay/). WhatsApp n'affiche pas l'aperçu au-delà d'environ 300 Ko.
  */
 export const OG_DEFAULT = {
   url: "/og-images/og-default.jpg",

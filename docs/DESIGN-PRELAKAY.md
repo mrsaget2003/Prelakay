@@ -113,7 +113,7 @@ Poids à charger : Onest Regular/Medium/SemiBold, Fraunces Medium/SemiBold — r
 ## 4. Iconographie
 
 - **Set général :** Tabler Icons (open-source), choisi pour sa couverture plus large.
-- **Duotone :** garder `public/iconly-icons/4 - SVG/Two-tone/` pour les icônes dont une variante adaptée existe ; sinon superposer deux calques SVG Tabler en utilisant les couleurs de la palette et une opacité légère.
+- **Duotone :** garder `iconly-icons/4 - SVG/Two-tone/` (rangé dans `../_retires-2026-12-29/Prelakay/public/`) pour les icônes dont une variante adaptée existe ; sinon superposer deux calques SVG Tabler en utilisant les couleurs de la palette et une opacité légère.
 - États actifs : duotone lorsque disponible ; état inactif : outline avec la couleur/opacité prévue par le composant.
 - Ne pas ajouter une dépendance complète pour un seul pictogramme ; les formes simples de navigation peuvent rester dessinées en CSS.
 
